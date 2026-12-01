@@ -11,7 +11,7 @@ function createWindow() {
     title: 'БИХОН', backgroundColor: '#F3F6FA', show: false,
     icon: path.join(__dirname, 'app', 'icon.png'),
     autoHideMenuBar: true,
-    webPreferences: { contextIsolation: true, nodeIntegration: false, spellcheck: false }
+    webPreferences: { contextIsolation: true, nodeIntegration: false, spellcheck: false, webSecurity: false }
   });
   Menu.setApplicationMenu(null);
   win.loadFile(path.join(__dirname, 'app', 'index.html'));
