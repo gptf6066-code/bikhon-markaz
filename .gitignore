@@ -1,0 +1,9 @@
+build/
+.gradle/
+local.properties
+*.iml
+.idea/
+node_modules/
+dist/
+out/
+test/*.png

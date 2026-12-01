@@ -1,0 +1,25 @@
+{
+  "name": "bikhon-markaz",
+  "productName": "BIKHON",
+  "version": "1.0.0",
+  "description": "БИХОН — ҳисобот ва идоракунии маркази омӯзишӣ",
+  "author": "BIKHON",
+  "main": "main.js",
+  "private": true,
+  "scripts": { "start": "electron .", "dist": "electron-builder --win nsis --publish never" },
+  "devDependencies": { "electron": "33.2.1", "electron-builder": "25.1.8" },
+  "build": {
+    "appId": "tj.bikhon.markaz",
+    "productName": "BIKHON",
+    "copyright": "BIKHON",
+    "files": ["main.js", "app/**/*"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": { "target": "nsis", "icon": "build/icon.png", "executableName": "BIKHON" },
+    "nsis": {
+      "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always", "createStartMenuShortcut": true,
+      "shortcutName": "БИХОН", "uninstallDisplayName": "БИХОН — ҳисобот",
+      "artifactName": "BIKHON-Setup.exe", "installerLanguages": ["ru_RU"], "language": "1049"
+    }
+  }
+}
