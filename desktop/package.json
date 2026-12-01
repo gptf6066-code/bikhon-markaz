@@ -2,7 +2,7 @@
   "name": "bikhon-markaz",
   "productName": "BIKHON",
   "version": "1.0.0",
-  "description": "БИХОН — ҳисобот ва идоракунии маркази омӯзишӣ",
+  "description": "Бихон ҳисобот",
   "author": "BIKHON",
   "main": "main.js",
   "private": true,
@@ -18,7 +18,7 @@
     "nsis": {
       "oneClick": false, "perMachine": false, "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": "always", "createStartMenuShortcut": true,
-      "shortcutName": "БИХОН", "uninstallDisplayName": "БИХОН — ҳисобот",
+      "shortcutName": "Бихон ҳисобот", "uninstallDisplayName": "Бихон ҳисобот",
       "artifactName": "BIKHON-Setup.exe", "installerLanguages": ["ru_RU"], "language": "1049"
     }
   }

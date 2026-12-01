@@ -294,7 +294,7 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> {
                 PrintManager pm = (PrintManager) getSystemService(Context.PRINT_SERVICE);
                 if (pm == null) { toast("Чоп дастрас нест"); return; }
-                pm.print("БИХОН", web.createPrintDocumentAdapter("БИХОН"), new PrintAttributes.Builder().build());
+                pm.print("Бихон ҳисобот", web.createPrintDocumentAdapter("Бихон ҳисобот"), new PrintAttributes.Builder().build());
             });
         }
     }

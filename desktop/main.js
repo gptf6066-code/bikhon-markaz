@@ -1,4 +1,4 @@
-/* БИХОН — версияи компютер (Windows). Ҳамон барномаи телефон. */
+/* Бихон ҳисобот — версияи компютер (Windows). Ҳамон барномаи телефон. */
 const { app, BrowserWindow, shell, Menu, session } = require('electron');
 const path = require('path');
 
@@ -8,7 +8,7 @@ let win = null;
 function createWindow() {
   win = new BrowserWindow({
     width: 1280, height: 860, minWidth: 380, minHeight: 560,
-    title: 'БИХОН', backgroundColor: '#F3F6FA', show: false,
+    title: 'Бихон ҳисобот', backgroundColor: '#F3F6FA', show: false,
     icon: path.join(__dirname, 'app', 'icon.png'),
     autoHideMenuBar: true,
     webPreferences: { contextIsolation: true, nodeIntegration: false, spellcheck: false, webSecurity: false }

@@ -41,7 +41,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.${{ github.run_number }}
-          name: БИХОН v1.${{ github.run_number }}
+          name: Бихон ҳисобот v1.${{ github.run_number }}
           body: |
             **BIKHON.apk** — барои насб дар телефони Android.
             **BIKHON-Setup.exe** — барои насб дар компютер (Windows 10/11).
