@@ -495,6 +495,7 @@ function pgHome(){
     for(const m of C.allMonths.slice().reverse()){const f=C.fin[m];h+=`<tr class="cl" onclick="S.ym='${m}';render();window.scrollTo(0,0)"><td>${esc(ymName(m))}</td><td class="n">${fmt(f.open)}</td><td class="n pos">${fmt(f.inc)}</td><td class="n">${fmt(f.exp)}</td><td class="n">${fmt(f.sal)}</td><td class="n ${f.profit>=0?'pos':'neg'}"><b>${fmt(f.profit)}</b></td><td class="n">${fmt(f.pout)}</td><td class="n"><b>${fmt(f.close)}</b></td></tr>`}
     h+=`</table></div></div>`;
   }
+  if(isOwner()){const lb=ls('bk_last_backup');if(!lb||(new Date(todayStr())-new Date(lb))/864e5>7)h=`<div class="note" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="flex:1">${lb?'Аз нусхаи эҳтиётии охирин зиёда аз 7 рӯз гузашт.':'Ҳоло нусхаи эҳтиётӣ гирифта нашудааст.'} Нусха гиред, то маълумот ҳеҷ гоҳ гум нашавад.</span><button class="btn o s" onclick="backupExcel()">Нусха ба Excel</button></div>`+h}
   // дарсҳои имрӯз
   const wd=((new Date().getDay()+6)%7)+1;const tg=C.groups.filter(g=>g.days.split(',').includes(String(wd)));
   h+=`<div class="panel"><h3>Дарсҳои имрӯз — ${DAYS[wd-1]}</h3>${tg.length?`<div class="tw"><table><tr><th>Вақт</th><th>Фан</th><th>Омӯзгор</th><th class="n">Хонандагон</th></tr>${tg.map(g=>`<tr><td>${esc(g.time_from)}${g.time_to?'–'+esc(g.time_to):''}</td><td>${esc(sbName(g.subject_id))}</td><td>${esc(tName(g.teacher_id))}</td><td class="n">${g.students.length}</td></tr>`).join('')}</table></div>`:'<div class="empty">Имрӯз дарс нест</div>'}</div>`;
@@ -848,11 +849,62 @@ function pgNotes(){
 async function voteClear(yes){if(yes&&!confirm('Шумо розӣ ҳастед, ки ҳамаи огоҳиҳо нест шаванд? (Вақте ҳар се шарик розӣ шаванд, нест мешаванд)'))return;
   try{const r=await rpc('bk_vote_clear',{p_code:S.code,p_yes:yes});toast(r.cleared?'Огоҳиҳо тоза шуданд':'Розигӣ: '+r.votes+' аз '+r.need);await reload()}catch(e){toast(e.message,1)}}
 
+
+/* ================= НУСХАИ ЭҲТИЁТӢ (Excel + JSON) ================= */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  for(const [name,txt] of files){const nb=enc.encode(name),db=typeof txt==='string'?enc.encode(txt):txt,crc=crc32(db);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,crc,true);h.setUint32(18,db.length,true);h.setUint32(22,db.length,true);h.setUint16(26,nb.length,true);
+    parts.push(new Uint8Array(h.buffer),nb,db);
+    const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint32(16,crc,true);c.setUint32(20,db.length,true);c.setUint32(24,db.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
+    cen.push(new Uint8Array(c.buffer),nb);off+=30+nb.length+db.length}
+  const cs=cen.reduce((a,x)=>a+x.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+const xe=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'');
+function colL(i){let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s}
+function sheetXml(rows){const w=rows[0].map((_,ci)=>Math.min(45,Math.max(8,...rows.slice(0,300).map(r=>String(r[ci]??'').length+2))));
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+w.map((x,i)=>`<col min="${i+1}" max="${i+1}" width="${x}" customWidth="1"/>`).join('')+'</cols><sheetData>'+
+  rows.map((r,ri)=>`<row r="${ri+1}">`+r.map((v,ci)=>{const ref=colL(ci)+(ri+1),st=ri===0?' s="1"':'';return (typeof v==='number'&&isFinite(v))?`<c r="${ref}"${st}><v>${r2(v)}</v></c>`:`<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${xe(v)}</t></is></c>`}).join('')+'</row>').join('')+'</sheetData></worksheet>'}
+function xlsx(sheets){const f=[['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>'],
+  ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+  ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map((s,i)=>`<sheet name="${xe(s[0]).slice(0,31)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>'],
+  ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+`<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+  ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF009DE0"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>']];
+  sheets.forEach((s,i)=>f.push([`xl/worksheets/sheet${i+1}.xml`,sheetXml(s[1])]));return zip(f)}
+const txt=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+async function saveBlob(name,blob,mime){
+  if(window.AndroidApp&&AndroidApp.saveBytes){const b=new Uint8Array(await blob.arrayBuffer());let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));AndroidApp.saveBytes(name,btoa(s),mime,'share');return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+async function backupExcel(){
+  const D=S.D,C=S.C,stamp=todayStr();
+  const sh=[];
+  sh.push(['Ҳисоботи моҳона',[['Моҳ','Дар аввал','Даромад','Аз хонандагон','Даромади дигар','Хароҷот','Маош','Фойда','Шарикон гирифтанд','Шарикон гузоштанд','Дар хазина']].concat(C.allMonths.slice().reverse().map(m=>{const f=C.fin[m];return [ymName(m),f.open,f.inc,f.stu,f.oth,f.exp,f.sal,f.profit,f.pout,f.pin,f.close]}))]);
+  sh.push(['Хонандагон',[['№','Ному насаб','Телефон','Падар/модар','Тел. падар/модар','Мактаб/синф','Суроға','Қарзи ибтидоӣ','Ҳисоб шуд','Пардохт кард','Қарз','Ҳолат','Эзоҳ']].concat(D.students.map((s,i)=>{const x=C.st[s.id];return [i+1,s.name,s.phone||'',s.parent_name||'',s.parent_phone||'',s.school||'',s.address||'',num(s.opening_debt),x.charged,x.paid,x.debt,x.active?'фаъол':'тарк кард',s.note||'']}))]);
+  sh.push(['Курсҳо',[['Хонанда','Фан','Омӯзгор','Рӯзҳо','Соат аз','Соат то','Пули моҳ','Аз сана','То сана']].concat(D.enrollments.map(e=>[stName(e.student_id),sbName(e.subject_id),tName(e.teacher_id),daysTxt(e.days),e.time_from||'',e.time_to||'',num(e.fee),dmy(e.start_date),e.end_date?dmy(e.end_date):'']))]);
+  sh.push(['Қарзҳо аз рӯи моҳ',[['Хонанда','Моҳ','Бояд пардозад','Пардохт шуд','Қарз']].concat(D.students.flatMap(s=>C.st[s.id].months.filter(m=>m.left>0).map(m=>[s.name,m.ym==='open'?'Қарзи ибтидоӣ':ymName(m.ym),m.amt,m.paid,m.left])))]);
+  sh.push(['Касса',[['Сана, соат','Намуд','Кӣ / барои чӣ','Даромад','Хароҷот','Эзоҳ']].concat(C.cash.map(c=>{const sg=cashSign(c);return [dmyhm(c.dt),KIND[c.kind]||c.kind,txt(cashWho(c)),sg>0?num(c.amount):'',sg<0?num(c.amount):'',c.note||'']}))]);
+  sh.push(['Омӯзгорон',[['Ному насаб','Телефон','Фоиз','Маоши собит','Боқимондаи ибтидоӣ','Ҳамагӣ ҳисоб шуд','Ҳамагӣ гирифт','Боқимонда','Ҳолат']].concat(D.teachers.map(t=>{const x=C.tc[t.id];return [t.name,t.phone||'',num(t.percent),num(t.fixed),num(t.opening_balance),x.earned,x.paid,x.balance,t.active===false?'кор намекунад':'кор мекунад']}))]);
+  sh.push(['Шарикон',[['Шарик','Ҳисса %','Сармояи гузошта','Ҳиссаи фойда','Аз фойда гирифт','Боқимонда']].concat(D.partners.map(p=>{const x=C.pt[p.id],shp=r2(C.totalProfit*num(p.share)/100);return [p.name,num(p.share),x.inv,shp,x.out,r2(shp-x.out)]}))]);
+  sh.push(['Фанҳо',[['Фан','Нархи моҳ','Ҳолат']].concat(D.subjects.map(s=>[s.name,num(s.price),s.active===false?'хомӯш':'фаъол']))]);
+  sh.push(['Қарзҳои марказ',[['Ном','Намуд','Ибтидо','Илова шуд','Пардохт/баргашт','Боқимонда','Эзоҳ']].concat(D.creditors.map(c=>{const x=C.cr[c.id];return [c.name,c.kind==='payable'?'марказ қарздор':'ба марказ қарздор',x.base,x.plus,x.minus,x.left,c.note||'']}))]);
+  sh.push(['Огоҳиҳо',[['Вақт','Кӣ','Саҳифа','Амал','Чӣ','Пеш','Баъд']].concat(D.notes.map(n=>[dmyhm(n.at),n.actor||'Админ',n.page,n.action,n.title||'',JSON.stringify(n.old||''),JSON.stringify(n.new||'')]))]);
+  await saveBlob('Бихон-ҳисобот-'+stamp+'.xlsx',xlsx(sh),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  ls('bk_last_backup',todayStr());toast('Нусха сабт шуд (Excel)');if(S.page==='settings')render(true)}
+async function backupJson(){const stamp=todayStr();
+  await saveBlob('Бихон-ҳисобот-пурра-'+stamp+'.json',new Blob([JSON.stringify({app:'bikhon-hisobot',at:new Date().toISOString(),data:S.D},null,1)],{type:'application/json'}),'application/json');
+  ls('bk_last_backup',todayStr());toast('Нусхаи пурра сабт шуд');if(S.page==='settings')render(true)}
+
 /* ================= ТАНЗИМОТ ================= */
 function pgSettings(){
   let h=`<div class="panel"><h3>Шумо</h3><div>${isAdmin()?'Админ — маълумотро илова ва тағир медиҳад':'Соҳибкор: <b>'+esc(S.name)+'</b> — ҳама чизро мебинад, вале илова ё тағир дода наметавонад'}</div></div>`;
   if(isOwner())h+=`<div class="panel"><h3>Иваз кардани кодҳо</h3><div class="grid2"><div class="fld"><label>Коди нави худам (камаш 6 аломат)</label><input class="f" id="nc_me" type="password"></div><div style="align-self:end"><button class="btn" onclick="changeCode('me')">Ивази коди ман</button></div>
    <div class="fld"><label>Коди нави админ (камаш 6 аломат)</label><input class="f" id="nc_admin" type="password"></div><div style="align-self:end"><button class="btn o" onclick="changeCode('admin')">Ивази коди админ</button></div></div></div>`;
+  if(isOwner()){const lb=ls('bk_last_backup');const days=lb?Math.floor((new Date(todayStr())-new Date(lb))/864e5):null;
+    h+=`<div class="panel"><h3><span class="h3i">${ic('opening')}</span> Нусхаи эҳтиётӣ</h3>
+     <div class="mut" style="font-size:13px;margin-bottom:10px">Ҳамаи маълумот (хонандагон, курсҳо, касса, омӯзгорон, шарикон, ҳисоботи моҳона, қарзҳо, огоҳиҳо) ба файл сабт мешавад. Ҳар ҳафта як бор нусха гиред ва файлро дар ҷои бехатар (флешка, Google Drive, Telegram) нигоҳ доред.</div>
+     <div style="margin-bottom:10px">${lb?`Нусхаи охирин дар ин дастгоҳ: <b>${dmy(lb)}</b> ${days>7?'<span class="chip r">кӯҳна шудааст</span>':'<span class="chip g">нав</span>'}`:'<span class="chip r">Дар ин дастгоҳ ҳоло нусха гирифта нашудааст</span>'}</div>
+     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn o" onclick="backupExcel()">${ic('check')}Нусха ба Excel</button><button class="btn g" onclick="backupJson()">Нусхаи пурра (JSON)</button></div></div>`}
   const T=themeNow();
   h+=`<div class="panel"><h3><span class="h3i">${ic('palette')}</span> Рангҳои барнома</h3>
    <div class="mut" style="font-size:13px;margin-bottom:10px">Ранг танҳо дар ҳамин дастгоҳ иваз мешавад ва ба маълумот таъсир намерасонад. Дизайни аслӣ ҳамеша алоҳида нигоҳ дошта мешавад.</div>
