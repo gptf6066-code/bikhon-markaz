@@ -468,19 +468,19 @@ function pgHome(){
   const inMonth=new Set();for(const e of D.enrollments)if(enrActiveIn(e,ym))inMonth.add(e.student_id);
   const actT=D.teachers.filter(t=>t.active!==false).length;
   let h=`<div class="bar"><b>Моҳ:</b>${monthSel('hm',ym,"S.ym=this.value;render()",monthsBack(24))}<span class="grow"></span>${isAdmin()?`<button class="btn" onclick="go('kassa')">${ic('plus')}Сабти касса</button><button class="btn o" onclick="studentForm()">${ic('plus')}Хонандаи нав</button>`:''}</div>`;
-  h+=`<div class="cards">
-    <div class="kpi"><small>Хонандагони фаъол (имрӯз)</small><b>${actStu.length}</b></div>
-    <div class="kpi"><small>Хонандагон дар ${esc(ymName(ym))}</small><b>${inMonth.size}</b></div>
-    <div class="kpi o"><small>Омӯзгорон</small><b>${actT}</b></div>
-    <div class="kpi o"><small>Гурӯҳҳо (ҳозир)</small><b>${C.groups.length}</b></div>`;
-  if(isOwner()){const m=C.fin[ym]||{inc:0,out:0,profit:0,close:C.cashNow,exp:0,sal:0};
+  h+=`<div class="cards">`;
+  if(isOwner()){const m=C.fin[ym]||{inc:0,out:0,profit:0};
     const debt=D.students.reduce((s,x)=>s+Math.max(0,C.st[x.id].debt),0);
     const tdebt=D.teachers.reduce((s,x)=>s+Math.max(0,C.tc[x.id].balance),0);
     h+=`<div class="kpi gr"><small>Даромади умумӣ (${esc(MONTHS[+ym.slice(5)-1])})</small><b>${money(m.inc)}</b></div>
     <div class="kpi rd"><small>Хароҷоти умумӣ (бо маош)</small><b>${money(m.out)}</b></div>
     <div class="kpi ${m.profit>=0?'gr':'rd'}"><small>Фойдаи умумӣ</small><b class="${m.profit>=0?'pos':'neg'}">${money(m.profit)}</b></div>
-    <div class="kpi"><small>Дар хазина (охири моҳ)</small><b>${money(ym===curYM()?C.cashNow:(m.close??C.cashNow))}</b></div>
-    <div class="kpi rd"><small>Қарзи хонандагон (ҳамагӣ)</small><b>${money(debt)}</b></div>
+    <div class="kpi"><small>Пул дар касса (ҳозир)</small><b>${money(C.cashNow)}</b></div>`}
+  h+=`<div class="kpi"><small>Хонандагон дар ${esc(ymName(ym))}</small><b>${inMonth.size}</b></div>
+    <div class="kpi o"><small>Омӯзгорон</small><b>${actT}</b></div>`;
+  if(isOwner()){const debt=D.students.reduce((s,x)=>s+Math.max(0,C.st[x.id].debt),0);
+    const tdebt=D.teachers.reduce((s,x)=>s+Math.max(0,C.tc[x.id].balance),0);
+    h+=`<div class="kpi rd"><small>Қарзи хонандагон (ҳамагӣ)</small><b>${money(debt)}</b></div>
     <div class="kpi o"><small>Маоши пардохтнашуда</small><b>${money(tdebt)}</b></div>`}
   h+=`</div>`;
   h+=`<div class="panel"><h3>Хонандагон аз рӯи фанҳо — ${esc(ymName(ym))}</h3><div class="tw"><table><tr><th>Фан</th><th class="n">Хонандагон</th>${isOwner()?'<th class="n">Пардохт дар моҳ</th>':''}</tr>`;
@@ -491,9 +491,6 @@ function pgHome(){
     const ms=monthsBack(12).reverse();const mx=Math.max(1,...ms.map(m=>Math.max(C.fin[m]?.inc||0,C.fin[m]?.out||0)));
     h+=`<div class="panel"><h3>Даромад, хароҷот ва фойда — 12 моҳ</h3><div class="chart">${ms.map(m=>{const f=C.fin[m]||{inc:0,out:0,profit:0};return `<div class="m" title="${esc(ymName(m))}: даромад ${money(f.inc)}, хароҷот ${money(f.out)}, фойда ${money(f.profit)}" onclick="S.ym='${m}';render()" style="cursor:pointer"><div class="bars"><i style="height:${f.inc/mx*150}px;background:var(--blue)"></i><i style="height:${f.out/mx*150}px;background:var(--orange)"></i><i style="height:${Math.max(0,f.profit)/mx*150}px;background:var(--green)"></i></div><small>${MONTHS[+m.slice(5)-1].slice(0,3)}</small></div>`}).join('')}</div>
     <div class="legend"><span><i style="background:var(--blue)"></i>Даромад</span><span><i style="background:var(--orange)"></i>Хароҷот</span><span><i style="background:var(--green)"></i>Фойда</span></div></div>`;
-    h+=`<div class="panel"><h3>Ҳисоботи ҳар моҳ</h3><div class="tw"><table><tr><th>Моҳ</th><th class="n">Дар аввал</th><th class="n">Даромад</th><th class="n">Хароҷот</th><th class="n">Маош</th><th class="n">Фойда</th><th class="n">Шарикон гирифтанд</th><th class="n">Дар хазина</th></tr>`;
-    for(const m of C.allMonths.slice().reverse()){const f=C.fin[m];h+=`<tr class="cl" onclick="S.ym='${m}';render();window.scrollTo(0,0)"><td>${esc(ymName(m))}</td><td class="n">${fmt(f.open)}</td><td class="n pos">${fmt(f.inc)}</td><td class="n">${fmt(f.exp)}</td><td class="n">${fmt(f.sal)}</td><td class="n ${f.profit>=0?'pos':'neg'}"><b>${fmt(f.profit)}</b></td><td class="n">${fmt(f.pout)}</td><td class="n"><b>${fmt(f.close)}</b></td></tr>`}
-    h+=`</table></div></div>`;
   }
   if(isOwner()){const lb=ls('bk_last_backup');if(!lb||(new Date(todayStr())-new Date(lb))/864e5>7)h=`<div class="note" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="flex:1">${lb?'Аз нусхаи эҳтиётии охирин зиёда аз 7 рӯз гузашт.':'Ҳоло нусхаи эҳтиётӣ гирифта нашудааст.'} Нусха гиред, то маълумот ҳеҷ гоҳ гум нашавад.</span><button class="btn o s" onclick="backupExcel()">Нусха ба Excel</button></div>`+h}
   // дарсҳои имрӯз
