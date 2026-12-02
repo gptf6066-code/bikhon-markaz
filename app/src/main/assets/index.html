@@ -480,8 +480,8 @@ function pgHome(){
     <div class="kpi o"><small>Омӯзгорон</small><b>${actT}</b></div>`;
   if(isOwner()){const debt=D.students.reduce((s,x)=>s+Math.max(0,C.st[x.id].debt),0);
     const tdebt=D.teachers.reduce((s,x)=>s+Math.max(0,C.tc[x.id].balance),0);
-    h+=`<div class="kpi rd"><small>Қарзи хонандагон (ҳамагӣ)</small><b>${money(debt)}</b></div>
-    <div class="kpi o"><small>Маоши пардохтнашуда</small><b>${money(tdebt)}</b></div>`}
+    h+=`<div class="kpi rd" style="cursor:pointer" onclick="go('debts')"><small>Қарзи хонандагон (ҳамагӣ)</small><b>${money(debt)}</b></div>
+    <div class="kpi o" style="cursor:pointer" onclick="document.getElementById('tdebt').scrollIntoView({behavior:'smooth'})"><small>Маоши пардохтнашудаи омӯзгорон (ҳамагӣ)</small><b>${money(tdebt)}</b></div>`}
   h+=`</div>`;
   h+=`<div class="panel"><h3>Хонандагон аз рӯи фанҳо — ${esc(ymName(ym))}</h3><div class="tw"><table><tr><th>Фан</th><th class="n">Хонандагон</th>${isOwner()?'<th class="n">Пардохт дар моҳ</th>':''}</tr>`;
   const payBySub={};if(isOwner())for(const c of C.cash)if(c.kind==='student'&&c._ym===ym){const e=C.enr[c.enrollment_id];const k=e?e.subject_id:0;payBySub[k]=(payBySub[k]||0)+num(c.amount)}
@@ -493,6 +493,8 @@ function pgHome(){
     <div class="legend"><span><i style="background:var(--blue)"></i>Даромад</span><span><i style="background:var(--orange)"></i>Хароҷот</span><span><i style="background:var(--green)"></i>Фойда</span></div></div>`;
   }
   if(isOwner()){const lb=ls('bk_last_backup');if(!lb||(new Date(todayStr())-new Date(lb))/864e5>7)h=`<div class="note" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="flex:1">${lb?'Аз нусхаи эҳтиётии охирин зиёда аз 7 рӯз гузашт.':'Ҳоло нусхаи эҳтиётӣ гирифта нашудааст.'} Нусха гиред, то маълумот ҳеҷ гоҳ гум нашавад.</span><button class="btn o s" onclick="backupExcel()">Нусха ба Excel</button></div>`+h}
+  if(isOwner()){const rows=D.teachers.map(t=>({t,b:C.tc[t.id].balance})).filter(r=>r.b>0).sort((a,b)=>b.b-a.b);const tot=rows.reduce((a,r)=>a+r.b,0);
+    h+=`<div class="panel" id="tdebt"><h3>Маоши пардохтнашудаи омӯзгорон<span class="sp"></span><span style="font-weight:700">${money(tot)}</span></h3>${rows.length?`<div class="tw"><table><tr><th>Омӯзгор</th><th class="n">Маош ҳисоб шуд (ҳамагӣ)</th><th class="n">Гирифт (аванс + маош)</th><th class="n">Бояд дода шавад</th></tr>${rows.map(r=>{const x=C.tc[r.t.id];return `<tr class="cl" onclick="teacherView(${r.t.id})"><td><b>${esc(r.t.name)}</b></td><td class="n">${fmt(x.open+x.earned)}</td><td class="n">${fmt(x.paid)}</td><td class="n"><b>${fmt(r.b)}</b></td></tr>`}).join('')}<tfoot><tr><td colspan="3">Ҳамагӣ</td><td class="n">${fmt(tot)}</td></tr></tfoot></table></div>`:'<div class="empty">Ҳамаи маошҳо пардохт шудаанд</div>'}</div>`}
   // дарсҳои имрӯз
   const wd=((new Date().getDay()+6)%7)+1;const tg=C.groups.filter(g=>g.days.split(',').includes(String(wd)));
   h+=`<div class="panel"><h3>Дарсҳои имрӯз — ${DAYS[wd-1]}</h3>${tg.length?`<div class="tw"><table><tr><th>Вақт</th><th>Фан</th><th>Омӯзгор</th><th class="n">Хонандагон</th></tr>${tg.map(g=>`<tr><td>${esc(g.time_from)}${g.time_to?'–'+esc(g.time_to):''}</td><td>${esc(sbName(g.subject_id))}</td><td>${esc(tName(g.teacher_id))}</td><td class="n">${g.students.length}</td></tr>`).join('')}</table></div>`:'<div class="empty">Имрӯз дарс нест</div>'}</div>`;
