@@ -40,8 +40,8 @@ jobs:
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.${{ github.run_number }}
-          name: Бихон ҳисобот v1.${{ github.run_number }}
+          tag_name: v2.${{ github.run_number }}
+          name: Бихон ҳисобот v2.${{ github.run_number }}
           body: |
             **BIKHON.apk** — барои насб дар телефони Android.
             **BIKHON-Setup.exe** — барои насб дар компютер (Windows 10/11).
@@ -65,7 +65,7 @@ jobs:
           mkdir -p desktop/build && cp desktop/icon.png desktop/build/icon.png
           cp desktop/icon.png desktop/app/icon.png
           cd desktop
-          node -e "const p=require('./package.json');p.version='1.'+process.env.GITHUB_RUN_NUMBER+'.0';require('fs').writeFileSync('package.json',JSON.stringify(p,null,2))"
+          node -e "const p=require('./package.json');p.version='2.'+process.env.GITHUB_RUN_NUMBER+'.0';require('fs').writeFileSync('package.json',JSON.stringify(p,null,2))"
 
       - name: Build Windows installer
         working-directory: desktop
@@ -83,5 +83,5 @@ jobs:
       - name: Add to release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.${{ github.run_number }}
+          tag_name: v2.${{ github.run_number }}
           files: desktop/dist/BIKHON-Setup.exe
