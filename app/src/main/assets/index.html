@@ -154,6 +154,7 @@ a{color:var(--blue2)}
 .tfab span{position:absolute;right:66px;background:#16253A;color:#fff;font-size:12.5px;padding:4px 9px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}.tfab:hover span{opacity:1}
 @media(max-width:760px){.tfab{right:14px;bottom:14px;width:52px;height:52px}}
 @media print{.tfab{display:none}}
+.chrep.voted{background:#E5484D}.chv{display:flex;align-items:center;gap:10px;background:#FFF1F1;border-bottom:1px solid #F6C9CB;color:#8E1F23;padding:8px 14px;font-size:13px}.chv>.i{flex:none;width:16px;height:16px}.chv span{flex:1}.chv button{border:1px solid #F6C9CB;background:#fff;color:#8E1F23;border-radius:16px;padding:5px 12px;font-weight:700;cursor:pointer;white-space:nowrap}.chv button.y{background:#E5484D;color:#fff;border-color:#E5484D}
 .ksub{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.3}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .drow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfdff}
@@ -1236,7 +1237,8 @@ function pgTasks(){const F=S.filters;F.tf=F.tf||'all';
   const kinds=isAdmin()?[['msg','Паём','notes'],['problem','Мушкилӣ','debts']]:[['msg','Паём','notes'],['problem','Мушкилӣ','debts'],['task','Вазифа','tasks']];
   if(F.nk&&!kinds.some(k=>k[0]===F.nk))F.nk='';
   const nOpen=all.filter(t=>!t.done_at&&t.kind!=='msg').length,nMine=all.filter(canDone).length,nDone=all.filter(t=>t.done_at&&t.kind!=='msg').length;
-  let h=`<div class="chat"><div class="chh"><div class="cha">${ic('tasks')}</div><div class="chn"><b>Вазифа ва паёмҳо</b><small>${isAdmin()?'Админ ва соҳибкорон':(S.branch==='all'?'Ҳамаи филиалҳо':esc(brName(S.branch)))} · ${all.length} паём</small></div><button class="chrep" onclick="taskReport()">${ic('check')}<span>Кӣ чиро ҳал кард</span>${nDone?`<i>${nDone}</i>`:''}</button></div>
+  let h=`<div class="chat"><div class="chh"><div class="cha">${ic('tasks')}</div><div class="chn"><b>Вазифа ва паёмҳо</b><small>${isAdmin()?'Админ ва соҳибкорон':(S.branch==='all'?'Ҳамаи филиалҳо':esc(brName(S.branch)))} · ${all.length} паём</small></div><button class="chrep" onclick="taskReport()">${ic('check')}<span>Кӣ чиро ҳал кард</span>${nDone?`<i>${nDone}</i>`:''}</button>${isOwner()?`<button class="chrep ${tvMine()?'voted':''}" onclick="taskVote(${!tvMine()})" title="Ҳамаи паёмҳо танҳо бо розигии ҳамаи соҳибкорон нест мешаванд">${ic('trash')}<span>${tvMine()?'Розӣ ҳастам':'Тоза кардан'}</span>${tvList().length?`<i>${tvList().length}/${S.RAW.partners.length}</i>`:''}</button>`:''}</div>
+   ${isOwner()&&tvList().length?`<div class="chv">${ic('trash')}<span><b>${tvList().map(id=>esc((S.RAW.partners.find(p=>p.id===id)||{}).name||'')).join(', ')}</b> розӣ ${tvList().length>1?'шуданд':'шуд'}, ки ҳамаи паёмҳо нест шаванд (${tvList().length} аз ${S.RAW.partners.length}). ${tvMine()?'Интизори дигар соҳибкорон.':'Агар шумо ҳам розӣ бошед, «Тоза кардан»-ро пахш кунед.'}</span>${tvMine()?`<button onclick="taskVote(false)">Бекор кардан</button>`:`<button class="y" onclick="taskVote(true)">Розӣ ҳастам</button>`}</div>`:''}
    <div class="chf">${[['all','Ҳама'],['open',`Иҷронашуда${nOpen?' ('+nOpen+')':''}`],['mine',`Ман бояд қайд кунам${nMine?' ('+nMine+')':''}`]].map(([k,t])=>`<button class="${F.tf===k?'on':''}" onclick="S.filters.tf='${k}';S._chatStick=1;render(true)">${t}</button>`).join('')}</div>
    <div class="chb" id="chatBody" onscroll="S._chatStick=this.scrollHeight-this.scrollTop-this.clientHeight<60">`;
   if(!l.length)h+=`<div class="chempty">${F.tf==='all'?'Ҳоло паём нест. Аввалин паёмро нависед.':'Ҳеҷ чиз нест'}</div>`;
@@ -1268,6 +1270,11 @@ async function taskAdd(){const F=S.filters;if(!F.nk)return toast('Аввал н�
   const br=isOwner()?($('tk_br').value?+$('tk_br').value:null):null;
   try{await rpc('bk_task_add',{p_code:S.code,p_kind:F.nk,p_text:txt,p_branch:br});F.tkd='';S._chatStick=1;await reload()}catch(e){toast(e.message,1)}}
 async function taskDone(id){try{await rpc('bk_task_done',{p_code:S.code,p_id:id});toast('Қайд шуд');await reload()}catch(e){toast(e.message,1)}}
+function tvList(){let v=(S.RAW.settings||{}).task_votes;if(typeof v==='string'){try{v=JSON.parse(v)}catch(e){v=[]}}return Array.isArray(v)?v.map(Number):[]}
+const tvMine=()=>tvList().includes(S.me);
+async function taskVote(yes){const n=S.RAW.partners.length;
+  if(yes&&!confirm(`Шумо розӣ ҳастед, ки ҲАМАИ паёмҳо, вазифаҳо ва мушкилиҳо нест шаванд?\n\nОнҳо танҳо вақте нест мешаванд, ки ҳамаи ${n} соҳибкор розӣ шаванд. Пеш аз он метавонед «Нусха ба Excel» гиред — паёмҳо дар он ҳастанд.`))return;
+  try{const r=await rpc('bk_task_vote',{p_code:S.code,p_yes:yes});toast(r.cleared?`Ҳамаи паёмҳо нест шуданд (${r.deleted})`:(yes?'Розигии шумо сабт шуд: ':'Розигӣ бекор шуд: ')+r.votes+' аз '+r.need);await reload()}catch(e){toast(e.message,1)}}
 function chatAfter(keep){const b=$('chatBody');if(!b)return;if(!keep||S._chatStick!==false)b.scrollTop=b.scrollHeight}
 async function taskDel(id){if(!confirm('Нест кунем?'))return;try{await rpc('bk_task_del',{p_code:S.code,p_id:id});await reload()}catch(e){toast(e.message,1)}}
 
