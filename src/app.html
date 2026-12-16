@@ -75,6 +75,53 @@ a{color:var(--blue2)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:16px}
 .panel h3{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .panel h3 .sp{flex:1}
+.ksum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:4px 0 10px}.ksum .kpi b{font-size:19px}.kchips{margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px}.kchips .chip{font-size:12.5px;padding:3px 10px}
+.opq{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;background:#F7FAFD;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.ckl{display:flex;gap:8px;align-items:flex-start;cursor:pointer;color:var(--ink)!important;font-size:14px!important;background:#F7FAFD;border:1px solid var(--line);border-radius:10px;padding:9px 11px}.ckl input{margin-top:3px}
+.lvbox{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#FBFDFF}.lvr{display:flex;gap:8px;align-items:center;margin-bottom:6px}.lvr .ib{flex:none}
+.sbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.sbar .f{width:auto}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}.seg button{border:0;background:none;padding:7px 14px;border-radius:9px;cursor:pointer;font-weight:600;color:var(--muted)}.seg button.on{background:var(--blue);color:#fff}
+.sstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-bottom:12px}.sstat>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px}.sstat b{font-size:20px;display:block}.sstat small{color:var(--muted);font-size:12px}.sstat .warn b{color:#C77800}.sstat .bad{border-color:#f3c7c8}.sstat .bad b{color:var(--red)}
+.note.bad{background:#FFF1F1;border-color:#F6C9CB;color:#8E1F23}
+.wk{display:grid;grid-template-columns:54px repeat(var(--nd),minmax(118px,1fr));background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.wh{background:#F5F8FC;font-weight:700;font-size:13px;text-align:center;padding:8px 4px;border-bottom:1px solid var(--line);position:sticky;top:0}.wh small{display:block;font-weight:500;color:var(--muted);font-size:11px}.wh.today{background:var(--blue);color:#fff}.wh.today small{color:#e6f5fc}
+.wt{font-size:12px;font-weight:700;color:var(--blue2);padding:8px 4px;text-align:center;border-top:1px solid var(--line)}
+.wc{border-top:1px solid var(--line);border-left:1px solid var(--line);padding:4px;min-height:40px}.wc.today{background:#F7FCFF}
+.lc{border-left:4px solid;border-radius:10px;padding:5px 7px;margin-bottom:4px;cursor:pointer;font-size:12px;line-height:1.3;transition:transform .1s}.lc:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,40,80,.08)}
+.lt{font-weight:700;font-size:11.5px}.ls{font-weight:700;font-size:12.5px;color:var(--ink)}.lv{color:#fff;border-radius:6px;padding:0 5px;font-size:10.5px;font-weight:700;white-space:nowrap}.ltc{color:var(--muted);font-size:11.5px}
+.lf{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;font-size:11px;color:var(--muted)}.lf span{display:inline-flex;align-items:center;gap:2px}.lf .i{width:11px;height:11px}.rb{background:#fff;border-radius:6px;padding:0 5px;color:var(--ink)!important;font-weight:600}.rb.no{color:var(--red)!important}
+.agenda{display:none}.ad{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;margin-bottom:10px}.ad.today{border-color:var(--blue)}.adh{font-weight:700;display:flex;justify-content:space-between;margin:2px 4px 8px}.adh span{background:var(--blue3);color:var(--blue2);border-radius:20px;padding:0 9px;font-size:12px}
+@media(max-width:760px){.wk{display:none}.agenda{display:block}}
+.dchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.dchips button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;cursor:pointer;font-weight:700}.dchips button small{display:block;font-weight:500;color:var(--muted);font-size:11px}.dchips button.on{background:var(--blue);color:#fff;border-color:var(--blue)}.dchips button.on small{color:#e6f5fc}
+.rmp{overflow-x:auto}.rmg{display:grid;grid-template-columns:48px repeat(var(--nc),minmax(140px,1fr));gap:0 6px;min-width:calc(60px + var(--nc)*146px)}
+.rmh{font-weight:700;text-align:center;font-size:13px;padding:6px;background:#F5F8FC;border-radius:10px 10px 0 0}
+.rmt{position:relative}.rmt span{position:absolute;right:4px;transform:translateY(-50%);font-size:11px;color:var(--muted)}
+.rmc{position:relative;background:#F3FBF5;border-radius:0 0 10px 10px}.rmc i{position:absolute;left:0;right:0;border-top:1px dashed #DCE7EF}
+.rmb{position:absolute;border-left:4px solid;border-radius:8px;padding:3px 6px;font-size:11.5px;overflow:hidden;cursor:pointer;box-shadow:0 1px 3px rgba(0,40,80,.08)}.rmb small{display:block;color:var(--muted)}.rmb.clash{background:#FFE9EA!important}
+.rfree{display:grid;gap:6px;margin-top:10px;font-size:13px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.tlist{display:grid;gap:8px;margin-bottom:16px}
+.tcard{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px}.tcard.done{background:#FAFCFB;opacity:.86}
+.tic{width:36px;height:36px;border-radius:11px;background:var(--blue3);color:var(--blue2);display:flex;align-items:center;justify-content:center;flex:none}.tic.o{background:#FFF3DC;color:#8a5a00}.tic.r{background:#fde8e8;color:var(--red)}
+.tb{flex:1;min-width:0}.th{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px}.tt{margin-top:4px;font-size:14.5px;white-space:normal;word-wrap:break-word}
+.tdn{margin-top:6px;font-size:12.5px;color:var(--green);display:flex;align-items:center;gap:4px}.tdn .i{width:14px;height:14px}
+.ta{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.tchk{display:flex;align-items:center;gap:6px;border:2px solid var(--green);color:var(--green);background:#fff;border-radius:10px;padding:6px 10px;font-weight:700;cursor:pointer;white-space:nowrap}.tchk:hover{background:var(--green);color:#fff}
+.tok{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center}
+@media(max-width:600px){.tcard{flex-wrap:wrap}.ta{flex-direction:row;width:100%;justify-content:flex-end}}
+.ksub{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.3}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.drow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfdff}
+.drow>span{width:34px;height:34px;border-radius:10px;background:#FFF3DC;display:flex;align-items:center;justify-content:center;color:#8a5a00;flex:none}
+.drow>div{flex:1}.drow small{display:block;color:var(--muted);font-size:12px}.drow>b{font-size:17px;color:var(--red)}
+.drow:hover{border-color:var(--orange)}
+.collg{display:grid;grid-template-columns:150px minmax(180px,240px) 1fr;gap:18px;align-items:center}
+.donut{position:relative;width:150px;height:150px}.donut svg{width:150px;height:150px}
+.donut>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.donut b{font-size:28px}.donut small{color:var(--muted);font-size:12px}
+.cstats{display:grid;gap:8px}.cstats div{background:#F7FAFD;border-radius:10px;padding:7px 11px}.cstats small{display:block;color:var(--muted);font-size:12px}.cstats b{font-size:17px}
+.cbars{display:grid;gap:9px;max-height:230px;overflow:auto;padding-right:4px}.cbl{display:flex;justify-content:space-between;font-size:13px;gap:8px}
+.cbt{height:9px;background:#EEF2F7;border-radius:6px;overflow:hidden;margin-top:3px}.cbt i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:6px}
+@media(max-width:820px){.collg{grid-template-columns:1fr}.donut{margin:0 auto}}
 .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .bar .grow{flex:1;min-width:160px}
 input.f,select.f,textarea.f{width:100%;padding:9px 11px;border:1px solid #cfd8e3;border-radius:10px;background:#fff;outline:none}
@@ -255,6 +302,8 @@ const IC={
  palette:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.6 0-1.2-.9-1.6-.9-2.6 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.7 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/>',
  info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.2"/>',
  sync:'<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/>',
+ tasks:'<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="m8 9 1.6 1.6L12.5 8M8 15l1.6 1.6 2.9-2.6M14.5 9.5H17M14.5 15.5H17"/>',
+ repeat:'<path d="M4 9a5 5 0 0 1 5-5h9l-3-3M20 15a5 5 0 0 1-5 5H6l3 3"/>',
  user:'<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c0-4 3.4-7 7.5-7s7.5 3 7.5 7"/>'
 };
 window.ic=(n,cls)=>`<svg class="i ${cls||''}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||''}</svg>`;
@@ -354,6 +403,7 @@ function buildView(raw,bid){
   V.enrollments=raw.enrollments.filter(e=>e.branch_id===b);
   V.cash=raw.cash.filter(c=>c.branch_id===b);
   V.creditors=raw.creditors.filter(c=>c.branch_id===b);
+  V.recurring=(raw.recurring||[]).filter(c=>c.branch_id===b);
   const inB=new Set(V.enrollments.map(e=>e.student_id));
   V.students=raw.students.filter(x=>x.branch_id===b||inB.has(x.id)).map(x=>x.branch_id===b?x:Object.assign({},x,{opening_debt:0}));
   V.subjects=raw.subjects.map(x=>{const pr=(x.prices||{})[b];return pr!==undefined&&pr!==null?Object.assign({},x,{price:num(pr)}):x});
@@ -394,7 +444,7 @@ function compute(Din){
     Object.keys(x.charges).sort().forEach(ym=>items.push({ym,amt:x.charges[ym]}));
     for(const it of items){const pay=Math.min(p,it.amt);p-=pay;x.months.push({ym:it.ym,amt:it.amt,paid:r2(pay),left:r2(it.amt-pay)})}
     x.adv=r2(p); // пешпардохт
-    x.active=x.enr.some(enrActiveNow);
+    x.inactive=C.stu[id]&&C.stu[id].active===false;x.active=!x.inactive&&x.enr.some(enrActiveNow);
   }
   // омӯзгорон
   C.tc={};
@@ -418,18 +468,40 @@ function compute(Din){
   for(const c of C.cash)if(c.kind==='creditor'&&C.cr[c.creditor_id]){const x=C.cr[c.creditor_id],k=C.cred[c.creditor_id].kind;
     if((k==='payable'&&c.sub==='take')||(k==='receivable'&&c.sub==='lend'))x.plus+=num(c.amount);else x.minus+=num(c.amount)}
   for(const id in C.cr){const x=C.cr[id];x.left=r2(x.base+x.plus-x.minus)}
+  // хароҷоти доимӣ (иҷора, андоз, барқ …): ҳар моҳ ҳисоб мешавад; насупоридааш қарзи марказ аст
+  C.rec={};C.recM={};
+  for(const r of (D.recurring||[])){const x={months:[],left:0,paid:0};C.rec[r.id]=x;
+    const byM={},full={};
+    for(const c of C.cash)if(c.kind==='expense'&&c.recurring_id===r.id){const m=c.for_ym||c._ym;byM[m]=(byM[m]||0)+num(c.amount);x.paid+=num(c.amount);if(c.sub==='full')full[m]=1}
+    const end=r.end_ym&&r.end_ym<up?r.end_ym:up;
+    const rng=r.start_ym&&r.start_ym<=end?ymRange(r.start_ym,end):[];
+    const ms=[...new Set([...rng,...Object.keys(byM)])].sort();
+    for(const ym of ms){const inR=rng.includes(ym);const paid=r2(byM[ym]||0);const owed=inR?(full[ym]?paid:num(r.amount)):0;
+      const left=r2(Math.max(0,owed-paid));const exp=r2(Math.max(owed,paid));
+      x.months.push({ym,owed,paid,left,exp,full:!!full[ym]});x.left+=left;C.recM[ym]=(C.recM[ym]||0)+exp}
+    x.left=r2(x.left)}
+  // маоши омӯзгорон аз рӯи моҳ (ҳисобшуда, на танҳо пардохтшуда)
+  C.salM={};for(const t of D.teachers){const x=C.tc[t.id];for(const ym in x.earn)C.salM[ym]=(C.salM[ym]||0)+x.earn[ym]}
+  // қарзи умумии марказ: маоши омӯзгорон + хароҷоти доимии насупорида + қарзҳо
+  C.debtT=r2(D.teachers.reduce((a,t)=>a+Math.max(0,C.tc[t.id].balance),0));
+  C.debtR=r2(Object.values(C.rec).reduce((a,x)=>a+x.left,0));
+  C.debtC=r2(D.creditors.filter(c=>c.kind==='payable').reduce((a,c)=>a+Math.max(0,C.cr[c.id].left),0));
+  C.debtAll=r2(C.debtT+C.debtR+C.debtC);
   // моҳҳо (молия)
   C.fin={};const op=num(D.settings.opening_cash);
-  const f=ym=>C.fin[ym]||(C.fin[ym]={inc:0,stu:0,oth:0,exp:0,sal:0,pin:0,pout:0,crin:0,crout:0,flow:0});
+  const f=ym=>C.fin[ym]||(C.fin[ym]={inc:0,stu:0,oth:0,exp:0,expOth:0,sal:0,pin:0,pout:0,crin:0,crout:0,flow:0});
   for(const c of C.cash){const m=f(c._ym),a=num(c.amount);
     if(c.kind==='student'){m.inc+=a;m.stu+=a}else if(c.kind==='income'){m.inc+=a;m.oth+=a}
-    else if(c.kind==='expense')m.exp+=a;else if(c.kind==='teacher')m.sal+=a;
+    else if(c.kind==='expense'){m.exp+=a;if(!c.recurring_id)m.expOth+=a}else if(c.kind==='teacher')m.sal+=a;
     else if(c.kind==='partner_in')m.pin+=a;else if(c.kind==='partner_out')m.pout+=a;
     else if(c.kind==='creditor'){if(cashSign(c)>0)m.crin+=a;else m.crout+=a}
     m.flow+=cashSign(c)*a}
   C.finMonths=Object.keys(C.fin).sort();
-  let bal=op;const allM=ymRange(C.finMonths[0]||up,up>(C.finMonths.at(-1)||up)?up:C.finMonths.at(-1));
-  for(const ym of allM){const m=f(ym);m.open=r2(bal);bal+=m.flow;m.close=r2(bal);m.out=m.exp+m.sal;m.profit=r2(m.inc-m.out)}
+  let bal=op;const firstM=[C.finMonths[0],...Object.keys(C.salM).filter(m=>C.salM[m]),...Object.keys(C.recM)].filter(Boolean).sort()[0]||up;
+  const allM=ymRange(firstM,up>(C.finMonths.at(-1)||up)?up:C.finMonths.at(-1));
+  for(const ym of allM){const m=f(ym);m.open=r2(bal);bal+=m.flow;m.close=r2(bal);
+    // фойдаи соф: даромад − (хароҷоти дигар + хароҷоти доимии моҳ + маоши ҳисобшудаи омӯзгорон), пардохт шуда бошад ё не
+    m.salAcc=r2(C.salM[ym]||0);m.recAcc=r2(C.recM[ym]||0);m.out=r2(m.expOth+m.recAcc+m.salAcc);m.profit=r2(m.inc-m.out)}
   C.allMonths=allM;C.cashNow=r2(bal);
   C.totalProfit=r2(allM.reduce((s,ym)=>s+C.fin[ym].profit,0));
   // шарикон
@@ -439,9 +511,12 @@ function compute(Din){
   // гурӯҳҳо (ҷадвал) — аз рӯи омӯзгор, фан, рӯзҳо ва вақт ба таври худкор
   const G={};
   for(const e of D.enrollments){if(!enrActiveNow(e))continue;
-    const k=[e.teacher_id||0,e.subject_id||0,e.days,e.time_from||'',e.time_to||''].join('|');
-    (G[k]||(G[k]={teacher_id:e.teacher_id,subject_id:e.subject_id,days:e.days,time_from:e.time_from||'',time_to:e.time_to||'',students:[]})).students.push(e.student_id)}
-  C.groups=Object.values(G).sort((a,b)=>a.time_from.localeCompare(b.time_from));
+    const k=[e.branch_id||0,e.teacher_id||0,e.subject_id||0,e.days,e.time_from||'',e.time_to||''].join('|');
+    const g=G[k]||(G[k]={key:k,branch_id:e.branch_id,teacher_id:e.teacher_id,subject_id:e.subject_id,days:e.days||'',time_from:e.time_from||'',time_to:e.time_to||'',students:[],enr:[],rooms:{},levels:{}});
+    g.students.push(e.student_id);g.enr.push(e.id);if(e.room)g.rooms[e.room]=(g.rooms[e.room]||0)+1;if(e.level)g.levels[e.level]=(g.levels[e.level]||0)+1}
+  const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
+  C.groups=Object.values(G).map(g=>Object.assign(g,{room:top(g.rooms),level:top(g.levels),mixedRoom:Object.keys(g.rooms).length>1||(Object.keys(g.rooms).length===1&&g.rooms[top(g.rooms)]<g.enr.length)})).sort((a,b)=>a.time_from.localeCompare(b.time_from));
+  C.gByKey=Object.fromEntries(C.groups.map(g=>[g.key,g]));
   return C;
 }
 const stName=id=>S.C.stu[id]?.name||(S.RAW&&S.RAW.students.find(x=>x.id===id)||{}).name||'—', tName=id=>S.C.tch[id]?.name||'—', sbName=id=>S.C.sub[id]?.name||'—', pName=id=>S.C.par[id]?.name||'—';
@@ -476,7 +551,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.code&&S
 
 /* ================= МЕНЮ ================= */
 function pages(){
-  const p=[['home','home','Асосӣ'],['kassa','kassa','Касса'],['students','students','Хонандагон'],['teachers','teachers','Омӯзгорон'],['schedule','schedule','Ҷадвали дарсӣ'],['debts','debts','Қарздорҳо'],['subjects','subjects','Фанҳо'],['opening','opening','Маълумоти ибтидоӣ']];
+  const p=[['home','home','Асосӣ'],['kassa','kassa','Касса'],['students','students','Хонандагон'],['teachers','teachers','Омӯзгорон'],['schedule','schedule','Ҷадвали дарсӣ'],['debts','debts','Қарздорҳо'],['subjects','subjects','Фанҳо'],['recurring','repeat','Хароҷоти доимӣ'],['tasks','tasks','Вазифа ва паёмҳо'],['opening','opening','Маълумоти ибтидоӣ']];
   if(isOwner())p.push(['partners','partners','Шарикон'],['notes','notes','Огоҳиҳо']);
   p.push(['settings','settings','Танзимот']);return p;
 }
@@ -484,10 +559,10 @@ function go(p){S.page=p;toggleMenu(false);render();window.scrollTo(0,0)}
 function toggleMenu(v){const s=$('side'),o=v===undefined?!s.classList.contains('open'):v;s.classList.toggle('open',o);$('shade').classList.toggle('hidden',!o)}
 function render(keep){
   const nn=isOwner()?S.D.notes.length:0;
-  $('nav').innerHTML=pages().map(([k,ic,t])=>`<button class="${S.page===k?'on':''}" onclick="go('${k}')"><span class="ic">${window.ic(ic)}</span>${t}${k==='notes'&&nn?`<span class="badge">${nn}</span>`:''}</button>`).join('');
+  $('nav').innerHTML=pages().map(([k,ic,t])=>`<button class="${S.page===k?'on':''}" onclick="go('${k}')"><span class="ic">${window.ic(ic)}</span>${t}${k==='notes'&&nn?`<span class="badge">${nn}</span>`:''}${k==='tasks'&&taskOpen()?`<span class="badge">${taskOpen()}</span>`:''}</button>`).join('');
   const t=pages().find(x=>x[0]===S.page);$('title').textContent=t?t[2]:'БИХОН';
   const y=keep?window.scrollY:0;
-  const fn={home:pgHome,kassa:pgKassa,students:pgStudents,teachers:pgTeachers,schedule:pgSchedule,debts:pgDebts,subjects:pgSubjects,opening:pgOpening,partners:pgPartners,notes:pgNotes,settings:pgSettings}[S.page]||pgHome;
+  const fn={home:pgHome,kassa:pgKassa,students:pgStudents,teachers:pgTeachers,schedule:pgSchedule,debts:pgDebts,subjects:pgSubjects,opening:pgOpening,recurring:pgRecurring,tasks:pgTasks,partners:pgPartners,notes:pgNotes,settings:pgSettings}[S.page]||pgHome;
   // нигоҳ доштани фокус дар ҷустуҷӯ
   const ae=document.activeElement,aid=ae&&ae.id,pos=ae&&ae.selectionStart;
   $('page').innerHTML=fn();
@@ -509,45 +584,72 @@ function pgHome(){
   const actT=D.teachers.filter(t=>t.active!==false).length;
   let h=`<div class="bar"><b>Моҳ:</b>${monthSel('hm',ym,"S.ym=this.value;render()",monthsBack(24))}<span class="grow"></span>${isAdmin()?`<button class="btn" onclick="go('kassa')">${ic('plus')}Сабти касса</button><button class="btn o" onclick="studentForm()">${ic('plus')}Хонандаи нав</button>`:''}</div>`;
   h+=`<div class="cards">`;
-  if(isOwner()){const m=C.fin[ym]||{inc:0,out:0,profit:0};
-    const debt=D.students.reduce((s,x)=>s+Math.max(0,C.st[x.id].debt),0);
-    const tdebt=D.teachers.reduce((s,x)=>s+Math.max(0,C.tc[x.id].balance),0);
+  if(isOwner()){const m=C.fin[ym]||{inc:0,out:0,profit:0,expOth:0,recAcc:0,salAcc:0};
     h+=`<div class="kpi gr"><small>Даромади умумӣ (${esc(MONTHS[+ym.slice(5)-1])})</small><b>${money(m.inc)}</b></div>
-    <div class="kpi rd"><small>Хароҷоти умумӣ (бо маош)</small><b>${money(m.out)}</b></div>
-    <div class="kpi ${m.profit>=0?'gr':'rd'}"><small>Фойдаи умумӣ</small><b class="${m.profit>=0?'pos':'neg'}">${money(m.profit)}</b></div>
+    <div class="kpi rd" title="Маоши ҳисобшудаи омӯзгорон: ${fmt(m.salAcc)} · Хароҷоти доимӣ: ${fmt(m.recAcc)} · Дигар хароҷот: ${fmt(m.expOth)}"><small>Хароҷоти умумӣ (бо қарзҳо)</small><b>${money(m.out)}</b><span class="ksub">маош ${fmt(m.salAcc)} · доимӣ ${fmt(m.recAcc)} · дигар ${fmt(m.expOth)}</span></div>
+    <div class="kpi ${m.profit>=0?'gr':'rd'}"><small>Фойдаи соф</small><b class="${m.profit>=0?'pos':'neg'}">${money(m.profit)}</b><span class="ksub">пардохт шуда бошад ё не — ҳисоб шуд</span></div>
     <div class="kpi"><small>Пул дар касса (ҳозир)</small><b>${money(C.cashNow)}</b></div>`}
   const freeN=new Set(D.enrollments.filter(e=>e.free&&enrActiveIn(e,ym)).map(e=>e.student_id)).size;
   h+=`<div class="kpi"><small>Хонандагон дар ${esc(ymName(ym))}</small><b>${inMonth.size}</b></div>${freeN?`<div class="kpi gr" style="cursor:pointer" onclick="S.filters.ss='free';go('students')"><small>Аз онҳо ройгон</small><b>${freeN}</b></div>`:''}
     <div class="kpi o"><small>Омӯзгорон</small><b>${actT}</b></div>`;
   if(isOwner()){const debt=D.students.reduce((s,x)=>s+Math.max(0,C.st[x.id].debt),0);
-    const tdebt=D.teachers.reduce((s,x)=>s+Math.max(0,C.tc[x.id].balance),0);
     h+=`<div class="kpi rd" style="cursor:pointer" onclick="go('debts')"><small>Қарзи хонандагон (ҳамагӣ)</small><b>${money(debt)}</b></div>
-    <div class="kpi o" style="cursor:pointer" onclick="document.getElementById('tdebt').scrollIntoView({behavior:'smooth'})"><small>Маоши пардохтнашудаи омӯзгорон (ҳамагӣ)</small><b>${money(tdebt)}</b></div>`}
+    <div class="kpi o cl" style="cursor:pointer" onclick="centerDebtView()"><small>Қарзи умумии марказ ›</small><b>${money(C.debtAll)}</b><span class="ksub">маош ${fmt(C.debtT)} · доимӣ ${fmt(C.debtR)} · қарзҳо ${fmt(C.debtC)}</span></div>`}
   h+=`</div>`;
+  h+=collectPanel(ym);
   if(isOwner()&&S.branch==='all'&&branchesAll().length>1){
     const rows=branchesAll().map(b=>{const V=buildView(S.RAW,b.id),Cb=compute(V),m=Cb.fin[ym]||{inc:0,out:0,profit:0};
       const inM=new Set(V.enrollments.filter(e=>enrActiveIn(e,ym)).map(e=>e.student_id)).size;
       const debt=V.students.reduce((a,x)=>a+Math.max(0,Cb.st[x.id].debt),0);
       return {b,m,cash:Cb.cashNow,inM,debt}});
     const T=k=>rows.reduce((a,r)=>a+(k(r)||0),0);
-    h+=`<div class="panel"><h3><span class="h3i">${ic('home')}</span> Аз рӯи филиалҳо — ${esc(ymName(ym))}</h3><div class="tw"><table><tr><th>Филиал</th><th class="n">Хонандагон</th><th class="n">Даромад</th><th class="n">Хароҷот</th><th class="n">Фойда</th><th class="n">Пул дар касса</th><th class="n">Қарзи хонандагон</th></tr>${rows.map(r=>`<tr class="cl" onclick="setBranch(${r.b.id})"><td><b>${esc(r.b.name)}</b></td><td class="n">${r.inM}</td><td class="n pos">${fmt(r.m.inc)}</td><td class="n">${fmt(r.m.out)}</td><td class="n ${r.m.profit>=0?'pos':'neg'}"><b>${fmt(r.m.profit)}</b></td><td class="n"><b>${fmt(r.cash)}</b></td><td class="n neg">${fmt(r.debt)}</td></tr>`).join('')}<tfoot><tr><td>Ҳамагӣ</td><td class="n" title="Хонандае, ки дар ду филиал мехонад, як бор ҳисоб шудааст">${inMonth.size}</td><td class="n">${fmt(T(r=>r.m.inc))}</td><td class="n">${fmt(T(r=>r.m.out))}</td><td class="n">${fmt(T(r=>r.m.profit))}</td><td class="n">${fmt(T(r=>r.cash))}</td><td class="n">${fmt(T(r=>r.debt))}</td></tr></tfoot></table></div><div class="mut" style="font-size:12px;margin-top:6px">Барои дидани як филиал ба номаш зер кунед ё дар боло филиалро интихоб кунед. Фойда ба як ҷо ҷамъ мешавад — ҳисоби шарикон дар саҳифаи «Шарикон».</div></div>`}
+    h+=`<div class="panel"><h3><span class="h3i">${ic('home')}</span> Аз рӯи филиалҳо — ${esc(ymName(ym))}</h3><div class="tw"><table><tr><th>Филиал</th><th class="n">Хонандагон</th><th class="n">Даромад</th><th class="n">Хароҷот (бо қарзҳо)</th><th class="n">Фойдаи соф</th><th class="n">Пул дар касса</th><th class="n">Қарзи хонандагон</th></tr>${rows.map(r=>`<tr class="cl" onclick="setBranch(${r.b.id})"><td><b>${esc(r.b.name)}</b></td><td class="n">${r.inM}</td><td class="n pos">${fmt(r.m.inc)}</td><td class="n">${fmt(r.m.out)}</td><td class="n ${r.m.profit>=0?'pos':'neg'}"><b>${fmt(r.m.profit)}</b></td><td class="n"><b>${fmt(r.cash)}</b></td><td class="n neg">${fmt(r.debt)}</td></tr>`).join('')}<tfoot><tr><td>Ҳамагӣ</td><td class="n" title="Хонандае, ки дар ду филиал мехонад, як бор ҳисоб шудааст">${inMonth.size}</td><td class="n">${fmt(T(r=>r.m.inc))}</td><td class="n">${fmt(T(r=>r.m.out))}</td><td class="n">${fmt(T(r=>r.m.profit))}</td><td class="n">${fmt(T(r=>r.cash))}</td><td class="n">${fmt(T(r=>r.debt))}</td></tr></tfoot></table></div><div class="mut" style="font-size:12px;margin-top:6px">Барои дидани як филиал ба номаш зер кунед ё дар боло филиалро интихоб кунед. Фойда ба як ҷо ҷамъ мешавад — ҳисоби шарикон дар саҳифаи «Шарикон».</div></div>`}
   h+=`<div class="panel"><h3>Хонандагон аз рӯи фанҳо — ${esc(ymName(ym))}</h3><div class="tw"><table><tr><th>Фан</th><th class="n">Хонандагон</th>${isOwner()?'<th class="n">Пардохт дар моҳ</th>':''}</tr>`;
   const payBySub={};if(isOwner())for(const c of C.cash)if(c.kind==='student'&&c._ym===ym){const e=C.enr[c.enrollment_id];const k=e?e.subject_id:0;payBySub[k]=(payBySub[k]||0)+num(c.amount)}
   for(const s of D.subjects){const n=bySub[s.id]?bySub[s.id].size:0;h+=`<tr><td>${esc(s.name)}</td><td class="n"><b>${n}</b></td>${isOwner()?`<td class="n">${money(payBySub[s.id]||0)}</td>`:''}</tr>`}
   h+=`</table></div></div>`;
   if(isOwner()){
     const ms=monthsBack(12).reverse();const mx=Math.max(1,...ms.map(m=>Math.max(C.fin[m]?.inc||0,C.fin[m]?.out||0)));
-    h+=`<div class="panel"><h3>Даромад, хароҷот ва фойда — 12 моҳ</h3><div class="chart">${ms.map(m=>{const f=C.fin[m]||{inc:0,out:0,profit:0};return `<div class="m" title="${esc(ymName(m))}: даромад ${money(f.inc)}, хароҷот ${money(f.out)}, фойда ${money(f.profit)}" onclick="S.ym='${m}';render()" style="cursor:pointer"><div class="bars"><i style="height:${f.inc/mx*150}px;background:var(--blue)"></i><i style="height:${f.out/mx*150}px;background:var(--orange)"></i><i style="height:${Math.max(0,f.profit)/mx*150}px;background:var(--green)"></i></div><small>${MONTHS[+m.slice(5)-1].slice(0,3)}</small></div>`}).join('')}</div>
+    h+=`<div class="panel"><h3>Даромад, хароҷот ва фойдаи соф — 12 моҳ</h3><div class="chart">${ms.map(m=>{const f=C.fin[m]||{inc:0,out:0,profit:0};return `<div class="m" title="${esc(ymName(m))}: даромад ${money(f.inc)}, хароҷот ${money(f.out)}, фойда ${money(f.profit)}" onclick="S.ym='${m}';render()" style="cursor:pointer"><div class="bars"><i style="height:${f.inc/mx*150}px;background:var(--blue)"></i><i style="height:${f.out/mx*150}px;background:var(--orange)"></i><i style="height:${Math.max(0,f.profit)/mx*150}px;background:var(--green)"></i></div><small>${MONTHS[+m.slice(5)-1].slice(0,3)}</small></div>`}).join('')}</div>
     <div class="legend"><span><i style="background:var(--blue)"></i>Даромад</span><span><i style="background:var(--orange)"></i>Хароҷот</span><span><i style="background:var(--green)"></i>Фойда</span></div></div>`;
   }
   if(isOwner()){const lb=ls('bk_last_backup');if(!lb||(new Date(todayStr())-new Date(lb))/864e5>7)h=`<div class="note" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="flex:1">${lb?'Аз нусхаи эҳтиётии охирин зиёда аз 7 рӯз гузашт.':'Ҳоло нусхаи эҳтиётӣ гирифта нашудааст.'} Нусха гиред, то маълумот ҳеҷ гоҳ гум нашавад.</span><button class="btn o s" onclick="backupExcel()">Нусха ба Excel</button></div>`+h}
-  if(isOwner()){const rows=D.teachers.map(t=>({t,b:C.tc[t.id].balance})).filter(r=>r.b>0).sort((a,b)=>b.b-a.b);const tot=rows.reduce((a,r)=>a+r.b,0);
-    h+=`<div class="panel" id="tdebt"><h3>Маоши пардохтнашудаи омӯзгорон<span class="sp"></span><span style="font-weight:700">${money(tot)}</span></h3>${rows.length?`<div class="tw"><table><tr><th>Омӯзгор</th><th class="n">Маош ҳисоб шуд (ҳамагӣ)</th><th class="n">Гирифт (аванс + маош)</th><th class="n">Бояд дода шавад</th></tr>${rows.map(r=>{const x=C.tc[r.t.id];return `<tr class="cl" onclick="teacherView(${r.t.id})"><td><b>${esc(r.t.name)}</b></td><td class="n">${fmt(x.open+x.earned)}</td><td class="n">${fmt(x.paid)}</td><td class="n"><b>${fmt(r.b)}</b></td></tr>`}).join('')}<tfoot><tr><td colspan="3">Ҳамагӣ</td><td class="n">${fmt(tot)}</td></tr></tfoot></table></div>`:'<div class="empty">Ҳамаи маошҳо пардохт шудаанд</div>'}</div>`}
+  if(isOwner())h+=`<div class="panel" id="cdebt"><h3><span class="h3i">${ic('bank')}</span> Қарзи умумии марказ<span class="sp"></span><span style="font-weight:800" class="neg">${money(C.debtAll)}</span></h3><div class="dgrid">
+    <div class="drow cl" onclick="centerDebtView('t')"><span>${ic('teachers')}</span><div><b>Маоши омӯзгорон</b><small>пардохтнашуда</small></div><b>${fmt(C.debtT)}</b></div>
+    <div class="drow cl" onclick="centerDebtView('r')"><span>${ic('kassa')}</span><div><b>Хароҷоти доимӣ</b><small>иҷора, андоз, барқ …</small></div><b>${fmt(C.debtR)}</b></div>
+    <div class="drow cl" onclick="centerDebtView('c')"><span>${ic('bank')}</span><div><b>Дигар қарзҳо</b><small>аз «Маълумоти ибтидоӣ»</small></div><b>${fmt(C.debtC)}</b></div></div>
+    <div class="mut" style="font-size:12px;margin-top:8px">Барои дидани ҷузъиёт (кӣ ва чӣ қадар) ба сатр зер кунед. Ҳамаи ин қарзҳо дар «Фойдаи соф» ба ҳисоб гирифта шудаанд.</div></div>`;
   // дарсҳои имрӯз
   const wd=((new Date().getDay()+6)%7)+1;const tg=C.groups.filter(g=>g.days.split(',').includes(String(wd)));
-  h+=`<div class="panel"><h3>Дарсҳои имрӯз — ${DAYS[wd-1]}</h3>${tg.length?`<div class="tw"><table><tr><th>Вақт</th><th>Фан</th><th>Омӯзгор</th><th class="n">Хонандагон</th></tr>${tg.map(g=>`<tr><td>${esc(g.time_from)}${g.time_to?'–'+esc(g.time_to):''}</td><td>${esc(sbName(g.subject_id))}</td><td>${esc(tName(g.teacher_id))}</td><td class="n">${g.students.length}</td></tr>`).join('')}</table></div>`:'<div class="empty">Имрӯз дарс нест</div>'}</div>`;
+  h+=`<div class="panel"><h3>Дарсҳои имрӯз — ${DAYS[wd-1]}</h3>${tg.length?`<div class="tw"><table><tr><th>Вақт</th><th>Фан</th><th>Омӯзгор</th><th>Синфхона</th><th class="n">Хонандагон</th></tr>${tg.map(g=>`<tr class="cl" onclick="groupView('${g.key}')"><td>${esc(g.time_from)}${g.time_to?'–'+esc(g.time_to):''}</td><td>${esc(sbName(g.subject_id))}${g.level?' <span class="chip o">'+esc(g.level)+'</span>':''}</td><td>${esc(tName(g.teacher_id))}</td><td>${g.room?esc(g.room):'<span class="mut">—</span>'}</td><td class="n">${g.students.length}</td></tr>`).join('')}</table></div>`:'<div class="empty">Имрӯз дарс нест</div>'}</div>`;
   return h;
 }
+
+function collectStats(ym){const C=S.C,D=S.D;let exp=0,got=0;const bySub={};
+  for(const s of D.students){const x=C.st[s.id];const mm=x.months.find(m=>m.ym===ym);if(!mm)continue;exp+=mm.amt;got+=mm.paid;
+    const parts=x.enr.filter(e=>!e.free).map(e=>[e.subject_id,(e._ch||[]).filter(c=>c.ym===ym).reduce((a,c)=>a+c.amt,0)]).filter(p=>p[1]>0);
+    const tot=parts.reduce((a,p)=>a+p[1],0)||1;
+    for(const [sid,amt] of parts){const b=bySub[sid]||(bySub[sid]={exp:0,got:0});b.exp+=amt;b.got+=mm.paid*amt/tot}}
+  return {exp:r2(exp),got:r2(got),left:r2(Math.max(0,exp-got)),bySub,cash:r2((C.fin[ym]||{}).stu||0)}}
+function collectPanel(ym){const k=collectStats(ym);const pc=k.exp>0?Math.min(100,Math.round(k.got/k.exp*100)):0;
+  const R=52,L=2*Math.PI*R,dash=L*pc/100;
+  const subs=Object.entries(k.bySub).sort((a,b)=>b[1].exp-a[1].exp);
+  return `<div class="panel coll"><h3><span class="h3i">${ic('cash')}</span> Пули хонандагон барои ${esc(ymName(ym))}</h3><div class="collg">
+   <div class="donut"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="${R}" fill="none" stroke="#EEF2F7" stroke-width="16"/>${pc>0?`<circle cx="70" cy="70" r="${R}" fill="none" stroke="url(#cg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${dash} ${L}" transform="rotate(-90 70 70)"/>`:''}<defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="var(--blue)"/><stop offset="1" stop-color="var(--green)"/></linearGradient></defs></svg><div><b>${pc}%</b><small>ҷамъ шуд</small></div></div>
+   <div class="cstats"><div><small>Бояд ҷамъ шавад</small><b>${money(k.exp)}</b></div><div><small>Ҷамъ шуд</small><b class="pos">${money(k.got)}</b></div><div><small>Боқӣ монд</small><b class="neg">${money(k.left)}</b></div><div><small>Дар ин моҳ ба касса омад</small><b>${money(k.cash)}</b></div></div>
+   <div class="cbars">${subs.length?subs.map(([sid,b])=>{const p=b.exp>0?Math.min(100,Math.round(b.got/b.exp*100)):0;return `<div class="cbar"><div class="cbl"><span>${esc(sbName(+sid))}</span><span class="mut">${fmt(Math.round(b.got))} / ${fmt(Math.round(b.exp))} · ${p}%</span></div><div class="cbt"><i style="width:${p}%"></i></div></div>`}).join(''):'<div class="empty">Барои ин моҳ пул ҳисоб нашудааст</div>'}</div></div>
+   <div class="mut" style="font-size:12px;margin-top:8px">«Ҷамъ шуд» — пардохтҳое, ки ба ҳамин моҳ рафтанд (пардохт аввал қарзҳои кӯҳнаро мепӯшонад). Хонандагони ройгон ҳисоб намешаванд.</div></div>`}
+function centerDebtView(focus){const C=S.C,D=S.D;
+  const tr=D.teachers.map(t=>({t,b:C.tc[t.id].balance})).filter(r=>r.b>0).sort((a,b)=>b.b-a.b);
+  const rr=[];for(const r of (D.recurring||[]))for(const m of C.rec[r.id].months)if(m.left>0)rr.push({r,m});
+  rr.sort((a,b)=>a.m.ym.localeCompare(b.m.ym));
+  const cr=D.creditors.filter(c=>c.kind==='payable'&&C.cr[c.id].left>0);
+  let h=`<div class="cards"><div class="kpi rd"><small>Ҳамагӣ қарзи марказ</small><b>${money(C.debtAll)}</b></div><div class="kpi o"><small>Маоши омӯзгорон</small><b>${money(C.debtT)}</b></div><div class="kpi o"><small>Хароҷоти доимӣ</small><b>${money(C.debtR)}</b></div><div class="kpi o"><small>Дигар қарзҳо</small><b>${money(C.debtC)}</b></div></div>`;
+  h+=`<div class="panel" id="cd_t"><h3>${ic('teachers')} Маоши пардохтнашудаи омӯзгорон<span class="sp"></span>${money(C.debtT)}</h3>${tr.length?`<div class="tw"><table><tr><th>Омӯзгор</th><th class="n">Ҳисоб шуд (ҳамагӣ)</th><th class="n">Гирифт</th><th class="n">Бояд дода шавад</th></tr>${tr.map(r=>{const x=C.tc[r.t.id];return `<tr class="cl" onclick="teacherView(${r.t.id})"><td><b>${esc(r.t.name)}</b></td><td class="n">${fmt(x.open+x.earned)}</td><td class="n">${fmt(x.paid)}</td><td class="n neg"><b>${fmt(r.b)}</b></td></tr>`}).join('')}</table></div>`:'<div class="empty">Ҳамаи маошҳо пардохт шудаанд</div>'}</div>`;
+  h+=`<div class="panel" id="cd_r"><h3>${ic('kassa')} Хароҷоти доимии насупорида<span class="sp"></span>${money(C.debtR)}</h3>${rr.length?`<div class="tw"><table><tr><th>Хароҷот</th>${S.branch==='all'?'<th>Филиал</th>':''}<th>Моҳ</th><th class="n">Бояд</th><th class="n">Пардохт шуд</th><th class="n">Қарз</th></tr>${rr.map(({r,m})=>`<tr><td><b>${esc(r.name)}</b></td>${S.branch==='all'?`<td>${esc(brName(r.branch_id))}</td>`:''}<td>${esc(ymName(m.ym))}</td><td class="n">${fmt(m.owed)}</td><td class="n">${fmt(m.paid)}</td><td class="n neg"><b>${fmt(m.left)}</b></td></tr>`).join('')}</table></div>`:'<div class="empty">Ҳамааш пардохт шудааст</div>'}</div>`;
+  h+=`<div class="panel" id="cd_c"><h3>${ic('bank')} Дигар қарзҳои марказ<span class="sp"></span>${money(C.debtC)}</h3>${cr.length?`<div class="tw"><table><tr><th>Ба кӣ</th>${S.branch==='all'?'<th>Филиал</th>':''}<th class="n">Боқимонда</th><th>Эзоҳ</th></tr>${cr.map(c=>`<tr><td><b>${esc(c.name)}</b></td>${S.branch==='all'?`<td>${esc(brName(c.branch_id))}</td>`:''}<td class="n neg"><b>${fmt(C.cr[c.id].left)}</b></td><td class="mut">${esc(c.note||'')}</td></tr>`).join('')}</table></div>`:'<div class="empty">Қарз нест</div>'}</div>`;
+  modal('Қарзи умумии марказ'+(S.branch!=='all'?' — '+esc(brName(S.branch)):''),h,'',true);
+  if(focus)setTimeout(()=>{const el=$('cd_'+focus);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},80)}
 
 /* ================= КАССА ================= */
 function pgKassa(){
@@ -564,9 +666,10 @@ function pgKassa(){
     ${F.kd==='day'?`<input type="date" class="f" style="width:auto" value="${F.kday}" onchange="S.filters.kday=this.value;render(true)">`:monthSel('kym',F.kym,"S.filters.kym=this.value;render(true)",isAdmin()?monthsBack(2):monthsBack(36))}
     <select class="f" style="width:auto" onchange="S.filters.kk=this.value;render(true)"><option value="">Ҳама намудҳо</option>${Object.entries(KIND).map(([k,t])=>`<option value="${k}" ${F.kk===k?'selected':''}>${t}</option>`).join('')}</select></div>`;
   if(isAdmin()&&F.kd==='day'&&F.kday<dateOf(new Date(new Date().getFullYear(),new Date().getMonth()-1,1)))h+=`<div class="note">Ба админ танҳо сабтҳои моҳи ҷорӣ ва гузашта нишон дода мешаванд.</div>`;
+  {const t={};let inn=0,out=0;for(const c of list){t[c.kind]=(t[c.kind]||0)+num(c.amount);if(cashSign(c)>0)inn+=num(c.amount);else out+=num(c.amount)}
+    const per=F.kd==='day'?dmy(F.kday):ymName(F.kym);
+    h+=`<div class="ksum"><div class="kpi gr"><small>Даромад — ${esc(per)}</small><b>${money(inn)}</b></div><div class="kpi rd"><small>Хароҷот — ${esc(per)}</small><b>${money(out)}</b></div><div class="kpi ${inn-out>=0?'':'rd'}"><small>Фарқ (даромад − хароҷот)</small><b class="${inn-out>=0?'pos':'neg'}">${money(r2(inn-out))}</b></div><div class="kpi o"><small>Шумораи сабтҳо</small><b>${list.length}</b></div></div>${Object.keys(t).length?`<div class="kchips">${Object.entries(t).map(([k,v])=>`<span class="chip ${IN_KINDS.includes(k)?'g':'o'}">${KIND[k]}: <b>${fmt(v)}</b></span>`).join('')}</div>`:''}`}
   h+=cashTable(list.slice().reverse(),true);
-  if(isOwner()){const t={};let inn=0,out=0;for(const c of list){t[c.kind]=(t[c.kind]||0)+num(c.amount);if(cashSign(c)>0)inn+=num(c.amount);else out+=num(c.amount)}
-    h+=`<div class="cards" style="margin-top:12px"><div class="kpi gr"><small>Ҳамагӣ даромад ба касса</small><b>${money(inn)}</b></div><div class="kpi rd"><small>Ҳамагӣ баромад аз касса</small><b>${money(out)}</b></div>${Object.entries(t).map(([k,v])=>`<div class="kpi o"><small>${KIND[k]}</small><b>${money(v)}</b></div>`).join('')}</div>`}
   h+=`</div>`;
   return h;
 }
@@ -575,6 +678,7 @@ function cashWho(c){
   if(c.kind==='teacher')return `<b>${esc(tName(c.teacher_id))}</b> <span class="chip o">${c.sub==='salary'?'маош':'аванс'}</span>`;
   if(c.kind==='partner_in'||c.kind==='partner_out')return `<b>${esc(pName(c.partner_id))}</b>`;
   if(c.kind==='creditor'){const k={pay:'пардохти қарз',take:'қарз гирифт',collect:'қарз баргашт',lend:'қарз дод'}[c.sub]||'';return `<b>${esc(S.C.cred[c.creditor_id]?.name||'—')}</b> <span class="chip o">${k}</span>`}
+  if(c.kind==='expense'&&c.recurring_id)return `<b>${esc(c.category||'')}</b> <span class="chip o">доимӣ · ${esc(ymName(c.for_ym||c._ym))}${c.sub==='full'?' · пӯшида':''}</span>`;
   return esc(c.category||'');
 }
 function cashTable(list,actions){
@@ -602,6 +706,11 @@ function cashForm(kind,c,inModal){
     f+=`<div class="fld"><label>Қарздор / қарздеҳ</label><select class="f" name="creditor_id" required><option value="">—</option>${optList(D.creditors,c.creditor_id,x=>x.name+(x.kind==='payable'?' (марказ қарздор)':' (ба марказ қарздор)'))}</select></div>
         <div class="fld"><label>Амал</label><select class="f" name="sub">${[['pay','Марказ қарзро пардохт кард'],['take','Марказ қарз гирифт'],['collect','Қарзи ба марказ баргашт'],['lend','Марказ қарз дод']].map(([k,t])=>`<option value="${k}" ${c.sub===k?'selected':''}>${t}</option>`).join('')}</select></div>`;
     if(!D.creditors.length)f+=`<div class="note" style="grid-column:1/-1">Аввал дар «Маълумоти ибтидоӣ» қарздор ё қарздеҳро илова кунед.</div>`;
+  }else if(kind==='expense'&&(D.recurring||[]).length){
+    const recs=(D.recurring||[]).filter(r=>!r.end_ym||r.end_ym>=ymAdd(curYM(),-3)||r.id===c.recurring_id);
+    f+=`<div class="fld"><label>Хароҷоти доимӣ</label><select class="f" name="recurring_id" onchange="cfRec(this,'${P}')"><option value="">— не, хароҷоти дигар —</option>${recs.map(r=>`<option value="${r.id}" ${r.id===c.recurring_id?'selected':''}>${esc(r.name)} (${fmt(r.amount)} с./моҳ)</option>`).join('')}</select></div>
+      <div class="fld" id="cf${P}_cat" ${c.recurring_id?'style="display:none"':''}><label>Барои чӣ (категория)</label><input class="f" name="category" list="cats" value="${esc(c.category||'')}"><datalist id="cats">${EXP_CATS.map(x=>`<option value="${x}">`).join('')}</datalist></div>
+      <div id="cf${P}_rec" style="grid-column:1/-1">${c.recurring_id?recPayFields(c.recurring_id,c):''}</div>`;
   }else{
     f+=`<div class="fld"><label>${kind==='expense'?'Барои чӣ (категория)':'Аз куҷо'}</label><input class="f" name="category" list="cats" value="${esc(c.category||'')}" required><datalist id="cats">${(kind==='expense'?EXP_CATS:['Китоб фурӯхт','Сертификат','Иҷораи синф','Дигар']).map(x=>`<option value="${x}">`).join('')}</datalist></div>`;
   }
@@ -618,6 +727,14 @@ function stuDebtInfo(sid){const x=S.C.st[sid];if(!x)return '';
   return `<div class="note" style="margin:0">Қарзи ҳозира: <b class="${x.debt>0?'neg':'pos'}">${money(Math.max(0,x.debt))}</b>${x.adv>0?` · Пешпардохт: <b class="pos">${money(x.adv)}</b>`:''}${owe.length?' · '+owe.map(m=>`<span class="chip r">${m.ym==='open'?'Қарзи ибтидоӣ':esc(ymName(m.ym))}: ${fmt(m.left)}</span>`).join(''):''}</div>`}
 function tchInfo(tid){const x=S.C.tc[tid];if(!x)return '';if(isAdmin())return '';return `<div class="note" style="margin:0">Маоши ин моҳ: <b>${money(x.earn[curYM()]||0)}</b> · Гирифт дар ин моҳ: <b>${money(x.paidM[curYM()]||0)}</b> · Боқимонда: <b class="${x.balance>=0?'pos':'neg'}">${money(x.balance)}</b> ${x.balance<0?'(омӯзгор қарздор)':''}</div>`}
 function cfStudent(P){const sid=$('cf'+P+'_st_v').value;$('cf'+P+'_enr').innerHTML=enrOptions(sid);$('cf'+P+'_info').innerHTML=stuDebtInfo(sid)}
+function recPayFields(rid,c){c=c||{};const r=(S.D.recurring||[]).find(x=>x.id===+rid);if(!r)return '';const x=S.C.rec[r.id]||{months:[]};
+  const owe=x.months.filter(m=>m.left>0).map(m=>m.ym);const cur=c.for_ym||owe[0]||curYM();
+  const ms=[...new Set([...owe,...ymRange(ymAdd(curYM(),-2),ymAdd(curYM(),1)),cur])].sort();
+  return `<div class="grid2"><div class="fld"><label>Барои моҳи</label><select class="f" name="for_ym">${ms.map(m=>{const mm=x.months.find(z=>z.ym===m);return `<option value="${m}" ${m===cur?'selected':''}>${ymName(m)}${mm&&mm.left>0?' — қарз '+fmt(mm.left):(mm&&mm.owed&&!mm.left?' — пардохт шуд':'')}</option>`}).join('')}</select></div>
+   <div class="fld"><label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;color:var(--ink);font-size:13.5px;background:#F7FAFD;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:18px"><input type="checkbox" name="full" ${c.sub==='full'?'checked':''} style="margin-top:3px"><span>Ҳисоби ин моҳ <b>пурра пӯшида шуд</b> (масалан, пули барқ камтар омад)</span></label></div></div>
+   ${owe.length?`<div class="note" style="margin:6px 0 0">Қарзи «${esc(r.name)}»: ${x.months.filter(m=>m.left>0).map(m=>`<span class="chip r">${esc(ymName(m.ym))}: ${fmt(m.left)}</span>`).join('')}</div>`:''}`}
+function cfRec(sel,P){const on=!!sel.value;$('cf'+P+'_cat').style.display=on?'none':'';$('cf'+P+'_rec').innerHTML=on?recPayFields(sel.value):'';
+  const amt=sel.form.querySelector('[name=amount]');if(on&&!amt.value){const r=(S.D.recurring||[]).find(x=>x.id===+sel.value);const x=S.C.rec[r.id];const m=x&&x.months.find(z=>z.left>0);amt.value=m?m.left:r.amount}}
 function cfTeacher(tid,P){$('cf'+P+'_info').innerHTML=tchInfo(tid)}
 async function cashSave(ev,kind,id,inModal){
   ev.preventDefault();const fd=Object.fromEntries(new FormData(ev.target));
@@ -628,7 +745,10 @@ async function cashSave(ev,kind,id,inModal){
   if(kind==='teacher'){row.teacher_id=+fd.teacher_id;row.sub=fd.sub}
   if(kind==='partner_in'||kind==='partner_out'){row.partner_id=+fd.partner_id;row.category=fd.category||null}
   if(kind==='creditor'){if(!fd.creditor_id)return toast('Интихоб кунед',1);row.creditor_id=+fd.creditor_id;row.sub=fd.sub}
-  if(kind==='expense'||kind==='income')row.category=fd.category;
+  if(kind==='expense'||kind==='income')row.category=fd.category||null;
+  if(kind==='expense'){row.recurring_id=fd.recurring_id?+fd.recurring_id:null;
+    if(row.recurring_id){const r=(S.D.recurring||[]).find(x=>x.id===row.recurring_id);row.category=r?r.name:row.category;row.for_ym=fd.for_ym||curYM();row.sub=fd.full?'full':null}
+    else{row.for_ym=null;row.sub=null;if(!row.category)return toast('Барои чӣ будани хароҷотро нависед',1)}}
   try{await rpc('bk_save',{p_code:S.code,p_table:'cash',p_row:row});toast(id?'Тағир сабт шуд':'Сабт шуд');if(inModal)closeModal();else ev.target.reset();await reload();if(inModal&&row.student_id&&kind==='student')studentView(row.student_id);if(inModal&&kind==='teacher')teacherView(row.teacher_id)}catch(e){toast(e.message,1)}
 }
 function cashEdit(id){const c=S.C.cash.find(x=>x.id===id);modal('Тағир додани сабти касса',cashForm(c.kind,c,1));}
@@ -644,35 +764,74 @@ function pickFilter(id){const p=PICK[id],inp=$(id);const q=inp.value.trim().toLo
   l.innerHTML=it.length?it.map(x=>`<div onmousedown="pickSet('${id}',${x.id})">${esc(x.name)}</div>`).join(''):'<div class="mut">Ёфт нашуд</div>'}
 function pickSet(id,v){const p=PICK[id];const x=p.items.find(i=>i.id===v);$(id+'_v').value=v;$(id).value=x?x.name:'';const l=$(id+'_l');if(l)l.remove();if(p.onpick)eval(p.onpick)}
 
+/* ================= ХАРОҶОТИ ДОИМӢ ================= */
+const REC_NAMES=['Иҷораи бино','Андоз','Барқ (свет)','Об','Газ','Интернет','Телефон','Посбон','Тозакунӣ','Хизматрасонии бонк'];
+function pgRecurring(){const D=S.D,C=S.C,cm=curYM();const list=(D.recurring||[]).slice().sort((a,b)=>(a.end_ym?1:0)-(b.end_ym?1:0)||a.name.localeCompare(b.name));
+  let h=`<div class="note">Хароҷоте, ки марказ <b>ҳар моҳ</b> бояд кунад (иҷора, андоз, барқ …), як бор ин ҷо навишта мешавад. Барнома ҳар моҳ онро худкор ҳисоб мекунад: агар пардохт нашуда бошад, ҳамчун <b>қарзи марказ</b> нишон медиҳад ва дар «Фойдаи соф» ба ҳисоб мегирад. Пардохт дар <b>Касса → Хароҷот</b> бо интихоби ҳамин хароҷот сабт мешавад — дубора ҳисоб намешавад.</div>`;
+  h+=`<div class="bar"><span class="grow"></span>${isOwner()?`<button class="btn o" onclick="recForm()">${ic('plus')}Хароҷоти доимии нав</button>`:''}</div>`;
+  const tot=r2(list.filter(r=>!r.end_ym||r.end_ym>=cm).reduce((a,r)=>a+num(r.amount),0));
+  const debt=r2(list.reduce((a,r)=>a+C.rec[r.id].left,0));
+  const mm=list.reduce((a,r)=>{const m=C.rec[r.id].months.find(z=>z.ym===cm);return a+(m?m.left:0)},0);
+  h+=`<div class="cards"><div class="kpi o"><small>Дар як моҳ (ҳамагӣ)</small><b>${money(tot)}</b></div><div class="kpi rd"><small>Насупорида дар ${esc(ymName(cm))}</small><b>${money(r2(mm))}</b></div><div class="kpi rd"><small>Қарзи умумӣ (ҳамаи моҳҳо)</small><b>${money(debt)}</b></div></div>`;
+  if(!list.length)return h+`<div class="panel empty">Ҳоло хароҷоти доимӣ нест.${isOwner()?' «Хароҷоти доимии нав»-ро пахш кунед.':' Соҳибкорон онро илова мекунанд.'}</div>`;
+  h+=`<div class="tw"><table><tr><th>Хароҷот</th>${S.branch==='all'?'<th>Филиал</th>':''}<th class="n">Дар як моҳ</th><th>Аз моҳи</th><th>${esc(ymName(cm))}</th><th class="n">Қарз</th><th></th></tr>${list.map(r=>{const x=C.rec[r.id];const m=x.months.find(z=>z.ym===cm);const ended=r.end_ym&&r.end_ym<cm;
+    return `<tr class="cl" onclick="recView(${r.id})"><td><b>${esc(r.name)}</b>${ended?' <span class="chip r">қатъ шуд</span>':''}${r.note?`<br><span class="mut" style="font-size:12px">${esc(r.note)}</span>`:''}</td>${S.branch==='all'?`<td>${esc(brName(r.branch_id))}</td>`:''}<td class="n">${fmt(r.amount)}</td><td>${esc(ymName(r.start_ym))}${r.end_ym?' – '+esc(ymName(r.end_ym)):''}</td><td>${m?(m.left>0?`<span class="chip r">боқӣ ${fmt(m.left)}</span>`:'<span class="chip g">пардохт шуд</span>'):'<span class="mut">—</span>'}</td><td class="n ${x.left>0?'neg':''}"><b>${fmt(x.left)}</b></td><td style="white-space:nowrap" onclick="event.stopPropagation()">${isAdmin()&&!ended?`<button class="btn o s" onclick="recPay(${r.id})">${ic('plus')}Пардохт</button>`:''}${isOwner()?`<button class="btn g s" onclick="recForm(${r.id})">${ic('edit')}</button>`:''}</td></tr>`}).join('')}</table></div>`;
+  return h}
+function recView(id){const r=(S.D.recurring||[]).find(x=>x.id===id);const x=S.C.rec[id];
+  modal(esc(r.name)+(S.branch==='all'?' — '+esc(brName(r.branch_id)):''),`<div class="info"><div><small>Дар як моҳ</small><b>${money(r.amount)}</b></div><div><small>Аз моҳи</small>${esc(ymName(r.start_ym))}</div><div><small>То моҳи</small>${r.end_ym?esc(ymName(r.end_ym)):'идома дорад'}</div><div><small>Ҳамагӣ пардохт шуд</small>${money(x.paid)}</div><div><small>Қарз</small><b class="${x.left>0?'neg':''}">${money(x.left)}</b></div></div>
+  <div class="tw"><table><tr><th>Моҳ</th><th class="n">Бояд</th><th class="n">Пардохт шуд</th><th class="n">Қарз</th></tr>${x.months.slice().reverse().map(m=>`<tr><td>${esc(ymName(m.ym))}${m.full?' <span class="chip g">пӯшида</span>':''}</td><td class="n">${fmt(m.owed)}</td><td class="n pos">${fmt(m.paid)}</td><td class="n ${m.left>0?'neg':''}"><b>${fmt(m.left)}</b></td></tr>`).join('')||'<tr><td colspan=4 class="empty">—</td></tr>'}</table></div>`,
+  `${isAdmin()&&!(r.end_ym&&r.end_ym<curYM())?`<button class="btn o" onclick="recPay(${id})">${ic('plus')}Пардохт</button>`:''}${isOwner()?`<button class="btn g" onclick="recForm(${id})">${ic('edit')}Тағир</button>`:''}`,true)}
+function recPay(id){const r=(S.D.recurring||[]).find(x=>x.id===id);const x=S.C.rec[id];const m=x.months.find(z=>z.left>0);
+  modal('Пардохти хароҷот — '+esc(r.name),cashForm('expense',{recurring_id:id,for_ym:m?m.ym:curYM(),amount:m?m.left:r.amount},1))}
+function recForm(id){const r=id?(S.D.recurring||[]).find(x=>x.id===id):{start_ym:curYM()};
+  const ms=[];for(let k=-24;k<=12;k++)ms.push(ymAdd(curYM(),k));
+  const bsel=!id?`<div class="fld"><label>Филиал</label><select class="f" name="branch_id" required>${branchesAll().map(b=>`<option value="${b.id}" ${S.branch===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select></div>`:`<div class="fld"><label>Филиал</label><input class="f" value="${esc(brName(r.branch_id))}" disabled></div>`;
+  modal(id?'Тағири хароҷоти доимӣ':'Хароҷоти доимии нав',`<form id="rcf" onsubmit="recSave(event,${id||'null'})"><div class="grid2">
+   <div class="fld"><label>Ном (барои чӣ)</label><input class="f" name="name" list="recn" value="${esc(r.name||'')}" required placeholder="масалан: Иҷораи бино"><datalist id="recn">${REC_NAMES.map(x=>`<option value="${x}">`).join('')}</datalist></div>
+   <div class="fld"><label>Маблағ дар як моҳ (сомонӣ)</label><input class="f" name="amount" inputmode="decimal" value="${r.amount??''}" required></div>
+   ${bsel}
+   <div class="fld"><label>Аз моҳи</label><select class="f" name="start_ym">${ms.map(m=>`<option value="${m}" ${m===r.start_ym?'selected':''}>${ymName(m)}</option>`).join('')}</select></div>
+   <div class="fld"><label>То моҳи (агар қатъ шуд)</label><select class="f" name="end_ym"><option value="">— идома дорад —</option>${ms.map(m=>`<option value="${m}" ${m===r.end_ym?'selected':''}>${ymName(m)}</option>`).join('')}</select></div>
+   <div class="fld"><label>Эзоҳ</label><input class="f" name="note" value="${esc(r.note||'')}"></div></div>
+   <div class="note" style="margin-top:10px">Агар маблағ иваз шавад (масалан, иҷора аз моҳи нав гарон шуд): ин хароҷотро бо «То моҳи» қатъ кунед ва хароҷоти навро аз моҳи нав илова кунед — моҳҳои пешина бо маблағи кӯҳна мемонанд. Барои барқ ва об, ки ҳар моҳ фарқ мекунад, маблағи миёнаро нависед ва ҳангоми пардохт «пурра пӯшида шуд»-ро интихоб кунед.</div></form>`,
+  `${id?`<button class="btn r" onclick="recDel(${id})">Нест кардан</button><span style="flex:1"></span>`:''}<button class="btn g" onclick="closeModal()">Бекор</button><button class="btn o" onclick="$('rcf').requestSubmit()">${ic('check')}Сабт</button>`)}
+async function recSave(ev,id){ev.preventDefault();const fd=Object.fromEntries(new FormData(ev.target));
+  const row={name:fd.name.trim(),amount:num(fd.amount),start_ym:fd.start_ym,end_ym:fd.end_ym||null,note:fd.note||null};
+  if(row.end_ym&&row.end_ym<row.start_ym)return toast('«То моҳи» набояд пеш аз «Аз моҳи» бошад',1);
+  if(id)row.id=id;else row.branch_id=+fd.branch_id;
+  try{await rpc('bk_save',{p_code:S.code,p_table:'recurring',p_row:row});closeModal();toast('Сабт шуд');await reload()}catch(e){toast(e.message,1)}}
+async function recDel(id){if(!confirm('Ин хароҷоти доимиро нест кунем?'))return;try{await rpc('bk_delete',{p_code:S.code,p_table:'recurring',p_id:id});closeModal();toast('Нест шуд');await reload()}catch(e){toast(e.message,1)}}
+
 /* ================= ХОНАНДАГОН ================= */
 function pgStudents(){
   const D=S.D,C=S.C,F=S.filters;F.sq=F.sq||'';F.ss=F.ss||'active';F.sf=F.sf||'';F.st=F.st||'';
   let list=D.students.filter(s=>{const x=C.st[s.id];
-    if(F.ss==='active'&&!x.active)return false;if(F.ss==='left'&&x.active)return false;if(F.ss==='debt'&&x.debt<=0)return false;if(F.ss==='free'&&!x.enr.some(e=>e.free&&enrActiveNow(e)))return false;
+    if(F.ss==='active'&&!x.active)return false;if(F.ss==='left'&&(x.active||x.inactive))return false;if(F.ss==='inactive'&&!x.inactive)return false;if(F.ss==='contract'&&!s.contract)return false;if(F.ss==='nocontract'&&s.contract)return false;if(F.ss==='debt'&&x.debt<=0)return false;if(F.ss==='free'&&!x.enr.some(e=>e.free&&enrActiveNow(e)))return false;
     if(F.sf&&!x.enr.some(e=>String(e.subject_id)===F.sf&&enrActiveNow(e)))return false;
     if(F.st&&!x.enr.some(e=>String(e.teacher_id)===F.st&&enrActiveNow(e)))return false;
     if(F.sq){const q=F.sq.toLowerCase();return (s.name+' '+(s.phone||'')+' '+(s.parent_phone||'')).toLowerCase().includes(q)}return true});
   let h=`<div class="bar"><span class="sbox grow">${ic('search')}<input class="f" id="sq" placeholder="Ҷустуҷӯ бо ном ё телефон…" value="${esc(F.sq)}" oninput="S.filters.sq=this.value;render(true)"></span>
-   <select class="f" style="width:auto" onchange="S.filters.ss=this.value;render(true)">${[['active','Фаъол'],['all','Ҳама'],['debt','Қарздорҳо'],['free','Ройгон'],['left','Тарккарда']].map(([k,t])=>`<option value="${k}" ${F.ss===k?'selected':''}>${t}</option>`).join('')}</select>
+   <select class="f" style="width:auto" onchange="S.filters.ss=this.value;render(true)">${[['active','Фаъол'],['all','Ҳама'],['debt','Қарздорҳо'],['free','Ройгон'],['contract','Бо шартнома'],['nocontract','Бе шартнома'],['inactive','Ғайрифаъол'],['left','Тарккарда']].map(([k,t])=>`<option value="${k}" ${F.ss===k?'selected':''}>${t}</option>`).join('')}</select>
    <select class="f" style="width:auto" onchange="S.filters.sf=this.value;render(true)"><option value="">Ҳама фанҳо</option>${optList(D.subjects,F.sf)}</select>
    <select class="f" style="width:auto" onchange="S.filters.st=this.value;render(true)"><option value="">Ҳама омӯзгорон</option>${optList(D.teachers,F.st)}</select>
    ${isAdmin()?`<button class="btn o" onclick="studentForm()">${ic("plus")}Хонандаи нав</button>`:''}</div>`;
-  h+=`<div class="cards"><div class="kpi"><small>Ҳамагӣ хонандагон (ба қайд)</small><b>${D.students.length}</b></div><div class="kpi gr"><small>Фаъол</small><b>${D.students.filter(s=>C.st[s.id].active).length}</b></div><div class="kpi o"><small>Дар рӯйхат</small><b>${list.length}</b></div><div class="kpi rd"><small>Қарзи рӯйхат</small><b>${money(list.reduce((a,s)=>a+Math.max(0,C.st[s.id].debt),0))}</b></div></div>`;
+  h+=`<div class="cards"><div class="kpi gr"><small>Фаъол</small><b>${D.students.filter(s=>C.st[s.id].active).length}</b></div><div class="kpi"><small>Бо шартнома (аз фаъолҳо)</small><b>${D.students.filter(s=>C.st[s.id].active&&s.contract).length}</b></div>${D.students.some(s=>C.st[s.id].inactive)?`<div class="kpi rd cl" style="cursor:pointer" onclick="S.filters.ss='inactive';render(true)"><small>Ғайрифаъол (қарздор)</small><b>${D.students.filter(s=>C.st[s.id].inactive).length}</b></div>`:''}<div class="kpi o"><small>Дар рӯйхат</small><b>${list.length}</b></div><div class="kpi rd"><small>Қарзи рӯйхат</small><b>${money(list.reduce((a,s)=>a+Math.max(0,C.st[s.id].debt),0))}</b></div></div>`;
   if(!list.length)return h+'<div class="panel empty">Хонанда ёфт нашуд</div>';
   h+=`<div class="tw"><table><tr><th>#</th><th>Ному насаб</th><th>Телефон</th><th>Курсҳо (фан · омӯзгор · вақт)</th><th class="n">Пули моҳ</th><th class="n">Қарз</th></tr>`;
   list.forEach((s,i)=>{const x=C.st[s.id];const act=x.enr.filter(enrActiveNow);
-    h+=`<tr class="cl" onclick="studentView(${s.id})"><td class="mut">${i+1}</td><td><b>${esc(s.name)}</b>${x.active?'':' <span class="chip r">тарк кард</span>'}</td><td>${esc(s.phone||'')}</td><td>${act.map(e=>`<span class="chip ${e.free?'g':''}">${S.branch==='all'?esc(brName(e.branch_id))+' · ':''}${esc(sbName(e.subject_id))} · ${esc(tName(e.teacher_id))} · ${daysTxt(e.days)} ${esc(e.time_from||'')}${e.free?' · ройгон':''}</span>`).join(' ')||'<span class="mut">—</span>'}</td><td class="n">${fmt(act.reduce((a,e)=>a+feeNow(e),0))}</td><td class="n ${x.debt>0?'neg':'pos'}"><b>${x.debt>0?fmt(x.debt):(x.adv>0?'+'+fmt(x.adv):'0')}</b></td></tr>`});
+    h+=`<tr class="cl" onclick="studentView(${s.id})"><td class="mut">${i+1}</td><td><b>${esc(s.name)}</b>${x.inactive?' <span class="chip r">ғайрифаъол</span>':(x.active?'':' <span class="chip r">тарк кард</span>')}${s.contract?' <span class="chip g" title="Шартнома дорад">шартнома</span>':''}</td><td>${esc(s.phone||'')}</td><td>${act.map(e=>`<span class="chip ${e.free?'g':''}">${S.branch==='all'?esc(brName(e.branch_id))+' · ':''}${esc(sbName(e.subject_id))} · ${esc(tName(e.teacher_id))} · ${daysTxt(e.days)} ${esc(e.time_from||'')}${e.free?' · ройгон':''}</span>`).join(' ')||'<span class="mut">—</span>'}</td><td class="n">${fmt(act.reduce((a,e)=>a+feeNow(e),0))}</td><td class="n ${x.debt>0?'neg':'pos'}"><b>${x.debt>0?fmt(x.debt):(x.adv>0?'+'+fmt(x.adv):'0')}</b></td></tr>`});
   return h+'</table></div>';
 }
 function studentView(id){
   const s=S.C.stu[id],x=S.C.st[id];if(!s)return;
-  let h=`<div class="info"><div><small>Телефон</small>${esc(s.phone||'—')}</div><div><small>Падару модар</small>${esc(s.parent_name||'—')} ${esc(s.parent_phone||'')}</div><div><small>Мактаб / синф</small>${esc(s.school||'—')}</div><div><small>Санаи таваллуд</small>${dmy(s.birth_date)||'—'}</div><div><small>Суроға</small>${esc(s.address||'—')}</div><div><small>Ба қайд гирифта шуд</small>${dmy(s.created_at)}</div>${s.note?`<div><small>Эзоҳ</small>${esc(s.note)}</div>`:''}</div>`;
+  let h=`<div class="info"><div><small>Телефон</small>${esc(s.phone||'—')}</div><div><small>Падару модар</small>${esc(s.parent_name||'—')} ${esc(s.parent_phone||'')}</div><div><small>Мактаб / синф</small>${esc(s.school||'—')}</div><div><small>Санаи таваллуд</small>${dmy(s.birth_date)||'—'}</div><div><small>Суроға</small>${esc(s.address||'—')}</div><div><small>Ба қайд гирифта шуд</small>${dmy(s.created_at)}</div><div><small>Шартнома</small>${s.contract?'<span class="chip g">дорад</span>':'<span class="chip r">надорад</span>'}</div>${s.note?`<div><small>Эзоҳ</small>${esc(s.note)}</div>`:''}</div>`;
+  if(x.inactive)h+=`<div class="note" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1">Хонанда <b>ғайрифаъол</b> аст${s.inactive_at?' (аз '+dmy(s.inactive_at)+')':''}: дар шумораи хонандагон ҳисоб намешавад${x.debt>0?`, вале қарзаш <b class="neg">${money(x.debt)}</b> боқӣ аст ва дар «Қарздорҳо» намоён мемонад.`:'. Қарзаш пардохт шуд — акнун метавонед ӯро нест кунед.'}</span>${isAdmin()?`<button class="btn g s" onclick="stuActivate(${id})">Аз нав фаъол кардан</button>${x.debt<=0?`<button class="btn r s" onclick="studentDel(${id})">${ic('trash')}Нест кардан</button>`:''}`:''}</div>`;
   h+=`<div class="cards"><div class="kpi"><small>Ҳисоб шуд (ҳамагӣ)</small><b>${money(x.charged+x.open)}</b></div><div class="kpi gr"><small>Пардохт кард</small><b>${money(x.paid)}</b></div><div class="kpi ${x.debt>0?'rd':'gr'}"><small>${x.debt>0?'Қарз':'Пешпардохт'}</small><b>${money(x.debt>0?x.debt:x.adv)}</b></div></div>`;
   h+=`<div class="panel"><h3>Курсҳо<span class="sp"></span>${isAdmin()?`<button class="btn s" onclick="enrForm(null,${id})">${ic('plus')}Курс илова</button>`:''}</h3>${x.enr.length?`<div class="tw"><table><tr><th>Фан</th><th>Омӯзгор</th><th>Рӯзҳо, соат</th><th class="n">Пули моҳ</th><th>Аз</th><th>То</th>${isAdmin()?'<th></th>':''}</tr>${x.enr.map(e=>`<tr><td><b>${esc(sbName(e.subject_id))}</b>${e.free?' <span class="chip g">ройгон</span>':''}</td><td>${esc(tName(e.teacher_id))}</td><td>${daysTxt(e.days)} ${esc(e.time_from||'')}${e.time_to?'–'+esc(e.time_to):''}</td><td class="n">${fmt(feeNow(e))}${feeHist(e).filter(h=>h.from>curYM()).map(h=>`<br><span class="chip o">аз ${esc(ymName(h.from))}: ${fmt(h.fee)}</span>`).join('')}</td><td>${dmy(e.start_date)}</td><td>${e.end_date?`<span class="chip r">${dmy(e.end_date)}</span>`:'<span class="chip g">давом дорад</span>'}</td>${isAdmin()?`<td style="white-space:nowrap"><button class="btn g s" onclick="enrForm(${e.id})">${ic('edit')}</button>${!e.end_date?` <button class="btn g s" onclick="enrEnd(${e.id})">Тамом</button>`:''}</td>`:''}</tr>`).join('')}</table></div>`:'<div class="empty">Курс нест</div>'}</div>`;
   h+=`<div class="panel"><h3>Ҳисоби моҳҳо (аз 1-ум то 1-ум)</h3><div class="tw"><table><tr><th>Моҳ</th><th class="n">Бояд пардозад</th><th class="n">Пардохт шуд</th><th class="n">Қарз</th></tr>${x.months.slice().reverse().map(m=>`<tr><td>${m.ym==='open'?'Қарзи ибтидоӣ':esc(ymName(m.ym))}</td><td class="n">${fmt(m.amt)}</td><td class="n pos">${fmt(m.paid)}</td><td class="n ${m.left>0?'neg':''}"><b>${fmt(m.left)}</b></td></tr>`).join('')||'<tr><td colspan=4 class="empty">—</td></tr>'}</table></div>
   <div class="mut" style="font-size:12px;margin-top:6px">Агар хонанда аз миёнаи моҳ дохил шуда бошад, пули ҳамон моҳ аз рӯзи дохилшавӣ то охири моҳ ба таври худкор ҳисоб мешавад.</div></div>`;
   h+=`<div class="panel"><h3>Пардохтҳо<span class="sp"></span>${isAdmin()?`<button class="btn o s" onclick="payFor(${id})">${ic('plus')}Қабули пул</button>`:''}</h3>${cashTable(x.pays.slice().reverse(),true)}</div>`;
-  const foot=isAdmin()?`<button class="btn r" onclick="studentDel(${id})">Нест кардан</button><span style="flex:1"></span><button class="btn g" onclick="studentForm(${id})">${ic('edit')}Тағир додан</button><button class="btn o" onclick="payFor(${id})">${ic('plus')}Қабули пул</button>`:'';
+  const foot=isAdmin()?`<button class="btn r" onclick="studentDel(${id})">Нест кардан</button>${x.inactive?'':`<button class="btn g" onclick="stuInactive(${id})">Ғайрифаъол кардан</button>`}<span style="flex:1"></span><button class="btn g" onclick="studentForm(${id})">${ic('edit')}Тағир додан</button><button class="btn o" onclick="payFor(${id})">${ic('plus')}Қабули пул</button>`:'';
   modal(esc(s.name),h,foot,true);
 }
 function payFor(sid){S.kassaTab='student';const x=S.C.st[sid];const e=x.enr.find(enrActiveNow)||x.enr[0];
@@ -683,6 +842,7 @@ function enrFields(e,i){e=e||{};const D=S.D;
   return `<div class="erow" data-i="${i}">${i>0?`<button type="button" class="ib x" onclick="this.parentNode.remove()">${ic('x')}</button>`:''}<div class="grid2">
   <div class="fld"><label>Фан</label><select class="f" name="subject_id" required onchange="enrSubj(this)"><option value="">—</option>${optList(D.subjects.filter(x=>x.active!==false||x.id===e.subject_id),e.subject_id)}</select></div>
   <div class="fld"><label>Омӯзгор</label><select class="f" name="teacher_id" required><option value="">—</option>${optList(D.teachers.filter(x=>x.active!==false||x.id===e.teacher_id),e.teacher_id)}</select></div>
+  <div class="fld lvf" ${lvList(S.C.sub[e.subject_id]).length?'':'style="display:none"'}><label>Курс (сатҳ)</label><select class="f" name="level" onchange="enrLevel(this)">${lvOpts(e.subject_id,e.level)}</select></div>
   <div class="fld"><label>Пули як моҳ (сомонӣ)</label><input class="f" name="fee" inputmode="decimal" value="${e.fee??''}" required></div>
   <div class="fld"><label>Санаи оғоз</label><input class="f" type="date" name="start_date" value="${e.start_date||todayStr()}" required></div>
   <div class="fld" style="grid-column:1/-1"><label>Рӯзҳои дарс</label>${dayBoxes('days'+i,e.days)}</div>
@@ -691,10 +851,13 @@ function enrFields(e,i){e=e||{};const D=S.D;
   <div class="fld" style="grid-column:1/-1"><label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;color:var(--ink);font-size:14px;background:#F2FBF5;border:1px solid #CDEBD6;border-radius:10px;padding:9px 11px"><input type="checkbox" name="free" ${e.free?'checked':''} style="margin-top:3px"><span><b>Ройгон</b> — хонанда шароит надорад, марказ ройгон дарс медиҳад. Хонанда пул намедиҳад ва қарздор намешавад, вале маоши омӯзгор аз «пули як моҳ» ҳисоб мешавад.</span></label></div>
   ${e.id?`<div class="fld"><label>Санаи тамом (агар тарк кард)</label><input class="f" type="date" name="end_date" value="${e.end_date||''}"></div>`:''}
   </div></div>`}
-function enrSubj(sel){const s=S.C.sub[sel.value];const fee=sel.closest('.erow').querySelector('[name=fee]');if(s&&num(s.price)>0&&!fee.value)fee.value=s.price}
+function lvOpts(sid,sel){const l=lvList(S.C.sub[sid]);return `<option value="">—</option>`+l.map(x=>`<option value="${esc(x.id)}" ${x.id===sel?'selected':''}>${esc(x.name)}${levelPrice(S.C.sub[sid],x.id)?' — '+fmt(levelPrice(S.C.sub[sid],x.id))+' с.':''}</option>`).join('')}
+function enrSubj(sel){const s=S.C.sub[sel.value];const row=sel.closest('.erow');const fee=row.querySelector('[name=fee]');const lf=row.querySelector('.lvf');
+  lf.style.display=lvList(s).length?'':'none';lf.querySelector('select').innerHTML=lvOpts(sel.value);if(s&&num(s.price)>0&&!fee.value)fee.value=s.price}
+function enrLevel(sel){const row=sel.closest('.erow');const sid=row.querySelector('[name=subject_id]').value;const p=levelPrice(S.C.sub[sid],sel.value);if(p>0)row.querySelector('[name=fee]').value=p}
 function readEnr(row,i){const g=n=>row.querySelector(`[name=${n}]`);
   return {subject_id:+g('subject_id').value||null,teacher_id:+g('teacher_id').value||null,fee:num(g('fee').value),start_date:g('start_date').value,
-   days:[...row.querySelectorAll(`[name=days${row.dataset.i}]:checked`)].map(x=>x.value).join(','),time_from:g('time_from').value||null,time_to:g('time_to').value||null,free:!!(g('free')&&g('free').checked),
+   days:[...row.querySelectorAll(`[name=days${row.dataset.i}]:checked`)].map(x=>x.value).join(','),time_from:g('time_from').value||null,time_to:g('time_to').value||null,free:!!(g('free')&&g('free').checked),level:g('level')?(g('level').value||null):null,
    ...(g('end_date')?{end_date:g('end_date').value||null}:{})}}
 let enrN=0;
 function studentForm(id){
@@ -708,6 +871,7 @@ function studentForm(id){
    <div class="fld"><label>Санаи таваллуд</label><input class="f" type="date" name="birth_date" value="${s.birth_date||''}"></div>
    <div class="fld"><label>Суроға</label><input class="f" name="address" value="${esc(s.address||'')}"></div>
    <div class="fld"><label>Қарзи ибтидоӣ (то оғози барнома)</label><input class="f" name="opening_debt" inputmode="decimal" value="${s.opening_debt||''}" placeholder="0"></div>
+   <div class="fld" style="grid-column:1/-1"><label class="ckl"><input type="checkbox" name="contract" ${s.contract?'checked':''}><span><b>Бо марказ шартнома дорад</b> — шартномаи хаттӣ имзо шудааст</span></label></div>
    <div class="fld" style="grid-column:1/-1"><label>Эзоҳ</label><input class="f" name="note" value="${esc(s.note||'')}"></div></div>`;
   if(!id)h+=`<h3 style="margin:16px 0 8px;font-size:15px">Курсҳо (фан, омӯзгор, рӯзҳо ва соат)</h3><div id="enrs">${enrFields({},0)}</div><button type="button" class="btn g s" onclick="$('enrs').insertAdjacentHTML('beforeend',enrFields({},enrN++))">+ Фани дигар</button>`;
   h+=`</form>`;
@@ -719,7 +883,7 @@ function sfMatch(q){const el=$('sf_match');if(!el)return;q=q.trim().toLowerCase(
   el.innerHTML=m.length?`<div class="note" style="margin:6px 0 0;padding:8px 10px;font-size:13px">Ин хонанда дар филиали дигар ҳаст? ${m.map(x=>`<div style="display:flex;gap:8px;align-items:center;margin-top:5px"><span style="flex:1"><b>${esc(x.name)}</b> ${esc(x.phone||'')} <span class="chip">${esc(brName(x.branch_id))}</span></span><button type="button" class="btn s" onclick="closeModal();enrForm(null,${x.id})">${ic('plus')}Ба ӯ курс илова кун</button></div>`).join('')}</div>`:''}
 async function studentSave(ev,id){
   ev.preventDefault();const fd=Object.fromEntries(new FormData(ev.target));
-  const row={name:fd.name.trim(),phone:fd.phone||null,parent_name:fd.parent_name||null,parent_phone:fd.parent_phone||null,school:fd.school||null,birth_date:fd.birth_date||null,address:fd.address||null,opening_debt:num(fd.opening_debt),note:fd.note||null};
+  const row={name:fd.name.trim(),phone:fd.phone||null,parent_name:fd.parent_name||null,parent_phone:fd.parent_phone||null,school:fd.school||null,birth_date:fd.birth_date||null,address:fd.address||null,opening_debt:num(fd.opening_debt),note:fd.note||null,contract:fd.contract==='on'};
   if(id)row.id=id;
   let enrs=[];if(!id){enrs=[...document.querySelectorAll('#enrs .erow')].map(readEnr);
     for(const e of enrs){if(!e.subject_id||!e.teacher_id)return toast('Фан ва омӯзгорро интихоб кунед',1);if(!e.days)return toast('Рӯзҳои дарсро қайд кунед',1)}}
@@ -752,6 +916,16 @@ async function enrEndSave(eid){const e=S.C.enr[eid];const d=$('ee_d').value;if(!
   try{await rpc('bk_save',{p_code:S.code,p_table:'enrollments',p_row:{id:eid,end_date:d}});closeModal();await reload();studentView(e.student_id)}catch(x){toast(x.message,1)}}
 async function enrDel(eid,sid){if(!confirm('Ин курсро нест кунем? Ҳисоби моҳҳои он ҳам нест мешавад.'))return;
   try{await rpc('bk_delete',{p_code:S.code,p_table:'enrollments',p_id:eid});closeModal();await reload();studentView(sid)}catch(x){toast(x.message,1)}}
+function stuInactive(id){const x=S.C.st[id];const t=new Date();const def=t.getDate()<=10?dateOf(new Date(t.getFullYear(),t.getMonth(),0)):todayStr();
+  modal('Ғайрифаъол кардан — '+esc(stName(id)),`<div class="note">Хонанда хонданро қатъ кард. Ҳамаи курсҳои фаъоли ӯ аз санаи зер <b>тамом</b> мешаванд, ӯ дар шумораи хонандагон ҳисоб намешавад, вале агар қарз дошта бошад, дар «Қарздорҳо» намоён мемонад. Вақте пардохт кард, ӯро нест кунед.</div>
+  <div class="fld"><label>Охирин рӯзи хондан</label><input class="f" type="date" id="ina_d" value="${def}"></div>
+  <div style="margin-top:8px">Қарзи ҳозира: <b class="${x.debt>0?'neg':''}">${money(Math.max(0,x.debt))}</b></div>`,
+  `<button class="btn g" onclick="closeModal()">Бекор</button><button class="btn o" onclick="stuInactiveSave(${id})">${ic('check')}Ғайрифаъол кардан</button>`)}
+async function stuInactiveSave(id){const d=$('ina_d').value;if(!d)return toast('Санаро интихоб кунед',1);
+  try{for(const e of S.C.st[id].enr)if(!e.end_date||e.end_date>d){if(e.start_date>d)await rpc('bk_save',{p_code:S.code,p_table:'enrollments',p_row:{id:e.id,end_date:e.start_date}});else await rpc('bk_save',{p_code:S.code,p_table:'enrollments',p_row:{id:e.id,end_date:d}})}
+    await rpc('bk_save',{p_code:S.code,p_table:'students',p_row:{id,active:false,inactive_at:d}});closeModal();toast('Хонанда ғайрифаъол шуд');await reload();studentView(id)}catch(e){toast(e.message,1)}}
+async function stuActivate(id){if(!confirm('Хонандаро аз нав фаъол кунем? Баъд ба ӯ курс илова кунед.'))return;
+  try{await rpc('bk_save',{p_code:S.code,p_table:'students',p_row:{id,active:true,inactive_at:null}});closeModal();toast('Фаъол шуд');await reload();studentView(id)}catch(e){toast(e.message,1)}}
 async function studentDel(id){if(!confirm('Хонандаро пурра нест кунем? Беҳтар аст курсашро «тамом» кунед. Нест кунем?'))return;
   try{await rpc('bk_delete',{p_code:S.code,p_table:'students',p_id:id});closeModal();toast('Нест шуд');await reload()}catch(x){toast(x.message,1)}}
 
@@ -808,21 +982,90 @@ async function teacherDel(id){if(!confirm('Омӯзгорро нест куне�
   try{await rpc('bk_delete',{p_code:S.code,p_table:'teachers',p_id:id});closeModal();await reload()}catch(e){toast(e.message,1)}}
 
 /* ================= ҶАДВАЛ ================= */
+const SPAL=[['#E6F5FC','#009DE0','#0B6FA0'],['#FFF3DC','#F29A00','#8a5a00'],['#E3F5EA','#1F9D55','#16723E'],['#F1EAFE','#7C4DDB','#5530A8'],['#FDE8EF','#D6457A','#9E2553'],['#E5F3F4','#1A9AA0','#0E6E73'],['#FFF0E6','#E36B1E','#A2480C'],['#EEF1F6','#5B6B85','#36435A']];
+const subCol=id=>SPAL[(S.D.subjects.findIndex(x=>x.id===id)+SPAL.length)%SPAL.length];
+const tmin=t=>{if(!t)return null;const [h,m]=t.split(':').map(Number);return h*60+(m||0)};
+const tstr=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+function gEnd(g){const a=tmin(g.time_from),b=tmin(g.time_to);return b&&b>a?b:(a!=null?a+60:null)}
+function roomsOf(bid){const v=(S.RAW.settings||{})['rooms:'+bid];let r=v;if(typeof r==='string'){try{r=JSON.parse(r)}catch(e){r=null}}return Array.isArray(r)&&r.length?r:['Синфхонаи 1','Синфхонаи 2','Синфхонаи 3']}
+function schedBranches(){return isAdmin()?[S.RAW.branch_id]:(S.branch==='all'?branchesAll().filter(b=>b.active!==false).map(b=>b.id):[S.branch])}
+function roomConflicts(gs){const out=[];for(let d=1;d<=7;d++){const day=gs.filter(g=>g.room&&g.time_from&&g.days.split(',').includes(String(d)));
+  for(let i=0;i<day.length;i++)for(let j=i+1;j<day.length;j++){const a=day[i],b=day[j];if(a.branch_id===b.branch_id&&a.room===b.room&&tmin(a.time_from)<gEnd(b)&&tmin(b.time_from)<gEnd(a))out.push({d,a,b})}}return out}
+function lcard(g,mini){const c=subCol(g.subject_id);const lv=g.level?lvName(g.subject_id,g.level):'';
+  return `<div class="lc" style="background:${c[0]};border-color:${c[1]}" onclick="groupView('${g.key}')"><div class="lt" style="color:${c[2]}">${esc(g.time_from||'—')}${g.time_to?'–'+esc(g.time_to):''}</div><div class="ls">${esc(sbName(g.subject_id))}${lv?` <span class="lv" style="background:${c[1]}">${esc(lv)}</span>`:''}</div>${mini?'':`<div class="ltc">${esc(tName(g.teacher_id))}</div>`}<div class="lf">${g.room?`<span class="rb">${ic('home')}${esc(g.room.replace('Синфхонаи ','№'))}</span>`:'<span class="rb no">бе синфхона</span>'}<span>${ic('students')}${g.students.length}</span>${S.branch==='all'&&isOwner()?`<span>${esc(brName(g.branch_id))}</span>`:''}</div></div>`}
 function pgSchedule(){
-  const C=S.C,F=S.filters;F.gt=F.gt||'';
-  const gs=C.groups.filter(g=>!F.gt||String(g.teacher_id)===F.gt);
-  let h=`<div class="bar"><select class="f" style="width:auto" onchange="S.filters.gt=this.value;render(true)"><option value="">Ҳама омӯзгорон</option>${optList(S.D.teachers,F.gt)}</select><span class="mut" style="font-size:13px">Ҷадвал аз маълумоти ба қайд гирии хонандагон худкор сохта мешавад.</span></div>`;
-  if(!gs.length)return h+'<div class="panel empty">Ҳоло дарс нест. Ҳангоми ба қайд гирии хонанда рӯзҳо ва соатро нишон диҳед.</div>';
-  const times=[...new Set(gs.map(g=>g.time_from||'—'))].sort();
-  const tids=[...new Set(C.groups.map(g=>g.teacher_id))];
-  h+=`<div class="tw"><div class="sched"><div class="h">Соат</div>${DAYS.map(d=>`<div class="h">${d}</div>`).join('')}`;
-  for(const tm of times){h+=`<div class="t">${esc(tm)}</div>`;
-    for(let d=1;d<=7;d++){const cell=gs.filter(g=>(g.time_from||'—')===tm&&g.days.split(',').includes(String(d)));
-      h+=`<div>${cell.map(g=>`<div class="les ${tids.indexOf(g.teacher_id)%2?'o':''}" onclick="teacherView(${g.teacher_id})"><b>${esc(sbName(g.subject_id))}</b>${esc(tName(g.teacher_id))}<br><span class="mut">${esc(g.time_from)}${g.time_to?'–'+esc(g.time_to):''} · ${g.students.length} нафар</span></div>`).join('')}</div>`}}
-  h+=`</div></div>`;
-  h+=`<div class="panel" style="margin-top:16px"><h3>Гурӯҳҳо аз рӯи омӯзгор</h3><div class="tw"><table><tr><th>Омӯзгор</th><th>Фан</th><th>Рӯзҳо</th><th>Соат</th><th class="n">Хонандагон</th></tr>${gs.slice().sort((a,b)=>tName(a.teacher_id).localeCompare(tName(b.teacher_id))||a.time_from.localeCompare(b.time_from)).map(g=>`<tr class="cl" onclick="teacherView(${g.teacher_id})"><td><b>${esc(tName(g.teacher_id))}</b></td><td>${esc(sbName(g.subject_id))}</td><td>${daysTxt(g.days)}</td><td>${esc(g.time_from)}${g.time_to?'–'+esc(g.time_to):''}</td><td class="n">${g.students.length}</td></tr>`).join('')}</table></div></div>`;
+  const C=S.C,F=S.filters;F.gt=F.gt||'';F.sv=F.sv||'week';F.gr=F.gr||'';
+  const wd=((new Date().getDay()+6)%7)+1;if(!F.sday)F.sday=wd;
+  let gs=C.groups.filter(g=>(!F.gt||String(g.teacher_id)===F.gt)&&(!F.gr||(F.gr==='-'?!g.room:g.room===F.gr)));
+  const allRooms=[...new Set(schedBranches().flatMap(b=>roomsOf(b)))];
+  const canEdit=isAdmin();
+  let h=`<div class="sbar"><div class="seg">${[['week','Ҳафта'],['rooms','Синфхонаҳо'],['list','Гурӯҳҳо']].map(([k,t])=>`<button class="${F.sv===k?'on':''}" onclick="S.filters.sv='${k}';render(true)">${t}</button>`).join('')}</div>
+   <select class="f" onchange="S.filters.gt=this.value;render(true)"><option value="">Ҳама омӯзгорон</option>${optList(S.D.teachers,F.gt)}</select>
+   ${F.sv!=='rooms'?`<select class="f" onchange="S.filters.gr=this.value;render(true)"><option value="">Ҳама синфхонаҳо</option>${allRooms.map(r=>`<option ${F.gr===r?'selected':''}>${esc(r)}</option>`).join('')}<option value="-" ${F.gr==='-'?'selected':''}>Бе синфхона</option></select>`:''}
+   <span class="grow"></span>${canEdit||(isOwner()&&S.branch!=='all')?`<button class="btn g s" onclick="roomsForm()">${ic('settings')}Синфхонаҳо</button>`:''}</div>`;
+  const nG=C.groups.length,nS=new Set(C.groups.flatMap(g=>g.students)).size,noRoom=C.groups.filter(g=>!g.room).length;
+  const conf=roomConflicts(C.groups);
+  h+=`<div class="sstat"><div><b>${nG}</b><small>гурӯҳ</small></div><div><b>${nS}</b><small>хонанда дар гурӯҳҳо</small></div><div><b>${allRooms.length}</b><small>синфхона</small></div><div class="${noRoom?'warn':''}"><b>${noRoom}</b><small>бе синфхона</small></div>${conf.length?`<div class="bad"><b>${conf.length}</b><small>бархӯрд дар синфхона</small></div>`:''}</div>`;
+  if(conf.length)h+=`<div class="note bad">${conf.map(x=>`<div>⚠ <b>${esc(x.a.room)}</b>, ${DAYS[x.d-1]}: ${esc(sbName(x.a.subject_id))} (${esc(x.a.time_from)}) ва ${esc(sbName(x.b.subject_id))} (${esc(x.b.time_from)}) ҳамзамон</div>`).join('')}</div>`;
+  if(!C.groups.length)return h+'<div class="panel empty">Ҳоло дарс нест. Ҳангоми ба қайд гирии хонанда рӯзҳо ва соатро нишон диҳед — ҷадвал худкор сохта мешавад.</div>';
+  if(F.sv==='week'){
+    const usedD=[1,2,3,4,5,6,7].filter(d=>d<7||gs.some(g=>g.days.split(',').includes('7')));
+    const times=[...new Set(gs.map(g=>g.time_from||'—'))].sort();
+    h+=`<div class="wk" style="--nd:${usedD.length}"><div class="wh"></div>${usedD.map(d=>`<div class="wh ${d===wd?'today':''}">${DAYS[d-1]}<small>${gs.filter(g=>g.days.split(',').includes(String(d))).length} дарс</small></div>`).join('')}`;
+    for(const tm of times){h+=`<div class="wt">${esc(tm)}</div>`;for(const d of usedD){const cell=gs.filter(g=>(g.time_from||'—')===tm&&g.days.split(',').includes(String(d)));h+=`<div class="wc ${d===wd?'today':''}">${cell.map(g=>lcard(g)).join('')}</div>`}}
+    h+=`</div>`;
+    // мобилӣ: рӯз ба рӯз
+    h+=`<div class="agenda">${usedD.map(d=>{const l=gs.filter(g=>g.days.split(',').includes(String(d))).sort((a,b)=>(a.time_from||'').localeCompare(b.time_from||''));return l.length?`<div class="ad ${d===wd?'today':''}"><div class="adh">${DAYS[d-1]}${d===wd?' · имрӯз':''}<span>${l.length}</span></div>${l.map(g=>lcard(g)).join('')}</div>`:''}).join('')}</div>`;
+  }else if(F.sv==='rooms'){
+    h+=`<div class="dchips">${DAYS.map((d,i)=>`<button class="${F.sday===i+1?'on':''}" onclick="S.filters.sday=${i+1};render(true)">${DS[i]}<small>${C.groups.filter(g=>g.days.split(',').includes(String(i+1))).length}</small></button>`).join('')}</div>`;
+    for(const bid of schedBranches())h+=roomsDay(bid,F.sday,gs);
+  }else{
+    const L=gs.slice().sort((a,b)=>sbName(a.subject_id).localeCompare(sbName(b.subject_id))||(a.time_from||'').localeCompare(b.time_from||''));
+    h+=`<div class="tw"><table><tr>${S.branch==='all'&&isOwner()?'<th>Филиал</th>':''}<th>Фан / курс</th><th>Омӯзгор</th><th>Рӯзҳо</th><th>Соат</th><th>Синфхона</th><th class="n">Хонандагон</th><th></th></tr>${L.map(g=>`<tr class="cl" onclick="groupView('${g.key}')">${S.branch==='all'&&isOwner()?`<td>${esc(brName(g.branch_id))}</td>`:''}<td><span class="dot" style="background:${subCol(g.subject_id)[1]}"></span><b>${esc(sbName(g.subject_id))}</b>${g.level?` <span class="chip o">${esc(lvName(g.subject_id,g.level))}</span>`:''}</td><td>${esc(tName(g.teacher_id))}</td><td>${daysTxt(g.days)}</td><td>${esc(g.time_from||'—')}${g.time_to?'–'+esc(g.time_to):''}</td><td>${g.room?esc(g.room):'<span class="chip r">нест</span>'}</td><td class="n">${g.students.length}</td><td>${canEdit?`<button class="btn g s">${ic('edit')}</button>`:''}</td></tr>`).join('')}</table></div>`;
+  }
   return h;
 }
+function roomsDay(bid,d,gs){const rooms=roomsOf(bid);const day=gs.filter(g=>g.branch_id===bid&&g.time_from&&g.days.split(',').includes(String(d)));
+  const cols=[...rooms];if(day.some(g=>!g.room||!rooms.includes(g.room)))cols.push('');
+  let t0=8*60,t1=19*60;for(const g of day){t0=Math.min(t0,Math.floor(tmin(g.time_from)/60)*60);t1=Math.max(t1,Math.ceil(gEnd(g)/60)*60)}
+  const PX=1.1,H=(t1-t0)*PX;
+  let h=`<div class="panel rmp">${schedBranches().length>1?`<h3>${ic('home')} ${esc(brName(bid))}</h3>`:''}<div class="rmg" style="--nc:${cols.length}"><div></div>${cols.map(r=>`<div class="rmh">${r?esc(r):'Бе синфхона'}</div>`).join('')}
+   <div class="rmt" style="height:${H}px">${Array.from({length:(t1-t0)/60+1},(_,i)=>`<span style="top:${i*60*PX}px">${tstr(t0+i*60)}</span>`).join('')}</div>`;
+  const free={};
+  for(const r of cols){const l=day.filter(g=>r?g.room===r:(!g.room||!rooms.includes(g.room))).sort((a,b)=>tmin(a.time_from)-tmin(b.time_from));
+    h+=`<div class="rmc" style="height:${H}px">${Array.from({length:(t1-t0)/60},(_,i)=>`<i style="top:${i*60*PX}px;height:${60*PX}px"></i>`).join('')}${(()=>{const lanes=[];l.forEach(g=>{let k=0;while(lanes[k]&&lanes[k]>tmin(g.time_from))k++;lanes[k]=gEnd(g);g._ln=k});return ''})()}${l.map(g=>{const a=tmin(g.time_from),b=gEnd(g),c=subCol(g.subject_id);const ov=l.filter(o=>o!==g&&tmin(o.time_from)<b&&a<gEnd(o));const clash=r&&ov.length>0;const nl=ov.length?Math.max(g._ln,...ov.map(o=>o._ln))+1:1;
+      return `<div class="rmb ${clash?'clash':''}" style="left:calc(${g._ln*100/nl}% + 3px);right:calc(${100-(g._ln+1)*100/nl}% + 3px);top:${(a-t0)*PX}px;height:${Math.max(24,(b-a)*PX-2)}px;background:${c[0]};border-color:${clash?'var(--red)':c[1]}" onclick="groupView('${g.key}')"><b style="color:${c[2]}">${esc(g.time_from)}${g.time_to?'–'+esc(g.time_to):''}</b> ${esc(sbName(g.subject_id))}${g.level?' · '+esc(lvName(g.subject_id,g.level)):''}<small>${esc(tName(g.teacher_id))} · ${g.students.length} нафар</small></div>`}).join('')}</div>`;
+    if(r){let cur=t0;const gaps=[];for(const g of l){const a=tmin(g.time_from);if(a-cur>=30)gaps.push([cur,a]);cur=Math.max(cur,gEnd(g))}if(t1-cur>=30)gaps.push([cur,t1]);free[r]=gaps}}
+  h+=`</div><div class="rfree">${rooms.map(r=>`<div><b>${esc(r)}</b> холӣ: ${free[r]&&free[r].length?free[r].map(([a,b])=>`<span class="chip g">${tstr(a)}–${tstr(b)}</span>`).join(' '):'<span class="chip r">тамоми рӯз банд</span>'}</div>`).join('')}</div></div>`;
+  return h}
+function groupView(key){const g=S.C.gByKey[key];if(!g)return;const sub=S.C.sub[g.subject_id];const lv=lvList(sub);const bid=g.branch_id;
+  const es=g.enr.map(id=>S.C.enr[id]).filter(Boolean);
+  let h=`<div class="info"><div><small>Фан</small><b>${esc(sbName(g.subject_id))}</b>${g.level?' <span class="chip o">'+esc(lvName(g.subject_id,g.level))+'</span>':''}</div><div><small>Омӯзгор</small>${esc(tName(g.teacher_id))}</div><div><small>Рӯзҳо</small>${daysTxt(g.days)}</div><div><small>Соат</small>${esc(g.time_from||'—')}${g.time_to?'–'+esc(g.time_to):''}</div><div><small>Синфхона</small>${g.room?esc(g.room):'—'}${g.mixedRoom?' <span class="chip r">гуногун</span>':''}</div>${S.branch==='all'?`<div><small>Филиал</small>${esc(brName(bid))}</div>`:''}</div>`;
+  h+=`<div class="tw"><table><tr><th>#</th><th>Хонанда</th><th>Курс</th><th class="n">Пули моҳ</th><th class="n">Қарз</th></tr>${es.map((e,i)=>{const x=S.C.st[e.student_id];return `<tr class="cl" onclick="closeModal();studentView(${e.student_id})"><td class="mut">${i+1}</td><td><b>${esc(stName(e.student_id))}</b>${e.free?' <span class="chip g">ройгон</span>':''}</td><td>${e.level?esc(lvName(e.subject_id,e.level)):'—'}</td><td class="n">${fmt(feeNow(e))}</td><td class="n ${x&&x.debt>0?'neg':''}">${x?fmt(Math.max(0,x.debt)):'—'}</td></tr>`}).join('')}</table></div>`;
+  let foot='';
+  if(isAdmin()){
+    h+=`<div class="panel" style="margin-top:12px;background:#FBFDFF"><h3>${ic('edit')} Тағири гурӯҳ</h3><div class="grid2">
+     <div class="fld"><label>Синфхона</label><select class="f" id="gv_room"><option value="">— интихоб нашудааст —</option>${roomsOf(bid).map(r=>`<option ${r===g.room?'selected':''}>${esc(r)}</option>`).join('')}</select></div>
+     ${lv.length?`<div class="fld"><label>Курс (сатҳ)</label><select class="f" id="gv_lv" onchange="gvPrev('${key}')"><option value="">—</option>${lv.map(l=>`<option value="${esc(l.id)}" ${l.id===g.level?'selected':''}>${esc(l.name)} — ${fmt(levelPrice(sub,l.id,bid))} с./моҳ</option>`).join('')}</select></div>
+     <div class="fld"><label>Нархи нав аз моҳи</label><select class="f" id="gv_from" onchange="gvPrev('${key}')">${monthOpts(curYM())}</select></div><div class="fld" id="gv_prev" style="grid-column:1/-1"></div>`:`<div class="fld"><label>Курс (сатҳ)</label><div class="mut" style="font-size:13px;padding-top:8px">Барои ин фан курсҳо (Курси 1, 2 …) навишта нашудаанд. Онҳоро дар «Фанҳо» илова кунед.</div></div>`}</div></div>`;
+    foot=`<button class="btn g" onclick="closeModal()">Бекор</button><button class="btn o" onclick="groupSave('${key}')">${ic('check')}Сабт</button>`}
+  modal('Гурӯҳ — '+esc(sbName(g.subject_id))+' · '+esc(g.time_from||''),h,foot,true);if(isAdmin()&&lv.length)gvPrev(key)}
+function gvPrev(key){const g=S.C.gByKey[key];const lid=$('gv_lv').value;const el=$('gv_prev');if(!lid||lid===g.level&&!g.enr.some(id=>S.C.enr[id].level!==lid)){el.innerHTML='';return}
+  const p=levelPrice(S.C.sub[g.subject_id],lid,g.branch_id);
+  el.innerHTML=p>0?`<div class="note" style="margin:0">Ба <b>${g.enr.length}</b> хонанда аз <b>${esc(ymName($('gv_from').value))}</b> пули моҳонаи нав: <b>${fmt(p)} с.</b> Моҳҳои пешина бо нархи кӯҳна мемонанд.</div>`:`<div class="note bad" style="margin:0">Барои ин курс дар филиали шумо нарх навишта нашудааст («Фанҳо» → қалам).</div>`}
+async function groupSave(key){const g=S.C.gByKey[key];const room=$('gv_room').value||null;const lid=$('gv_lv')?$('gv_lv').value||null:undefined;const from=$('gv_from')?$('gv_from').value:curYM();
+  const price=lid?levelPrice(S.C.sub[g.subject_id],lid,g.branch_id):0;let n=0;
+  try{for(const id of g.enr){const e=S.C.enr[id];const row={id};let ch=false;
+      if((e.room||null)!==room){row.room=room;ch=true}
+      if(lid!==undefined&&(e.level||null)!==lid){row.level=lid;ch=true;
+        if(price>0&&feeAt(e,from)!==price){if((e.start_date||'').slice(0,7)>=from)row.fee=price;else{const h=feeHist(e).filter(x=>x.from!==from);h.push({from,fee:price});h.sort((a,b)=>a.from.localeCompare(b.from));row.fee_hist=h}}}
+      if(ch){await rpc('bk_save',{p_code:S.code,p_table:'enrollments',p_row:row});n++}}
+    closeModal();toast(n?`Сабт шуд (${n} хонанда)`:'Тағир нест');await reload()}catch(e){toast(e.message,1)}}
+function roomsForm(){const bid=isAdmin()?S.RAW.branch_id:S.branch;
+  modal('Синфхонаҳо — '+esc(brName(bid)),`<div class="mut" style="font-size:13px;margin-bottom:8px">Ҳар синфхонаро дар як сатр нависед.</div><textarea class="f" id="rm_list" rows="6">${esc(roomsOf(bid).join('\n'))}</textarea>`,
+  `<button class="btn g" onclick="closeModal()">Бекор</button><button class="btn o" onclick="roomsSave()">${ic('check')}Сабт</button>`)}
+async function roomsSave(){const bid=isAdmin()?S.RAW.branch_id:S.branch;const l=[...new Set($('rm_list').value.split('\n').map(x=>x.trim()).filter(Boolean))];if(!l.length)return toast('Ақаллан як синфхона нависед',1);
+  try{await rpc('bk_set',{p_code:S.code,p_key:isAdmin()?'rooms':'rooms:'+bid,p_val:l});closeModal();toast('Сабт шуд');await reload()}catch(e){toast(e.message,1)}}
 
 /* ================= ҚАРЗДОРҲО ================= */
 function pgDebts(){
@@ -838,7 +1081,7 @@ function pgDebts(){
   const byM={};for(const s of D.students)for(const m of C.st[s.id].months)if(m.left>0)byM[m.ym]=(byM[m.ym]||0)+m.left;
   if(F.dm==='all'&&Object.keys(byM).length)h+=`<div class="panel"><h3>Қарз аз рӯи моҳҳо</h3><div style="display:flex;flex-wrap:wrap;gap:6px">${Object.keys(byM).sort().reverse().map(m=>`<span class="chip r" style="cursor:pointer;font-size:13px;padding:5px 10px" onclick="S.filters.dm='${m==='open'?'all':m}';render(true)">${m==='open'?'Қарзи ибтидоӣ':esc(ymName(m))}: <b>${fmt(byM[m])} с.</b></span>`).join('')}</div></div>`;
   if(!rows.length)return h+'<div class="panel empty">Қарздор нест</div>';
-  h+=`<div class="tw"><table><tr><th>#</th><th>Хонанда</th><th>Телефон</th><th>Курсҳо</th><th>Моҳҳои қарз</th><th class="n">Қарз</th></tr>${rows.map((r,i)=>`<tr class="cl" onclick="studentView(${r.s.id})"><td class="mut">${i+1}</td><td><b>${esc(r.s.name)}</b></td><td>${esc(r.s.phone||'')}${r.s.parent_phone?'<br><span class="mut">'+esc(r.s.parent_phone)+'</span>':''}</td><td>${r.x.enr.filter(enrActiveNow).map(e=>`<span class="chip">${esc(sbName(e.subject_id))}</span>`).join('')}</td><td>${r.x.months.filter(m=>m.left>0).map(m=>`<span class="chip r">${m.ym==='open'?'ибтидоӣ':MONTHS[+m.ym.slice(5)-1]}: ${fmt(m.left)}</span>`).join('')}</td><td class="n neg"><b>${fmt(r.left)}</b></td></tr>`).join('')}<tfoot><tr><td colspan=5>Ҳамагӣ</td><td class="n">${fmt(tot)}</td></tr></tfoot></table></div>`;
+  h+=`<div class="tw"><table><tr><th>#</th><th>Хонанда</th><th>Телефон</th><th>Курсҳо</th><th>Моҳҳои қарз</th><th class="n">Қарз</th></tr>${rows.map((r,i)=>`<tr class="cl" onclick="studentView(${r.s.id})"><td class="mut">${i+1}</td><td><b>${esc(r.s.name)}</b>${r.x.inactive?' <span class="chip r">ғайрифаъол</span>':''}</td><td>${esc(r.s.phone||'')}${r.s.parent_phone?'<br><span class="mut">'+esc(r.s.parent_phone)+'</span>':''}</td><td>${r.x.enr.filter(enrActiveNow).map(e=>`<span class="chip">${esc(sbName(e.subject_id))}</span>`).join('')}</td><td>${r.x.months.filter(m=>m.left>0).map(m=>`<span class="chip r">${m.ym==='open'?'ибтидоӣ':MONTHS[+m.ym.slice(5)-1]}: ${fmt(m.left)}</span>`).join('')}</td><td class="n neg"><b>${fmt(r.left)}</b></td></tr>`).join('')}<tfoot><tr><td colspan=5>Ҳамагӣ</td><td class="n">${fmt(tot)}</td></tr></tfoot></table></div>`;
   return h;
 }
 
@@ -847,14 +1090,25 @@ function pgSubjects(){
   const D=S.D;
   let h=`<div class="bar"><span class="grow mut">Фанҳо ва нархи стандартии як моҳ. Нархро ҳангоми ба қайд гирӣ барои ҳар хонанда иваз кардан мумкин аст.</span>${isAdmin()?`<button class="btn o" onclick="subjectForm()">${ic("plus")}Фани нав</button>`:''}</div>`;
   h+=`<div class="tw"><table><tr><th>Фан</th>${S.branch==='all'&&isOwner()?branchesAll().map(b=>`<th class="n">Нарх — ${esc(b.name)}</th>`).join(''):'<th class="n">Нархи моҳ</th>'}<th class="n">Хонандагон (ҳозир)</th><th class="n">Омӯзгорон</th><th>Ҳолат</th>${isAdmin()?'<th></th>':''}</tr>${D.subjects.map(s=>{const es=D.enrollments.filter(e=>e.subject_id===s.id&&enrActiveNow(e));
-    return `<tr><td><b>${esc(s.name)}</b></td>${S.branch==='all'&&isOwner()?branchesAll().map(b=>{const pr=(s.prices||{})[b.id];return `<td class="n">${fmt(pr!==undefined&&pr!==null?pr:s.price)}</td>`}).join(''):`<td class="n">${fmt(s.price)}</td>`}<td class="n">${new Set(es.map(e=>e.student_id)).size}</td><td class="n">${new Set(es.map(e=>e.teacher_id)).size}</td><td>${s.active===false?'<span class="chip r">хомӯш</span>':'<span class="chip g">фаъол</span>'}</td>${isAdmin()?`<td><button class="btn g s" onclick="subjectForm(${s.id})">${ic('edit')}</button></td>`:''}</tr>`}).join('')}</table></div>`;
+    return `<tr><td><b>${esc(s.name)}</b>${lvList(s).length?'<br>'+lvList(s).map(l=>`<span class="chip o">${esc(l.name)}${S.branch!=='all'||isAdmin()?': '+fmt(levelPrice(s,l.id)):''}</span>`).join(' '):''}</td>${S.branch==='all'&&isOwner()?branchesAll().map(b=>{const pr=(s.prices||{})[b.id];return `<td class="n">${fmt(pr!==undefined&&pr!==null?pr:s.price)}</td>`}).join(''):`<td class="n">${fmt(s.price)}</td>`}<td class="n">${new Set(es.map(e=>e.student_id)).size}</td><td class="n">${new Set(es.map(e=>e.teacher_id)).size}</td><td>${s.active===false?'<span class="chip r">хомӯш</span>':'<span class="chip g">фаъол</span>'}</td>${isAdmin()?`<td><button class="btn g s" onclick="subjectForm(${s.id})">${ic('edit')}</button></td>`:''}</tr>`}).join('')}</table></div>`;
   return h;
 }
 function subjectForm(id){const s=id?S.C.sub[id]:{};
   modal(id?'Тағир додани фан':'Фани нав',`<form id="subf" onsubmit="subjectSave(event,${id||'null'})"><div class="grid2"><div class="fld"><label>Номи фан</label><input class="f" name="name" value="${esc(s.name||'')}" required></div><div class="fld"><label>Нархи як моҳ (сомонӣ)</label><input class="f" name="price" inputmode="decimal" value="${s.price||''}"></div><div class="fld"><label>Ҳолат</label><select class="f" name="active"><option value="1">Фаъол</option><option value="0" ${s.active===false?'selected':''}>Хомӯш</option></select></div></div>
+  <div class="lvbox"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><b>Курсҳо (сатҳҳо) ва нархи онҳо</b><span class="sp" style="flex:1"></span><button type="button" class="btn g s" onclick="lvAdd()">${ic('plus')}Курс илова</button></div>
+   <div class="mut" style="font-size:12.5px;margin-bottom:8px">Агар фан чанд курс бо нархҳои гуногун дошта бошад (масалан, курси компютерӣ: Курси 1, Курси 2, Курси 3), онҳоро ин ҷо нависед. Нарх барои филиали шумо сабт мешавад. Дар «Ҷадвали дарсӣ» барои ҳар гурӯҳ курсро интихоб мекунед ва пули моҳонаи хонандагон худкор иваз мешавад.</div>
+   <div id="lvs">${lvList(s).map(l=>lvRow(l.id,l.name,levelPrice(s,l.id))).join('')}</div></div>
   ${id?`<div class="note" style="margin-top:12px"><label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer"><input type="checkbox" name="apply" checked style="margin-top:3px"><span>Агар нархро иваз кунам, нархи навро ба <b>хонандагони ҳозираи ин фан</b> аз моҳи <select class="f" name="from" style="width:auto;display:inline-block;padding:4px 8px" onclick="event.stopPropagation()">${monthOpts(ymAdd(curYM(),1))}</select> татбиқ кун. Моҳҳои пеш аз он бо нархи кӯҳна мемонанд.</span></label></div>`:''}</form>`,
   `${id?`<button class="btn r" onclick="subjectDel(${id})">Нест кардан</button><span style="flex:1"></span>`:''}<button class="btn g" onclick="closeModal()">Бекор</button><button class="btn o" onclick="$('subf').requestSubmit()">${ic('check')}Сабт</button>`)}
+function lvList(s){let l=s&&s.levels;if(typeof l==='string'){try{l=JSON.parse(l)}catch(e){l=[]}}return Array.isArray(l)?l.filter(x=>x&&x.id):[]}
+function levelPrice(s,lid,bid){if(!s)return 0;bid=bid||(isAdmin()?S.RAW.branch_id:(S.branch==='all'?null:S.branch));const raw=(S.RAW.subjects||[]).find(x=>x.id===s.id)||s;const pr=raw.prices||{};
+  if(bid!=null&&pr[bid+':'+lid]!=null)return num(pr[bid+':'+lid]);return 0}
+function lvName(sid,lid){const s=S.C.sub[sid];const l=lvList(s).find(x=>x.id===lid);return l?l.name:''}
+function lvRow(id,name,price){return `<div class="lvr" data-id="${esc(id)}"><input class="f" name="lv_name" value="${esc(name||'')}" placeholder="масалан: Курси 1"><input class="f" name="lv_price" inputmode="decimal" value="${price||''}" placeholder="нарх, с./моҳ" style="max-width:150px">${isAdmin()?'':''}<button type="button" class="ib" onclick="this.parentNode.remove()" title="Нест">${ic('x')}</button></div>`}
+function lvAdd(){const n=$('lvs').children.length+1;$('lvs').insertAdjacentHTML('beforeend',lvRow('L'+Date.now().toString(36),'Курси '+n,''))}
 async function subjectSave(ev,id){ev.preventDefault();const fd=Object.fromEntries(new FormData(ev.target));const row={name:fd.name.trim(),price:num(fd.price),active:fd.active==='1'};if(id)row.id=id;else row.sort=S.D.subjects.length+1;
+  const lvs=[...document.querySelectorAll('#lvs .lvr')].map(r=>({id:r.dataset.id,name:r.querySelector('[name=lv_name]').value.trim(),price:num(r.querySelector('[name=lv_price]').value)})).filter(x=>x.name);
+  row.levels=lvs.map(x=>({id:x.id,name:x.name}));row.level_prices=Object.fromEntries(lvs.map(x=>[x.id,x.price]));
   const old=id?num(S.C.sub[id].price):null;
   try{await rpc('bk_save',{p_code:S.code,p_table:'subjects',p_row:row});
     let n=0;
@@ -870,35 +1124,82 @@ async function subjectDel(id){if(S.D.enrollments.some(e=>e.subject_id===id))retu
 
 /* ================= МАЪЛУМОТИ ИБТИДОӢ ================= */
 function pgOpening(){
-  const D=S.D,C=S.C,st=D.settings,ad=isAdmin();
-  let h=`<div class="note">Ин ҷо маълумоте ворид мешавад, ки <b>пеш аз оғози кор бо барнома</b> вуҷуд дошт: пули хазина, қарзи хонандагон, ҳисоби омӯзгорон, қарзҳои марказ ва сармояи шарикон. ${ad?'Пас аз сабт, ҳар тағир ба соҳибкорон хабар дода мешавад.':''}</div>`;
-  if(isOwner()&&S.branch==='all'){const rs=S.RAW.settings||{};h+=`<div class="panel"><h3><span class="h3i">${ic('cash')}</span> Хазина аз рӯи филиалҳо</h3><div class="tw"><table><tr><th>Филиал</th><th>Санаи оғоз</th><th class="n">Пули ибтидоии касса</th></tr>${branchesAll().map(b=>`<tr><td><b>${esc(b.name)}</b></td><td>${dmy(rs['opening_date:'+b.id]||'')||'—'}</td><td class="n">${fmt(rs['opening_cash:'+b.id]||0)}</td></tr>`).join('')}</table></div></div>`}
-  else h+=`<div class="panel"><h3><span class="h3i">${ic('cash')}</span> Хазина${S.branch!=='all'?' — '+esc(brName(S.branch)):''}</h3><div class="grid2"><div class="fld"><label>Санаи оғози кор бо барнома</label><input class="f" type="date" id="op_date" value="${esc(st.opening_date||'')}" ${ad?'':'disabled'}></div><div class="fld"><label>Пули хазина дар рӯзи оғоз (сомонӣ)</label><input class="f" id="op_cash" inputmode="decimal" value="${st.opening_cash??''}" ${ad?'':'disabled'}></div></div>${ad?`<div style="margin-top:10px"><button class="btn o" onclick="saveOpening()">${ic('check')}Сабт</button></div>`:''}</div>`;
-  h+=`<div class="panel"><h3><span class="h3i">${ic('students')}</span> Қарзи ибтидоии хонандагон</h3><div class="mut" style="font-size:13px;margin-bottom:8px">Қарзи ибтидоиро дар саҳифаи хонанда («Тағир додан») ворид кунед. Хонандагони қарзи ибтидоидор:</div>${(()=>{const l=D.students.filter(s=>num(s.opening_debt));return l.length?`<div class="tw"><table><tr><th>Хонанда</th><th class="n">Қарзи ибтидоӣ</th></tr>${l.map(s=>`<tr class="cl" onclick="studentView(${s.id})"><td>${esc(s.name)}</td><td class="n">${fmt(s.opening_debt)}</td></tr>`).join('')}<tfoot><tr><td>Ҳамагӣ</td><td class="n">${fmt(l.reduce((a,s)=>a+num(s.opening_debt),0))}</td></tr></tfoot></table></div>`:'<div class="empty">—</div>'})()}</div>`;
-  if(isOwner())h+=`<div class="panel"><h3><span class="h3i">${ic('teachers')}</span> Ҳисоби ибтидоии омӯзгорон</h3>${(()=>{const l=D.teachers.filter(t=>num(t.opening_balance));return l.length?`<div class="tw"><table><tr><th>Омӯзгор</th><th class="n">Боқимонда (+ марказ қарздор / − омӯзгор қарздор)</th></tr>${l.map(t=>`<tr class="cl" onclick="teacherView(${t.id})"><td>${esc(t.name)}</td><td class="n">${fmt(t.opening_balance)}</td></tr>`).join('')}</table></div>`:'<div class="empty">Дар саҳифаи омӯзгор («Тағир додан») ворид мешавад</div>'})()}</div>`;
-  h+=`<div class="panel"><h3><span class="h3i">${ic('bank')}</span> Қарзҳои марказ ва қарзҳо ба марказ<span class="sp"></span>${ad?`<button class="btn s" onclick="credForm()">${ic("plus")}Илова</button>`:''}</h3>${D.creditors.length?`<div class="tw"><table><tr><th>Ном</th><th>Намуд</th><th class="n">Ибтидо</th><th class="n">Илова шуд</th><th class="n">Пардохт/баргашт</th><th class="n">Боқимонда</th><th>Эзоҳ</th>${ad?'<th></th>':''}</tr>${D.creditors.map(c=>{const x=C.cr[c.id];return `<tr><td><b>${esc(c.name)}</b></td><td>${c.kind==='payable'?'<span class="chip r">марказ қарздор</span>':'<span class="chip g">ба марказ қарздор</span>'}</td><td class="n">${fmt(x.base)}</td><td class="n">${fmt(x.plus)}</td><td class="n">${fmt(x.minus)}</td><td class="n"><b>${fmt(x.left)}</b></td><td class="mut">${esc(c.note||'')}</td>${ad?`<td><button class="btn g s" onclick="credForm(${c.id})">${ic('edit')}</button></td>`:''}</tr>`}).join('')}</table></div>`:'<div class="empty">Қарз нест</div>'}<div class="mut" style="font-size:12px;margin-top:6px">Пардохти минбаъдаи қарзҳо дар «Касса → Қарзҳои марказ» сабт мешавад.</div></div>`;
+  const D=S.D,C=S.C,st=D.settings,ad=isAdmin(),ow=isOwner();
+  let h=`<div class="note">Ин ҷо маълумоте ворид мешавад, ки <b>пеш аз оғози кор бо барнома</b> вуҷуд дошт. ${ad?'Админ танҳо <b>қарзи ибтидоии хонандагон</b>-ро ворид мекунад; маълумоти дигарро соҳибкорон ворид мекунанд.':'Соҳибкорон пули касса, ҳисоби омӯзгорон, қарзҳои марказ ва сармояи худро ворид мекунанд; админ — қарзи ибтидоии хонандагонро.'}</div>`;
+  // хазина
+  const rs=S.RAW.settings||{};const brs=ow?(S.branch==='all'?branchesAll():branchesAll().filter(b=>b.id===S.branch)):branchesAll().filter(b=>b.id===S.RAW.branch_id);
+  h+=`<div class="panel"><h3><span class="h3i">${ic('cash')}</span> Пули касса дар рӯзи оғоз</h3><div class="tw"><table><tr><th>Филиал</th><th>Санаи оғози кор бо барнома</th><th class="n">Пули касса дар рӯзи оғоз</th>${ow?'<th></th>':''}</tr>${brs.map(b=>{const d=rs['opening_date:'+b.id]||'',v=rs['opening_cash:'+b.id];
+    return ow?`<tr><td><b>${esc(b.name)}</b></td><td><input class="f" type="date" id="op_date_${b.id}" value="${esc(d)}" style="max-width:180px"></td><td class="n"><input class="f" id="op_cash_${b.id}" inputmode="decimal" value="${v??''}" placeholder="0" style="max-width:160px;text-align:right"></td><td><button class="btn o s" onclick="saveOpening(${b.id})">${ic('check')}Сабт</button></td></tr>`
+     :`<tr><td><b>${esc(b.name)}</b></td><td>${dmy(d)||'—'}</td><td class="n">${fmt(v||0)}</td></tr>`}).join('')}</table></div>${ad?'<div class="mut" style="font-size:12px;margin-top:6px">Пули ибтидоии кассаро соҳибкорон ворид мекунанд.</div>':''}</div>`;
+  // қарзи ибтидоии хонандагон
+  const l=D.students.filter(s=>num(s.opening_debt));
+  h+=`<div class="panel"><h3><span class="h3i">${ic('students')}</span> Қарзи ибтидоии хонандагон</h3>`;
+  if(ad)h+=`<div class="opq"><div class="fld" style="flex:2;min-width:220px"><label>Хонанда</label>${picker('opd_st','student_id','',D.students.filter(s=>s.branch_id===S.RAW.branch_id).map(s=>({id:s.id,name:s.name+(s.phone?' · '+s.phone:'')})),"opdPick()")}</div><div class="fld" style="flex:1;min-width:140px"><label>Қарзи ибтидоӣ (сомонӣ)</label><input class="f" id="opd_amt" inputmode="decimal" placeholder="0"></div><button class="btn o" onclick="saveOpDebt()" style="align-self:flex-end">${ic('check')}Сабт</button></div>`;
+  h+=l.length?`<div class="tw"><table><tr><th>Хонанда</th><th class="n">Қарзи ибтидоӣ</th><th class="n">Ҳозир қарз</th></tr>${l.map(s=>`<tr class="cl" onclick="studentView(${s.id})"><td>${esc(s.name)}</td><td class="n">${fmt(s.opening_debt)}</td><td class="n ${C.st[s.id].debt>0?'neg':''}">${fmt(Math.max(0,C.st[s.id].debt))}</td></tr>`).join('')}<tfoot><tr><td>Ҳамагӣ</td><td class="n">${fmt(l.reduce((a,s)=>a+num(s.opening_debt),0))}</td><td></td></tr></tfoot></table></div>`:'<div class="empty">Ҳоло қарзи ибтидоӣ нест</div>';
+  h+=`</div>`;
+  if(ow)h+=`<div class="panel"><h3><span class="h3i">${ic('teachers')}</span> Ҳисоби ибтидоии омӯзгорон</h3>${(()=>{const l=D.teachers.filter(t=>num(t.opening_balance));return l.length?`<div class="tw"><table><tr><th>Омӯзгор</th><th class="n">Боқимонда (+ марказ қарздор / − омӯзгор қарздор)</th></tr>${l.map(t=>`<tr class="cl" onclick="teacherView(${t.id})"><td>${esc(t.name)}</td><td class="n">${fmt(t.opening_balance)}</td></tr>`).join('')}</table></div>`:'<div class="empty">Дар саҳифаи омӯзгор («Тағир додан») ворид мешавад</div>'})()}</div>`;
+  h+=`<div class="panel"><h3><span class="h3i">${ic('bank')}</span> Қарзҳои марказ ва қарзҳо ба марказ<span class="sp"></span>${ow?`<button class="btn s" onclick="credForm()">${ic("plus")}Илова</button>`:''}</h3>${D.creditors.length?`<div class="tw"><table><tr><th>Ном</th>${S.branch==='all'?'<th>Филиал</th>':''}<th>Намуд</th><th class="n">Ибтидо</th><th class="n">Илова шуд</th><th class="n">Пардохт/баргашт</th><th class="n">Боқимонда</th><th>Эзоҳ</th>${ow?'<th></th>':''}</tr>${D.creditors.map(c=>{const x=C.cr[c.id];return `<tr><td><b>${esc(c.name)}</b></td>${S.branch==='all'?`<td>${esc(brName(c.branch_id))}</td>`:''}<td>${c.kind==='payable'?'<span class="chip r">марказ қарздор</span>':'<span class="chip g">ба марказ қарздор</span>'}</td><td class="n">${fmt(x.base)}</td><td class="n">${fmt(x.plus)}</td><td class="n">${fmt(x.minus)}</td><td class="n"><b>${fmt(x.left)}</b></td><td class="mut">${esc(c.note||'')}</td>${ow?`<td><button class="btn g s" onclick="credForm(${c.id})">${ic('edit')}</button></td>`:''}</tr>`}).join('')}</table></div>`:'<div class="empty">Қарз нест</div>'}<div class="mut" style="font-size:12px;margin-top:6px">${ow?'Қарзҳоро соҳибкорон ворид мекунанд. ':''}Пардохти минбаъдаи қарзҳоро админ дар «Касса → Қарзҳои марказ» сабт мекунад.</div></div>`;
   h+=`<div class="panel"><h3><span class="h3i">${ic('partners')}</span> Сармоя ва гирифтаҳои шарикон то оғози барнома</h3>`;
   if(isOwner()){h+=`<div class="mut" style="font-size:13px;margin-bottom:8px">Ҳар шарик танҳо рақамҳои худашро ворид мекунад. Агар баъдтар онҳоро иваз кунед, ба ҳамаи шарикон огоҳӣ меравад.</div><div class="tw"><table><tr><th>Шарик</th><th class="n">Сармояи гузошта (ибтидо)</th><th class="n">Аз фойда гирифта (ибтидо)</th><th></th></tr>${D.partners.map(p=>p.id===S.me?`<tr><td><b>${esc(p.name)}</b> <span class="chip">шумо</span></td><td class="n"><input class="f" id="pi_me" inputmode="decimal" value="${num(p.opening_invest)||''}" placeholder="0" style="max-width:160px;text-align:right"></td><td class="n"><input class="f" id="pw_me" inputmode="decimal" value="${num(p.opening_withdrawn)||''}" placeholder="0" style="max-width:160px;text-align:right"></td><td><button class="btn o s" onclick="savePartnersOpening()">${ic('check')}Сабт</button></td></tr>`:`<tr><td>${esc(p.name)}</td><td class="n">${fmt(p.opening_invest)}</td><td class="n">${fmt(p.opening_withdrawn)}</td><td></td></tr>`).join('')}</table></div>`}
   else{h+=`<div class="mut" style="font-size:13px">Ин маълумотро танҳо худи соҳибкорон ворид мекунанд.</div>`}
   return h+`</div>`;
 }
-async function saveOpening(){try{await rpc('bk_set',{p_code:S.code,p_key:'opening_date',p_val:$('op_date').value||null});await rpc('bk_set',{p_code:S.code,p_key:'opening_cash',p_val:num($('op_cash').value)});toast('Сабт шуд');await reload()}catch(e){toast(e.message,1)}}
+async function saveOpening(bid){try{await rpc('bk_set',{p_code:S.code,p_key:'opening_date:'+bid,p_val:$('op_date_'+bid).value||null});await rpc('bk_set',{p_code:S.code,p_key:'opening_cash:'+bid,p_val:num($('op_cash_'+bid).value)});toast('Сабт шуд');await reload()}catch(e){toast(e.message,1)}}
+function opdPick(){const id=+$('opd_st_v').value;const s=S.C.stu[id];if(s)$('opd_amt').value=num(s.opening_debt)||''}
+async function saveOpDebt(){const id=+$('opd_st_v').value;if(!id)return toast('Хонандаро интихоб кунед',1);
+  try{await rpc('bk_save',{p_code:S.code,p_table:'students',p_row:{id,opening_debt:num($('opd_amt').value)}});toast('Сабт шуд');await reload()}catch(e){toast(e.message,1)}}
 async function savePartnersOpening(){try{await rpc('bk_save',{p_code:S.code,p_table:'partners',p_row:{id:S.me,opening_invest:num($('pi_me').value),opening_withdrawn:num($('pw_me').value)}});toast('Сабт шуд');await reload()}catch(e){toast(e.message,1)}}
 function credForm(id){const c=id?S.C.cred[id]:{kind:'payable'};
-  modal(id?'Тағир':'Қарзи нав',`<form id="crf" onsubmit="credSave(event,${id||'null'})"><div class="grid2"><div class="fld"><label>Ном (кӣ / чӣ)</label><input class="f" name="name" value="${esc(c.name||'')}" required></div><div class="fld"><label>Намуд</label><select class="f" name="kind"><option value="payable" ${c.kind==='payable'?'selected':''}>Марказ қарздор аст</option><option value="receivable" ${c.kind==='receivable'?'selected':''}>Ба марказ қарздор аст</option></select></div><div class="fld"><label>Маблағи ибтидоӣ</label><input class="f" name="amount" inputmode="decimal" value="${c.amount||''}"></div><div class="fld"><label>Эзоҳ</label><input class="f" name="note" value="${esc(c.note||'')}"></div></div></form>`,
+  modal(id?'Тағир':'Қарзи нав',`<form id="crf" onsubmit="credSave(event,${id||'null'})"><div class="grid2">${!id?`<div class="fld"><label>Филиал</label><select class="f" name="branch_id">${branchesAll().map(b=>`<option value="${b.id}" ${S.branch===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select></div>`:''}<div class="fld"><label>Ном (кӣ / чӣ)</label><input class="f" name="name" value="${esc(c.name||'')}" required></div><div class="fld"><label>Намуд</label><select class="f" name="kind"><option value="payable" ${c.kind==='payable'?'selected':''}>Марказ қарздор аст</option><option value="receivable" ${c.kind==='receivable'?'selected':''}>Ба марказ қарздор аст</option></select></div><div class="fld"><label>Маблағи ибтидоӣ</label><input class="f" name="amount" inputmode="decimal" value="${c.amount||''}"></div><div class="fld"><label>Эзоҳ</label><input class="f" name="note" value="${esc(c.note||'')}"></div></div></form>`,
   `${id?`<button class="btn r" onclick="credDel(${id})">Нест кардан</button><span style="flex:1"></span>`:''}<button class="btn g" onclick="closeModal()">Бекор</button><button class="btn o" onclick="$('crf').requestSubmit()">${ic('check')}Сабт</button>`)}
-async function credSave(ev,id){ev.preventDefault();const fd=Object.fromEntries(new FormData(ev.target));const row={name:fd.name.trim(),kind:fd.kind,amount:num(fd.amount),note:fd.note||null};if(id)row.id=id;
+async function credSave(ev,id){ev.preventDefault();const fd=Object.fromEntries(new FormData(ev.target));const row={name:fd.name.trim(),kind:fd.kind,amount:num(fd.amount),note:fd.note||null};if(id)row.id=id;else row.branch_id=+fd.branch_id;
   try{await rpc('bk_save',{p_code:S.code,p_table:'creditors',p_row:row});closeModal();await reload()}catch(e){toast(e.message,1)}}
 async function credDel(id){if(!confirm('Нест кунем?'))return;try{await rpc('bk_delete',{p_code:S.code,p_table:'creditors',p_id:id});closeModal();await reload()}catch(e){toast(e.message,1)}}
+
+/* ================= ВАЗИФАҲО ВА ПАЁМҲО ================= */
+const TK={task:['Вазифа','tasks','o'],problem:['Мушкилӣ','debts','r'],msg:['Паём','notes','']};
+function myTasks(){let l=(S.RAW.tasks||[]);if(isOwner()&&S.branch!=='all')l=l.filter(t=>!t.branch_id||t.branch_id===S.branch);return l}
+// он чизе, ки ман бояд қайд кунам
+const canDone=t=>!t.done_at&&(isAdmin()?t.author_role==='owner':t.author_role==='admin');
+function taskOpen(){return S.RAW?myTasks().filter(canDone).length:0}
+function pgTasks(){const F=S.filters;F.tf=F.tf||'open';F.tk=F.tk||'';F.tm=F.tm||curYM();
+  const all=myTasks();let l=all.filter(t=>(F.tf==='open'?!t.done_at:F.tf==='done'?!!t.done_at:true)&&(!F.tk||t.kind===F.tk));
+  const kinds=isAdmin()?[['problem','Мушкилии марказ'],['msg','Паём ба соҳибкорон']]:[['task','Вазифа барои админ'],['msg','Паём']];
+  F.nk=F.nk&&kinds.some(k=>k[0]===F.nk)?F.nk:kinds[0][0];
+  let h=`<div class="panel tcomp"><h3>${ic('plus')} Навиштан</h3><div class="seg" style="margin-bottom:8px">${kinds.map(([k,t])=>`<button class="${F.nk===k?'on':''}" onclick="S.filters.nk='${k}';render(true)">${t}</button>`).join('')}</div>
+   <textarea class="f" id="tk_text" rows="3" placeholder="${F.nk==='task'?'Масалан: То ҷумъа рӯйхати қарздорҳоро ба падару модарон занг занед':F.nk==='problem'?'Масалан: Дар синфхонаи 2 проектор кор намекунад':'Паём…'}"></textarea>
+   <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center">${isOwner()?`<select class="f" id="tk_br" style="width:auto">${branchesAll().map(b=>`<option value="${b.id}" ${S.branch===b.id?'selected':''}>Ба админи ${esc(b.name)}</option>`).join('')}<option value="" ${S.branch==='all'&&branchesAll().length>1?'':''}>Ба ҳамаи филиалҳо</option></select>`:''}<span class="grow"></span><button class="btn o" onclick="taskAdd()">${ic('check')}Фиристодан</button></div></div>`;
+  const nOpen=all.filter(t=>!t.done_at).length,nMine=all.filter(canDone).length;
+  h+=`<div class="bar"><div class="seg">${[['open',`Кушода (${nOpen})`],['done','Иҷро / ҳал шуд'],['all','Ҳама']].map(([k,t])=>`<button class="${F.tf===k?'on':''}" onclick="S.filters.tf='${k}';render(true)">${t}</button>`).join('')}</div>
+   <select class="f" style="width:auto" onchange="S.filters.tk=this.value;render(true)"><option value="">Ҳама намудҳо</option>${Object.entries(TK).map(([k,v])=>`<option value="${k}" ${F.tk===k?'selected':''}>${v[0]}</option>`).join('')}</select>${nMine?`<span class="chip r" style="font-size:13px;padding:4px 10px">Шумо бояд қайд кунед: <b>${nMine}</b></span>`:''}</div>`;
+  h+=l.length?`<div class="tlist">${l.map(taskCard).join('')}</div>`:'<div class="panel empty">Ҳеҷ чиз нест</div>';
+  // ҳисоботи моҳ
+  const ms=monthsBack(12);const inM=all.filter(t=>t.done_at&&ymOf(t.done_at)===F.tm);
+  const by={};for(const t of inM){const k=t.done_by||'—';(by[k]||(by[k]={task:0,problem:0,msg:0}))[t.kind]++}
+  const made={};for(const t of all.filter(t=>ymOf(t.created_at)===F.tm)){const k=t.author_name||'—';(made[k]||(made[k]={task:0,problem:0,msg:0}))[t.kind]++}
+  const names=[...new Set([...Object.keys(by),...Object.keys(made)])];
+  h+=`<div class="panel"><h3>${ic('check')} Ҳисоботи моҳ<span class="sp"></span>${monthSel('tkm',F.tm,"S.filters.tm=this.value;render(true)",ms)}</h3>${names.length?`<div class="tw"><table><tr><th>Кӣ</th><th class="n">Вазифа иҷро кард</th><th class="n">Мушкилӣ ҳал кард</th><th class="n">Паём дид</th><th class="n">Худаш навишт</th></tr>${names.map(n=>{const b=by[n]||{task:0,problem:0,msg:0},m=made[n]||{task:0,problem:0,msg:0};return `<tr><td><b>${esc(n)}</b></td><td class="n">${b.task||'—'}</td><td class="n">${b.problem||'—'}</td><td class="n">${b.msg||'—'}</td><td class="n mut">${m.task+m.problem+m.msg||'—'}</td></tr>`}).join('')}</table></div>`:'<div class="empty">Дар ин моҳ ҳоло чизе қайд нашудааст</div>'}</div>`;
+  return h}
+function taskCard(t){const k=TK[t.kind]||TK.msg;const mine=(isAdmin()&&t.author_role==='admin')||(isOwner()&&t.author_partner===S.me);
+  const verb=t.kind==='task'?'Иҷро шуд':t.kind==='problem'?'Ҳал шуд':'Дидам';
+  return `<div class="tcard ${t.done_at?'done':''} k-${t.kind}"><div class="tic ${k[2]}">${ic(k[1])}</div><div class="tb"><div class="th"><span class="chip ${k[2]}">${k[0]}</span>${t.branch_id&&isOwner()&&branchesAll().length>1?`<span class="chip">${esc(brName(t.branch_id))}</span>`:''}<span class="mut">${esc(t.author_name||'')} · ${dmyhm(t.created_at)}</span></div>
+   <div class="tt">${esc(t.text).replace(/\n/g,'<br>')}</div>
+   ${t.done_at?`<div class="tdn">${ic('check')} ${verb} — <b>${esc(t.done_by||'')}</b>, ${dmyhm(t.done_at)}</div>`:''}</div>
+   <div class="ta">${canDone(t)?`<button class="tchk" onclick="taskDone(${t.id})" title="${verb}">${ic('check')}<span>${verb}</span></button>`:(t.done_at?'<span class="tok">'+ic('check')+'</span>':'<span class="mut" style="font-size:12px">интизор</span>')}${mine&&!t.done_at?`<button class="ib" title="Нест кардан" onclick="taskDel(${t.id})">${ic('trash')}</button>`:''}</div></div>`}
+async function taskAdd(){const txt=$('tk_text').value.trim();if(!txt)return toast('Матнро нависед',1);
+  const br=isOwner()?($('tk_br').value?+$('tk_br').value:null):null;
+  try{await rpc('bk_task_add',{p_code:S.code,p_kind:S.filters.nk,p_text:txt,p_branch:br});toast('Фиристода шуд');await reload()}catch(e){toast(e.message,1)}}
+async function taskDone(id){try{await rpc('bk_task_done',{p_code:S.code,p_id:id});toast('Қайд шуд');await reload()}catch(e){toast(e.message,1)}}
+async function taskDel(id){if(!confirm('Нест кунем?'))return;try{await rpc('bk_task_del',{p_code:S.code,p_id:id});await reload()}catch(e){toast(e.message,1)}}
 
 /* ================= ШАРИКОН ================= */
 function pgPartners(){
   const D=S.RAW,C=S.CA;const tp=C.totalProfit;
-  let h=`<div class="cards"><div class="kpi gr"><small>Фойдаи умумӣ (аз оғоз)</small><b>${money(tp)}</b></div><div class="kpi"><small>Дар хазина ҳоло</small><b>${money(C.cashNow)}</b></div><div class="kpi o"><small>Шарикон гирифтанд (ҳамагӣ)</small><b>${money(D.partners.reduce((a,p)=>a+C.pt[p.id].out,0))}</b></div></div>`;
+  let h=`<div class="cards"><div class="kpi gr"><small>Фойдаи соф (аз оғоз)</small><b>${money(tp)}</b></div><div class="kpi"><small>Дар хазина ҳоло</small><b>${money(C.cashNow)}</b></div><div class="kpi o"><small>Шарикон гирифтанд (ҳамагӣ)</small><b>${money(D.partners.reduce((a,p)=>a+C.pt[p.id].out,0))}</b></div></div>`;
   h+=`<div class="tw"><table><tr><th>Шарик</th><th class="n">Ҳисса</th><th class="n">Сармояи гузошта</th><th class="n">Ҳиссаи фойда</th><th class="n">Аз фойда гирифт</th><th class="n">Боқимонда (метавонад гирад)</th></tr>${D.partners.map(p=>{const x=C.pt[p.id];const sh=r2(tp*num(p.share)/100);const left=r2(sh-x.out);
     return `<tr class="cl" onclick="partnerView(${p.id})"><td><b>${esc(p.name)}</b>${p.id===S.me?' <span class="chip">шумо</span>':''}</td><td class="n">${fmt(p.share)}%</td><td class="n">${fmt(x.inv)}</td><td class="n pos">${fmt(sh)}</td><td class="n">${fmt(x.out)}</td><td class="n ${left>=0?'pos':'neg'}"><b>${fmt(left)}</b></td></tr>`}).join('')}</table></div>`;
   h+=`<div class="panel" style="margin-top:16px"><h3>Аз рӯи моҳҳо</h3><div class="tw"><table><tr><th>Моҳ</th><th class="n">Фойда</th>${D.partners.map(p=>`<th class="n">${esc(p.name.split(' ')[0])}: ҳисса / гирифт</th>`).join('')}</tr>${C.allMonths.slice().reverse().map(m=>{const f=C.fin[m];return `<tr><td>${esc(ymName(m))}</td><td class="n ${f.profit>=0?'pos':'neg'}"><b>${fmt(f.profit)}</b></td>${D.partners.map(p=>{const o=C.pt[p.id].outs.filter(c=>c._ym===m).reduce((a,c)=>a+num(c.amount),0);return `<td class="n">${fmt(f.profit*num(p.share)/100)} / ${fmt(o)}</td>`}).join('')}</tr>`}).join('')}</table></div></div>`;
-  h+=`<div class="mut" style="font-size:12px">Фойда = даромад (пули хонандагон + даромади дигар) − хароҷот − маоши омӯзгорон. Ҳиссаи ҳар шарик = фойдаи умумӣ × ҳиссаи ӯ. Сармояи гузошта алоҳида нишон дода мешавад.</div>`;
+  h+=`<div class="mut" style="font-size:12px">Фойдаи соф = даромад (пули хонандагон + даромади дигар) − хароҷот − хароҷоти доимии ҳар моҳ − маоши ҳисобшудаи омӯзгорон (пардохт шуда бошанд ё не). Ҳиссаи ҳар шарик = фойдаи соф × ҳиссаи ӯ. Сармояи гузошта алоҳида нишон дода мешавад.</div>`;
   return h;
 }
 function partnerView(id){const p=S.CA.par[id],x=S.CA.pt[id];
@@ -906,7 +1207,7 @@ function partnerView(id){const p=S.CA.par[id],x=S.CA.pt[id];
   modal(esc(p.name),`<div class="info"><div><small>Сармояи ибтидоӣ</small>${money(p.opening_invest)}</div><div><small>Гирифтаи ибтидоӣ</small>${money(p.opening_withdrawn)}</div><div><small>Ҳамагӣ гузошт</small><b>${money(x.inv)}</b></div><div><small>Ҳамагӣ гирифт</small><b>${money(x.out)}</b></div></div>${cashTable(list,false)}`,'',true)}
 
 /* ================= ОГОҲИҲО ================= */
-const FL={free:'Ройгон',fee_hist:'Нархи нав аз моҳ',name:'Ном',phone:'Телефон',amount:'Маблағ',dt:'Сана',fee:'Пули моҳ',days:'Рӯзҳо',time_from:'Соат аз',time_to:'Соат то',start_date:'Санаи оғоз',end_date:'Санаи тамом',teacher_id:'Омӯзгор',subject_id:'Фан',student_id:'Хонанда',enrollment_id:'Курс',partner_id:'Шарик',creditor_id:'Қарз',percent:'Фоиз',fixed:'Маоши собит',opening_debt:'Қарзи ибтидоӣ',opening_balance:'Боқимондаи ибтидоӣ',opening_invest:'Сармояи ибтидоӣ',opening_withdrawn:'Гирифтаи ибтидоӣ',opening_cash:'Пули хазина',opening_date:'Санаи оғоз',note:'Эзоҳ',category:'Барои чӣ',sub:'Намуд',kind:'Намуд',price:'Нарх',active:'Ҳолат',parent_name:'Падар/модар',parent_phone:'Тел. падар/модар',address:'Суроға',school:'Мактаб',birth_date:'Санаи таваллуд',subjects:'Фанҳо'};
+const FL={contract:'Шартнома',active:'Фаъол',inactive_at:'Ғайрифаъол аз',room:'Синфхона',level:'Курс (сатҳ)',levels:'Курсҳо',recurring_id:'Хароҷоти доимӣ',for_ym:'Барои моҳи',start_ym:'Аз моҳи',end_ym:'То моҳи',rooms:'Синфхонаҳо',free:'Ройгон',fee_hist:'Нархи нав аз моҳ',name:'Ном',phone:'Телефон',amount:'Маблағ',dt:'Сана',fee:'Пули моҳ',days:'Рӯзҳо',time_from:'Соат аз',time_to:'Соат то',start_date:'Санаи оғоз',end_date:'Санаи тамом',teacher_id:'Омӯзгор',subject_id:'Фан',student_id:'Хонанда',enrollment_id:'Курс',partner_id:'Шарик',creditor_id:'Қарз',percent:'Фоиз',fixed:'Маоши собит',opening_debt:'Қарзи ибтидоӣ',opening_balance:'Боқимондаи ибтидоӣ',opening_invest:'Сармояи ибтидоӣ',opening_withdrawn:'Гирифтаи ибтидоӣ',opening_cash:'Пули хазина',opening_date:'Санаи оғоз',note:'Эзоҳ',category:'Барои чӣ',sub:'Намуд',kind:'Намуд',price:'Нарх',active:'Ҳолат',parent_name:'Падар/модар',parent_phone:'Тел. падар/модар',address:'Суроға',school:'Мактаб',birth_date:'Санаи таваллуд',subjects:'Фанҳо'};
 function fv(k,v){if(v===null||v===undefined||v==='')return '—';
   if(k==='teacher_id')return tName(v);if(k==='student_id')return stName(v);if(k==='subject_id')return sbName(v);if(k==='partner_id')return pName(v);
   if(k==='kind')return KIND[v]||v;if(k==='fee_hist')return (Array.isArray(v)?v:[]).map(h=>ymName(h.from)+': '+fmt(h.fee)).join(', ')||'—';if(k==='days')return daysTxt(v);if(k==='dt'||k==='created_at')return dmyhm(v);if(k==='active'||k==='free')return v?'ҳа':'не';
@@ -958,16 +1259,18 @@ async function backupExcel(){
   try{
   const D=S.D,C=S.C,stamp=todayStr();
   const sh=[];
-  sh.push(['Ҳисоботи моҳона',[['Моҳ','Дар аввал','Даромад','Аз хонандагон','Даромади дигар','Хароҷот','Маош','Фойда','Шарикон гирифтанд','Шарикон гузоштанд','Дар хазина']].concat(C.allMonths.slice().reverse().map(m=>{const f=C.fin[m];return [ymName(m),f.open,f.inc,f.stu,f.oth,f.exp,f.sal,f.profit,f.pout,f.pin,f.close]}))]);
-  if(branchesAll().length>1)sh.push(['Филиалҳо',[['Филиал','Моҳ','Даромад','Хароҷот','Маош','Фойда','Пул дар касса (охири моҳ)']].concat(branchesAll().flatMap(b=>{const Cb=compute(buildView(S.RAW,b.id));return Cb.allMonths.slice().reverse().map(m=>{const f=Cb.fin[m];return [b.name,ymName(m),f.inc,f.exp,f.sal,f.profit,f.close]})}))]);
-  sh.push(['Хонандагон',[['№','Ному насаб','Телефон','Падар/модар','Тел. падар/модар','Мактаб/синф','Суроға','Қарзи ибтидоӣ','Ҳисоб шуд','Пардохт кард','Қарз','Ҳолат','Эзоҳ']].concat(D.students.map((s,i)=>{const x=C.st[s.id];return [i+1,s.name,s.phone||'',s.parent_name||'',s.parent_phone||'',s.school||'',s.address||'',num(s.opening_debt),x.charged,x.paid,x.debt,x.active?'фаъол':'тарк кард',s.note||'']}))]);
-  sh.push(['Курсҳо',[['Филиал','Хонанда','Фан','Омӯзгор','Рӯзҳо','Соат аз','Соат то','Пули моҳ (ҳозир)','Ройгон','Тағири нарх','Аз сана','То сана']].concat(D.enrollments.map(e=>[brName(e.branch_id),stName(e.student_id),sbName(e.subject_id),tName(e.teacher_id),daysTxt(e.days),e.time_from||'',e.time_to||'',feeNow(e),e.free?'ҳа':'',feeHist(e).map(h=>ymName(h.from)+': '+h.fee).join(', '),dmy(e.start_date),e.end_date?dmy(e.end_date):'']))]);
+  sh.push(['Ҳисоботи моҳона',[['Моҳ','Дар аввал','Даромад','Аз хонандагон','Даромади дигар','Хароҷот (аз касса)','Маош (аз касса)','Маоши ҳисобшуда','Хароҷоти доимии моҳ','Дигар хароҷот','Хароҷоти умумӣ (бо қарзҳо)','Фойдаи соф','Шарикон гирифтанд','Шарикон гузоштанд','Дар хазина']].concat(C.allMonths.slice().reverse().map(m=>{const f=C.fin[m];return [ymName(m),f.open,f.inc,f.stu,f.oth,f.exp,f.sal,f.salAcc,f.recAcc,f.expOth,f.out,f.profit,f.pout,f.pin,f.close]}))]);
+  if(branchesAll().length>1)sh.push(['Филиалҳо',[['Филиал','Моҳ','Даромад','Хароҷоти умумӣ (бо қарзҳо)','Фойдаи соф','Пул дар касса (охири моҳ)']].concat(branchesAll().flatMap(b=>{const Cb=compute(buildView(S.RAW,b.id));return Cb.allMonths.slice().reverse().map(m=>{const f=Cb.fin[m];return [b.name,ymName(m),f.inc,f.out,f.profit,f.close]})}))]);
+  sh.push(['Хонандагон',[['№','Ному насаб','Телефон','Падар/модар','Тел. падар/модар','Мактаб/синф','Суроға','Қарзи ибтидоӣ','Ҳисоб шуд','Пардохт кард','Қарз','Ҳолат','Шартнома','Эзоҳ']].concat(D.students.map((s,i)=>{const x=C.st[s.id];return [i+1,s.name,s.phone||'',s.parent_name||'',s.parent_phone||'',s.school||'',s.address||'',num(s.opening_debt),x.charged,x.paid,x.debt,x.inactive?'ғайрифаъол':(x.active?'фаъол':'тарк кард'),s.contract?'ҳа':'не',s.note||'']}))]);
+  sh.push(['Курсҳо',[['Филиал','Хонанда','Фан','Омӯзгор','Рӯзҳо','Соат аз','Соат то','Пули моҳ (ҳозир)','Ройгон','Тағири нарх','Аз сана','То сана','Курс (сатҳ)','Синфхона']].concat(D.enrollments.map(e=>[brName(e.branch_id),stName(e.student_id),sbName(e.subject_id),tName(e.teacher_id),daysTxt(e.days),e.time_from||'',e.time_to||'',feeNow(e),e.free?'ҳа':'',feeHist(e).map(h=>ymName(h.from)+': '+h.fee).join(', '),dmy(e.start_date),e.end_date?dmy(e.end_date):'',e.level?lvName(e.subject_id,e.level):'',e.room||'']))]);
   sh.push(['Қарзҳо аз рӯи моҳ',[['Хонанда','Моҳ','Бояд пардозад','Пардохт шуд','Қарз']].concat(D.students.flatMap(s=>C.st[s.id].months.filter(m=>m.left>0).map(m=>[s.name,m.ym==='open'?'Қарзи ибтидоӣ':ymName(m.ym),m.amt,m.paid,m.left])))]);
   sh.push(['Касса',[['Филиал','Сана, соат','Намуд','Кӣ / барои чӣ','Даромад','Хароҷот','Эзоҳ']].concat(C.cash.map(c=>{const sg=cashSign(c);return [brName(c.branch_id),dmyhm(c.dt),KIND[c.kind]||c.kind,txt(cashWho(c)),sg>0?num(c.amount):'',sg<0?num(c.amount):'',c.note||'']}))]);
   sh.push(['Омӯзгорон',[['Ному насаб','Телефон','Фоиз','Маоши собит','Боқимондаи ибтидоӣ','Ҳамагӣ ҳисоб шуд','Ҳамагӣ гирифт','Боқимонда','Ҳолат']].concat(D.teachers.map(t=>{const x=C.tc[t.id];return [t.name,t.phone||'',num(t.percent),num(t.fixed),num(t.opening_balance),x.earned,x.paid,x.balance,t.active===false?'кор намекунад':'кор мекунад']}))]);
   sh.push(['Шарикон',[['Шарик','Ҳисса %','Сармояи гузошта','Ҳиссаи фойда','Аз фойда гирифт','Боқимонда']].concat(D.partners.map(p=>{const x=C.pt[p.id],shp=r2(C.totalProfit*num(p.share)/100);return [p.name,num(p.share),x.inv,shp,x.out,r2(shp-x.out)]}))]);
   sh.push(['Фанҳо',[['Фан','Нархи моҳ','Ҳолат']].concat(D.subjects.map(s=>[s.name,num(s.price),s.active===false?'хомӯш':'фаъол']))]);
   sh.push(['Қарзҳои марказ',[['Филиал','Ном','Намуд','Ибтидо','Илова шуд','Пардохт/баргашт','Боқимонда','Эзоҳ']].concat(D.creditors.map(c=>{const x=C.cr[c.id];return [brName(c.branch_id),c.name,c.kind==='payable'?'марказ қарздор':'ба марказ қарздор',x.base,x.plus,x.minus,x.left,c.note||'']}))]);
+  sh.push(['Хароҷоти доимӣ',[['Филиал','Хароҷот','Моҳ','Бояд','Пардохт шуд','Қарз']].concat((D.recurring||[]).flatMap(r=>C.rec[r.id].months.map(m=>[brName(r.branch_id),r.name,ymName(m.ym),m.owed,m.paid,m.left])))]);
+  sh.push(['Вазифа ва паёмҳо',[['Сана','Намуд','Филиал','Кӣ навишт','Матн','Иҷро / ҳал шуд','Кӣ қайд кард']].concat((S.RAW.tasks||[]).map(t=>[dmyhm(t.created_at),(TK[t.kind]||TK.msg)[0],t.branch_id?brName(t.branch_id):'ҳама',t.author_name||'',t.text,t.done_at?dmyhm(t.done_at):'',t.done_by||'']))]);
   sh.push(['Огоҳиҳо',[['Вақт','Филиал','Кӣ','Саҳифа','Амал','Чӣ','Пеш','Баъд']].concat(D.notes.map(n=>[dmyhm(n.at),n.branch_id?brName(n.branch_id):'',n.actor||'Админ',n.page,n.action,n.title||'',JSON.stringify(n.old||''),JSON.stringify(n.new||'')]))]);
   await saveBlob('Бихон-ҳисобот-'+stamp+'.xlsx',xlsx(sh),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
   ls('bk_last_backup',todayStr());toast('Нусха сабт шуд (Excel)');
