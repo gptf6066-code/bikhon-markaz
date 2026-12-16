@@ -148,6 +148,12 @@ a{color:var(--blue2)}
 .htkx{font-size:13.5px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .htkb{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;color:#008069;font-weight:700;font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:1100px){.homeg{grid-template-columns:minmax(0,1fr)}.homes{position:static;order:-1}.htkl{max-height:190px}}
+.tfab{position:fixed;right:22px;bottom:22px;z-index:40;width:58px;height:58px;border-radius:50%;border:0;background:#25D366;color:#fff;cursor:pointer;box-shadow:0 6px 18px rgba(0,80,50,.3);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.tfab:hover{transform:scale(1.07)}.tfab svg{width:28px;height:28px;fill:#fff}
+.tfab i{position:absolute;top:-3px;right:-3px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#E5484D;color:#fff;font-style:normal;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.tfab span{position:absolute;right:66px;background:#16253A;color:#fff;font-size:12.5px;padding:4px 9px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}.tfab:hover span{opacity:1}
+@media(max-width:760px){.tfab{right:14px;bottom:14px;width:52px;height:52px}}
+@media print{.tfab{display:none}}
 .ksub{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.3}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .drow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfdff}
@@ -625,7 +631,7 @@ function monthSel(id,val,onch,list){
 function monthsBack(n){const r=[];let m=curYM();for(let i=0;i<n;i++){r.push(m);m=ymAdd(m,-1)}return r}
 
 /* ================= АСОСӢ ================= */
-function pgHome(){return `<div class="homeg"><div class="homem">${pgHomeMain()}</div><aside class="homes">${homeTasks()}</aside></div>`}
+function pgHome(){return pgHomeMain()+homeTasks()}
 function pgHomeMain(){
   const C=S.C,D=S.D,ym=S.ym;
   const actStu=D.students.filter(s=>C.st[s.id].active);
@@ -710,14 +716,8 @@ function centerDebtView(focus){const C=S.C,D=S.D;
   modal('Қарзи умумии марказ'+(S.branch!=='all'?' — '+esc(brName(S.branch)):''),h,'',true);
   if(focus)setTimeout(()=>{const el=$('cd_'+focus);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},80)}
 
-function homeTasks(){if(!S.RAW||!S.RAW.tasks)return '';const all=myTasks();const mine=all.filter(canDone);const open=all.filter(t=>!t.done_at&&t.kind!=='msg');
-  const last=all.slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,5);
-  const tm=d=>{const x=new Date(d);return dmy(d)===dmy(new Date().toISOString())?pad(x.getHours())+':'+pad(x.getMinutes()):dmy(d).slice(0,5)};
-  return `<div class="htk" onclick="go('tasks')"><div class="htkh">${ic('tasks')}<div><b>Вазифа ва паёмҳо</b><small>${all.length?all.length+' паём':'ҳоло паём нест'}</small></div><span class="htkgo">›</span></div>
-   <div class="htks"><div class="${mine.length?'hot':''}"><b>${mine.length}</b><small>шумо бояд қайд кунед</small></div><div><b>${open.length}</b><small>иҷро нашудааст</small></div></div>
-   <div class="htkl">${last.length?last.map(t=>{const k=TK[t.kind]||TK.msg;const st=t.kind==='msg'?(t.done_at?'<i class="cst seen">✓✓</i>':'<i class="cst">✓</i>'):(t.done_at?`<i class="cst ok">${ic('check')}</i>`:'<i class="cst wait">!</i>');
-     return `<div class="htki ${canDone(t)?'need':''}"><div class="htkt"><span class="bk ${k[2]}">${ic(k[1])}${k[0]}</span><span class="mut">${esc((t.author_name||'').replace('Админ — ','Админ · '))}</span><span class="grow"></span><span class="mut">${tm(t.created_at)}</span>${st}</div><div class="htkx">${esc(t.text)}</div></div>`}).join(''):'<div class="mut" style="padding:14px;text-align:center;font-size:13px">Барои навиштан зер кунед</div>'}</div>
-   <div class="htkb">${ic('plus')}Навиштан ё дидани ҳама</div></div>`}
+function homeTasks(){if(!S.RAW||!S.RAW.tasks)return '';const all=myTasks();const mine=all.filter(canDone).length;const open=all.filter(t=>!t.done_at&&t.kind!=='msg').length;
+  return `<button class="tfab" onclick="go('tasks')" title="Вазифа ва паёмҳо${mine?' — шумо бояд '+mine+' чизро қайд кунед':''}${open?' · иҷронашуда: '+open:''}"><svg viewBox="0 0 24 24"><path d="M12 3C6.9 3 3 6.6 3 11c0 2.4 1.1 4.5 3 6l-1 4 4.3-2.2c.9.2 1.8.3 2.7.3 5.1 0 9-3.6 9-8s-3.9-8-9-8z"/></svg>${mine?`<i>${mine>99?'99+':mine}</i>`:''}<span>Паёмҳо</span></button>`}
 
 /* ================= КАССА ================= */
 function pgKassa(){
