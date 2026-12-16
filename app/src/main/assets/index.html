@@ -137,16 +137,27 @@ a{color:var(--blue2)}
 .rsum{display:grid;gap:8px}.rs{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 12px}.rs>div:nth-child(2){flex:1}.rs small{display:block;color:var(--muted);font-size:12.5px}.rs>span{font-size:20px;font-weight:800;color:var(--green)}
 .rav{width:36px;height:36px;border-radius:50%;background:#D9FDD3;color:#008069;font-weight:800;display:flex;align-items:center;justify-content:center}
 @media(max-width:760px){.chat{height:calc(100vh - 86px);border-radius:12px}.chrep span{display:none}.bub{max-width:88%}}
+.homeg{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.homes{position:sticky;top:76px}.homem,.homes{min-width:0}
+.htk{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:box-shadow .15s}.htk:hover{box-shadow:0 6px 22px rgba(0,60,90,.12)}
+.htkh{display:flex;align-items:center;gap:10px;background:#008069;color:#fff;padding:11px 14px}.htkh>.i{width:34px;height:34px;padding:7px;border-radius:50%;background:rgba(255,255,255,.2)}.htkh>div{flex:1}.htkh b{display:block}.htkh small{opacity:.85;font-size:12px}.htkgo{font-size:24px;line-height:1}
+.htks{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px;background:#F0F2F5}.htks>div{background:#fff;border-radius:10px;padding:7px 10px}.htks b{font-size:20px;display:block}.htks small{color:var(--muted);font-size:11.5px}.htks .hot{background:#FFF3DC}.htks .hot b{color:#C77800}
+.htkl{padding:6px 10px;background:#EFEAE2;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:18px 18px;max-height:420px;overflow:hidden}
+.htki{background:#fff;border-radius:0 10px 10px 10px;padding:6px 9px;margin:6px 0;box-shadow:0 1px .5px rgba(0,0,0,.13)}.htki.need{box-shadow:0 0 0 2px #FFAD1F}
+.htkt{display:flex;align-items:center;gap:6px;font-size:11.5px}.htkt .bk{margin:0}.htkt .grow{flex:1}.htkt i{font-style:normal}
+.htkx{font-size:13.5px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.htkb{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px;color:#008069;font-weight:700;font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:1100px){.homeg{grid-template-columns:minmax(0,1fr)}.homes{position:static;order:-1}.htkl{max-height:190px}}
 .ksub{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.3}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .drow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfdff}
 .drow>span{width:34px;height:34px;border-radius:10px;background:#FFF3DC;display:flex;align-items:center;justify-content:center;color:#8a5a00;flex:none}
 .drow>div{flex:1}.drow small{display:block;color:var(--muted);font-size:12px}.drow>b{font-size:17px;color:var(--red)}
 .drow:hover{border-color:var(--orange)}
-.collg{display:grid;grid-template-columns:150px minmax(170px,210px) minmax(220px,280px) 1fr;gap:16px;align-items:center}
+.collg{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:center}.collg .cbars{grid-column:1/-1;max-height:none}
 .cin{background:#F7FAFD;border:1px solid var(--line);border-radius:12px;padding:9px 12px}.cin>small{display:block;color:var(--muted);font-size:12px}.cin>b{font-size:19px;display:block;margin-bottom:4px}
 .cinr{display:grid;grid-template-columns:10px 1fr auto;gap:2px 7px;align-items:center;font-size:12.5px;padding:3px 0;border-top:1px dashed #E3E8EF}.cinr i{width:9px;height:9px;border-radius:3px}.cinr b{font-size:13.5px}.cinr em{grid-column:2/4;font-style:normal;color:var(--muted);font-size:11.5px;margin-top:-3px}
-@media(max-width:1100px){.collg{grid-template-columns:150px 1fr 1fr}.cbars{grid-column:1/-1}}
+
 .donut{position:relative;width:150px;height:150px}.donut svg{width:150px;height:150px}
 .donut>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.donut b{font-size:28px}.donut small{color:var(--muted);font-size:12px}
 .cstats{display:grid;gap:8px}.cstats div{background:#F7FAFD;border-radius:10px;padding:7px 11px}.cstats small{display:block;color:var(--muted);font-size:12px}.cstats b{font-size:17px}
@@ -614,7 +625,8 @@ function monthSel(id,val,onch,list){
 function monthsBack(n){const r=[];let m=curYM();for(let i=0;i<n;i++){r.push(m);m=ymAdd(m,-1)}return r}
 
 /* ================= АСОСӢ ================= */
-function pgHome(){
+function pgHome(){return `<div class="homeg"><div class="homem">${pgHomeMain()}</div><aside class="homes">${homeTasks()}</aside></div>`}
+function pgHomeMain(){
   const C=S.C,D=S.D,ym=S.ym;
   const actStu=D.students.filter(s=>C.st[s.id].active);
   const bySub={};for(const e of D.enrollments)if(enrActiveIn(e,ym)){(bySub[e.subject_id]||(bySub[e.subject_id]=new Set())).add(e.student_id)}
@@ -697,6 +709,15 @@ function centerDebtView(focus){const C=S.C,D=S.D;
   h+=`<div class="panel" id="cd_c"><h3>${ic('bank')} Дигар қарзҳои марказ<span class="sp"></span>${money(C.debtC)}</h3>${cr.length?`<div class="tw"><table><tr><th>Ба кӣ</th>${S.branch==='all'?'<th>Филиал</th>':''}<th class="n">Боқимонда</th><th>Эзоҳ</th></tr>${cr.map(c=>`<tr><td><b>${esc(c.name)}</b></td>${S.branch==='all'?`<td>${esc(brName(c.branch_id))}</td>`:''}<td class="n neg"><b>${fmt(C.cr[c.id].left)}</b></td><td class="mut">${esc(c.note||'')}</td></tr>`).join('')}</table></div>`:'<div class="empty">Қарз нест</div>'}</div>`;
   modal('Қарзи умумии марказ'+(S.branch!=='all'?' — '+esc(brName(S.branch)):''),h,'',true);
   if(focus)setTimeout(()=>{const el=$('cd_'+focus);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},80)}
+
+function homeTasks(){if(!S.RAW||!S.RAW.tasks)return '';const all=myTasks();const mine=all.filter(canDone);const open=all.filter(t=>!t.done_at&&t.kind!=='msg');
+  const last=all.slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,5);
+  const tm=d=>{const x=new Date(d);return dmy(d)===dmy(new Date().toISOString())?pad(x.getHours())+':'+pad(x.getMinutes()):dmy(d).slice(0,5)};
+  return `<div class="htk" onclick="go('tasks')"><div class="htkh">${ic('tasks')}<div><b>Вазифа ва паёмҳо</b><small>${all.length?all.length+' паём':'ҳоло паём нест'}</small></div><span class="htkgo">›</span></div>
+   <div class="htks"><div class="${mine.length?'hot':''}"><b>${mine.length}</b><small>шумо бояд қайд кунед</small></div><div><b>${open.length}</b><small>иҷро нашудааст</small></div></div>
+   <div class="htkl">${last.length?last.map(t=>{const k=TK[t.kind]||TK.msg;const st=t.kind==='msg'?(t.done_at?'<i class="cst seen">✓✓</i>':'<i class="cst">✓</i>'):(t.done_at?`<i class="cst ok">${ic('check')}</i>`:'<i class="cst wait">!</i>');
+     return `<div class="htki ${canDone(t)?'need':''}"><div class="htkt"><span class="bk ${k[2]}">${ic(k[1])}${k[0]}</span><span class="mut">${esc((t.author_name||'').replace('Админ — ','Админ · '))}</span><span class="grow"></span><span class="mut">${tm(t.created_at)}</span>${st}</div><div class="htkx">${esc(t.text)}</div></div>`}).join(''):'<div class="mut" style="padding:14px;text-align:center;font-size:13px">Барои навиштан зер кунед</div>'}</div>
+   <div class="htkb">${ic('plus')}Навиштан ё дидани ҳама</div></div>`}
 
 /* ================= КАССА ================= */
 function pgKassa(){
@@ -1207,12 +1228,12 @@ async function credDel(id){if(!confirm('Нест кунем?'))return;try{await 
 const TK={task:['Вазифа','tasks','o'],problem:['Мушкилӣ','debts','r'],msg:['Паём','notes','']};
 function myTasks(){let l=(S.RAW.tasks||[]);if(isOwner()&&S.branch!=='all')l=l.filter(t=>!t.branch_id||t.branch_id===S.branch);return l}
 // он чизе, ки ман бояд қайд кунам
-const canDone=t=>!t.done_at&&(isAdmin()?t.author_role==='owner':t.author_role==='admin');
+const canDone=t=>!t.done_at&&(t.kind==='problem'?(isOwner()||t.author_role==='owner'):(isAdmin()?t.author_role==='owner':t.author_role==='admin'));
 function taskOpen(){return S.RAW?myTasks().filter(canDone).length:0}
 function pgTasks(){const F=S.filters;F.tf=F.tf||'all';
   const all=myTasks().slice().sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
   const l=all.filter(t=>F.tf==='open'?(!t.done_at&&t.kind!=='msg'):F.tf==='mine'?canDone(t):true);
-  const kinds=isAdmin()?[['msg','Паём','notes'],['problem','Мушкилӣ','debts']]:[['msg','Паём','notes'],['task','Вазифа','tasks']];
+  const kinds=isAdmin()?[['msg','Паём','notes'],['problem','Мушкилӣ','debts']]:[['msg','Паём','notes'],['problem','Мушкилӣ','debts'],['task','Вазифа','tasks']];
   if(F.nk&&!kinds.some(k=>k[0]===F.nk))F.nk='';
   const nOpen=all.filter(t=>!t.done_at&&t.kind!=='msg').length,nMine=all.filter(canDone).length,nDone=all.filter(t=>t.done_at&&t.kind!=='msg').length;
   let h=`<div class="chat"><div class="chh"><div class="cha">${ic('tasks')}</div><div class="chn"><b>Вазифа ва паёмҳо</b><small>${isAdmin()?'Админ ва соҳибкорон':(S.branch==='all'?'Ҳамаи филиалҳо':esc(brName(S.branch)))} · ${all.length} паём</small></div><button class="chrep" onclick="taskReport()">${ic('check')}<span>Кӣ чиро ҳал кард</span>${nDone?`<i>${nDone}</i>`:''}</button></div>
@@ -1242,7 +1263,7 @@ function taskReport(){const F=S.filters;F.rm=F.rm||curYM();
   h+=`<div class="rsum">${Object.keys(by).length?Object.entries(by).sort((a,b)=>(b[1].task+b[1].problem)-(a[1].task+a[1].problem)).map(([n,x])=>`<div class="rs"><div class="rav">${esc(n.replace('Админ — ','').slice(0,1))}</div><div><b>${esc(n)}</b><small>${x.task?`вазифа: <b>${x.task}</b>`:''}${x.task&&x.problem?' · ':''}${x.problem?`мушкилӣ: <b>${x.problem}</b>`:''}</small></div><span>${x.task+x.problem}</span></div>`).join(''):'<div class="empty">Дар ин давра ҳоло чизе иҷро нашудааст</div>'}</div>`;
   if(L.length)h+=`<div class="tw" style="margin-top:12px"><table><tr><th>Чӣ</th><th>Намуд</th><th>Кӣ навишт</th><th>Кӣ ҳал кард</th><th>Кай</th></tr>${L.map(t=>`<tr><td style="max-width:320px">${esc(t.text)}</td><td><span class="chip ${TK[t.kind][2]}">${TK[t.kind][0]}</span></td><td class="mut">${esc(t.author_name||'')}</td><td><b class="pos">✓ ${esc(t.done_by||'')}</b></td><td style="white-space:nowrap">${dmyhm(t.done_at)}</td></tr>`).join('')}</table></div>`;
   modal('Кӣ кадом вазифа ва мушкилиро ҳал кард',h,'',true)}
-async function taskAdd(){const F=S.filters;if(!F.nk)return toast('Аввал намудро интихоб кунед: Паём, '+(isAdmin()?'Мушкилӣ':'Вазифа'),1);
+async function taskAdd(){const F=S.filters;if(!F.nk)return toast('Аввал намудро интихоб кунед: Паём, Мушкилӣ'+(isOwner()?' ё Вазифа':''),1);
   const txt=$('tk_text').value.trim();if(!txt)return toast('Матнро нависед',1);
   const br=isOwner()?($('tk_br').value?+$('tk_br').value:null):null;
   try{await rpc('bk_task_add',{p_code:S.code,p_kind:F.nk,p_text:txt,p_branch:br});F.tkd='';S._chatStick=1;await reload()}catch(e){toast(e.message,1)}}
