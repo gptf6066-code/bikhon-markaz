@@ -109,19 +109,50 @@ a{color:var(--blue2)}
 .tchk{display:flex;align-items:center;gap:6px;border:2px solid var(--green);color:var(--green);background:#fff;border-radius:10px;padding:6px 10px;font-weight:700;cursor:pointer;white-space:nowrap}.tchk:hover{background:var(--green);color:#fff}
 .tok{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center}
 @media(max-width:600px){.tcard{flex-wrap:wrap}.ta{flex-direction:row;width:100%;justify-content:flex-end}}
+.chat{display:flex;flex-direction:column;height:calc(100vh - 110px);min-height:420px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#EFEAE2}
+.chh{display:flex;align-items:center;gap:10px;background:#008069;color:#fff;padding:10px 14px}.cha{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}.chn{flex:1;min-width:0}.chn b{display:block}.chn small{opacity:.85;font-size:12px}
+.chrep{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:20px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:13px}.chrep:hover{background:rgba(255,255,255,.28)}.chrep i{font-style:normal;background:#25D366;border-radius:10px;padding:0 7px;font-size:12px}
+.chf{display:flex;gap:6px;padding:8px 12px;background:#F0F2F5;border-bottom:1px solid #E2E5E8;overflow-x:auto}.chf button{border:0;background:#fff;border-radius:16px;padding:5px 12px;font-size:13px;cursor:pointer;white-space:nowrap;color:#54656F}.chf button.on{background:#D9FDD3;color:#008069;font-weight:700}
+.chb{flex:1;overflow-y:auto;padding:12px 4% 16px;background-color:#EFEAE2;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:18px 18px}
+.chempty{text-align:center;color:#667781;margin-top:40px;background:#FFF8C5;display:table;margin:40px auto;padding:8px 14px;border-radius:8px;font-size:13px}
+.chd{text-align:center;margin:10px 0}.chd span{background:#fff;color:#54656F;font-size:12px;padding:4px 12px;border-radius:8px;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.bw{display:flex;margin:3px 0}.bw.me{justify-content:flex-end}
+.bub{max-width:min(78%,560px);background:#fff;border-radius:0 10px 10px 10px;padding:6px 9px 4px;box-shadow:0 1px .5px rgba(0,0,0,.13);position:relative;font-size:14.5px}
+.bub.me{background:#D9FDD3;border-radius:10px 0 10px 10px}
+.bk{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 7px;margin-bottom:3px;background:#EEF2F5;color:#54656F}.bk .i{width:12px;height:12px}.bk.o{background:#FFF3DC;color:#8a5a00}.bk.r{background:#FDE8E8;color:#C62828}
+.ba{font-size:12.5px;font-weight:700;color:#027EB5;margin-bottom:1px}
+.bt{white-space:normal;word-wrap:break-word;line-height:1.38}
+.bdn{margin-top:5px;font-size:12px;color:#1F9D55;background:rgba(31,157,85,.08);border-radius:6px;padding:3px 7px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}.bdn .i{width:13px;height:13px}
+.bdo{margin-top:6px;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;background:#25D366;color:#fff;font-weight:700;border-radius:8px;padding:7px;cursor:pointer}.bdo:hover{background:#1DA851}.bdo .i{width:15px;height:15px}
+.bf{display:flex;align-items:center;justify-content:flex-end;gap:5px;font-size:11px;color:#667781;margin-top:2px}
+.cst{font-size:12px;color:#8696A0;font-weight:700}.cst.seen{color:#53BDEB}.cst.ok{width:17px;height:17px;border-radius:50%;background:#25D366;color:#fff;display:inline-flex;align-items:center;justify-content:center}.cst.ok .i{width:11px;height:11px;stroke-width:3}
+.cst.wait{width:17px;height:17px;border-radius:50%;background:#FFAD1F;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.bdel{border:0;background:none;color:#8696A0;cursor:pointer;padding:0;display:flex}.bdel .i{width:13px;height:13px}.bdel:hover{color:var(--red)}
+.chc{background:#F0F2F5;padding:8px 10px;border-top:1px solid #E2E5E8}
+.chk{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.chk button{display:flex;align-items:center;gap:5px;border:1.5px solid #D1D7DB;background:#fff;border-radius:18px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer;color:#54656F}.chk button .i{width:14px;height:14px}
+.chk button.on.k-msg{border-color:#008069;background:#D9FDD3;color:#008069}.chk button.on.k-task{border-color:#F29A00;background:#FFF3DC;color:#8a5a00}.chk button.on.k-problem{border-color:#E5484D;background:#FDE8E8;color:#C62828}
+.chk select.f{width:auto!important;flex:none;padding:5px 8px;font-size:13px;border-radius:18px}.chhint{font-size:12px}
+.chi{display:flex;gap:8px;align-items:flex-end}.chi textarea{flex:1;border:0;border-radius:22px;padding:10px 16px;resize:none;outline:none;max-height:120px;font-size:15px;background:#fff;line-height:1.35}
+.chs{width:44px;height:44px;border-radius:50%;border:0;background:#008069;color:#fff;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}.chs svg{width:20px;height:20px;fill:#fff}.chs:hover{background:#006E5A}
+.rsum{display:grid;gap:8px}.rs{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 12px}.rs>div:nth-child(2){flex:1}.rs small{display:block;color:var(--muted);font-size:12.5px}.rs>span{font-size:20px;font-weight:800;color:var(--green)}
+.rav{width:36px;height:36px;border-radius:50%;background:#D9FDD3;color:#008069;font-weight:800;display:flex;align-items:center;justify-content:center}
+@media(max-width:760px){.chat{height:calc(100vh - 86px);border-radius:12px}.chrep span{display:none}.bub{max-width:88%}}
 .ksub{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.3}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .drow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfdff}
 .drow>span{width:34px;height:34px;border-radius:10px;background:#FFF3DC;display:flex;align-items:center;justify-content:center;color:#8a5a00;flex:none}
 .drow>div{flex:1}.drow small{display:block;color:var(--muted);font-size:12px}.drow>b{font-size:17px;color:var(--red)}
 .drow:hover{border-color:var(--orange)}
-.collg{display:grid;grid-template-columns:150px minmax(180px,240px) 1fr;gap:18px;align-items:center}
+.collg{display:grid;grid-template-columns:150px minmax(170px,210px) minmax(220px,280px) 1fr;gap:16px;align-items:center}
+.cin{background:#F7FAFD;border:1px solid var(--line);border-radius:12px;padding:9px 12px}.cin>small{display:block;color:var(--muted);font-size:12px}.cin>b{font-size:19px;display:block;margin-bottom:4px}
+.cinr{display:grid;grid-template-columns:10px 1fr auto;gap:2px 7px;align-items:center;font-size:12.5px;padding:3px 0;border-top:1px dashed #E3E8EF}.cinr i{width:9px;height:9px;border-radius:3px}.cinr b{font-size:13.5px}.cinr em{grid-column:2/4;font-style:normal;color:var(--muted);font-size:11.5px;margin-top:-3px}
+@media(max-width:1100px){.collg{grid-template-columns:150px 1fr 1fr}.cbars{grid-column:1/-1}}
 .donut{position:relative;width:150px;height:150px}.donut svg{width:150px;height:150px}
 .donut>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.donut b{font-size:28px}.donut small{color:var(--muted);font-size:12px}
 .cstats{display:grid;gap:8px}.cstats div{background:#F7FAFD;border-radius:10px;padding:7px 11px}.cstats small{display:block;color:var(--muted);font-size:12px}.cstats b{font-size:17px}
 .cbars{display:grid;gap:9px;max-height:230px;overflow:auto;padding-right:4px}.cbl{display:flex;justify-content:space-between;font-size:13px;gap:8px}
 .cbt{height:9px;background:#EEF2F7;border-radius:6px;overflow:hidden;margin-top:3px}.cbt i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:6px}
-@media(max-width:820px){.collg{grid-template-columns:1fr}.donut{margin:0 auto}}
+@media(max-width:820px){.collg{grid-template-columns:1fr}.donut{margin:0 auto}.cbars{grid-column:auto}}
 .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .bar .grow{flex:1;min-width:160px}
 input.f,select.f,textarea.f{width:100%;padding:9px 11px;border:1px solid #cfd8e3;border-radius:10px;background:#fff;outline:none}
@@ -444,6 +475,12 @@ function compute(Din){
     Object.keys(x.charges).sort().forEach(ym=>items.push({ym,amt:x.charges[ym]}));
     for(const it of items){const pay=Math.min(p,it.amt);p-=pay;x.months.push({ym:it.ym,amt:it.amt,paid:r2(pay),left:r2(it.amt-pay)})}
     x.adv=r2(p); // пешпардохт
+    // ҳар пардохт ба кадом моҳ рафт (аввал қарзи кӯҳна) — барои ҷудо кардани «пули ҳамин моҳ» аз «қарзи моҳҳои гузашта»
+    {const rem=items.map(it=>({ym:it.ym,left:it.amt}));let k=0,cr=x.open<0?-x.open:0;
+      while(cr>0&&k<rem.length){const u=Math.min(cr,rem[k].left);rem[k].left-=u;cr-=u;if(rem[k].left<=0)k++}
+      x.alloc=[];for(const c of x.pays){let a=num(c.amount);c._alloc=[];
+        while(a>0.0001&&k<rem.length){const u=Math.min(a,rem[k].left);if(u>0){x.alloc.push({ym:c._ym,to:rem[k].ym,amt:u});c._alloc.push({to:rem[k].ym,amt:u})}rem[k].left-=u;a-=u;if(rem[k].left<=0.0001)k++}
+        if(a>0.0001){x.alloc.push({ym:c._ym,to:'adv',amt:a});c._alloc.push({to:'adv',amt:a})}}}
     x.inactive=C.stu[id]&&C.stu[id].active===false;x.active=!x.inactive&&x.enr.some(enrActiveNow);
   }
   // омӯзгорон
@@ -566,8 +603,9 @@ function render(keep){
   // нигоҳ доштани фокус дар ҷустуҷӯ
   const ae=document.activeElement,aid=ae&&ae.id,pos=ae&&ae.selectionStart;
   $('page').innerHTML=fn();
-  if(aid&&$(aid)&&$(aid).tagName==='INPUT'){$(aid).focus();try{$(aid).setSelectionRange(pos,pos)}catch(e){}}
+  if(aid&&$(aid)&&($(aid).tagName==='INPUT'||$(aid).tagName==='TEXTAREA')){$(aid).focus();try{$(aid).setSelectionRange(pos,pos)}catch(e){}}
   if(keep)window.scrollTo(0,y);
+  if(S.page==='tasks')chatAfter(keep);
 }
 function monthSel(id,val,onch,list){
   const ms=list||S.C.allMonths.slice().reverse();if(!ms.includes(val))ms.unshift(val);
@@ -604,9 +642,10 @@ function pgHome(){
       return {b,m,cash:Cb.cashNow,inM,debt}});
     const T=k=>rows.reduce((a,r)=>a+(k(r)||0),0);
     h+=`<div class="panel"><h3><span class="h3i">${ic('home')}</span> Аз рӯи филиалҳо — ${esc(ymName(ym))}</h3><div class="tw"><table><tr><th>Филиал</th><th class="n">Хонандагон</th><th class="n">Даромад</th><th class="n">Хароҷот (бо қарзҳо)</th><th class="n">Фойдаи соф</th><th class="n">Пул дар касса</th><th class="n">Қарзи хонандагон</th></tr>${rows.map(r=>`<tr class="cl" onclick="setBranch(${r.b.id})"><td><b>${esc(r.b.name)}</b></td><td class="n">${r.inM}</td><td class="n pos">${fmt(r.m.inc)}</td><td class="n">${fmt(r.m.out)}</td><td class="n ${r.m.profit>=0?'pos':'neg'}"><b>${fmt(r.m.profit)}</b></td><td class="n"><b>${fmt(r.cash)}</b></td><td class="n neg">${fmt(r.debt)}</td></tr>`).join('')}<tfoot><tr><td>Ҳамагӣ</td><td class="n" title="Хонандае, ки дар ду филиал мехонад, як бор ҳисоб шудааст">${inMonth.size}</td><td class="n">${fmt(T(r=>r.m.inc))}</td><td class="n">${fmt(T(r=>r.m.out))}</td><td class="n">${fmt(T(r=>r.m.profit))}</td><td class="n">${fmt(T(r=>r.cash))}</td><td class="n">${fmt(T(r=>r.debt))}</td></tr></tfoot></table></div><div class="mut" style="font-size:12px;margin-top:6px">Барои дидани як филиал ба номаш зер кунед ё дар боло филиалро интихоб кунед. Фойда ба як ҷо ҷамъ мешавад — ҳисоби шарикон дар саҳифаи «Шарикон».</div></div>`}
-  h+=`<div class="panel"><h3>Хонандагон аз рӯи фанҳо — ${esc(ymName(ym))}</h3><div class="tw"><table><tr><th>Фан</th><th class="n">Хонандагон</th>${isOwner()?'<th class="n">Пардохт дар моҳ</th>':''}</tr>`;
-  const payBySub={};if(isOwner())for(const c of C.cash)if(c.kind==='student'&&c._ym===ym){const e=C.enr[c.enrollment_id];const k=e?e.subject_id:0;payBySub[k]=(payBySub[k]||0)+num(c.amount)}
-  for(const s of D.subjects){const n=bySub[s.id]?bySub[s.id].size:0;h+=`<tr><td>${esc(s.name)}</td><td class="n"><b>${n}</b></td>${isOwner()?`<td class="n">${money(payBySub[s.id]||0)}</td>`:''}</tr>`}
+  h+=`<div class="panel"><h3>Хонандагон аз рӯи фанҳо — ${esc(ymName(ym))}</h3><div class="tw"><table><tr><th>Фан</th><th class="n">Хонандагон</th>${isOwner()?'<th class="n">Пул барои ҳамин моҳ</th><th class="n">Пул аз қарзи гузашта</th>':''}</tr>`;
+  const pC={},pO={};if(isOwner())for(const c of C.cash)if(c.kind==='student'&&c._ym===ym){const e=C.enr[c.enrollment_id];const k=e?e.subject_id:0;
+    for(const a of (c._alloc||[{to:ym,amt:num(c.amount)}])){if(a.to===ym||a.to==='adv'||a.to>ym)pC[k]=(pC[k]||0)+a.amt;else pO[k]=(pO[k]||0)+a.amt}}
+  for(const s of D.subjects){const n=bySub[s.id]?bySub[s.id].size:0;h+=`<tr><td>${esc(s.name)}</td><td class="n"><b>${n}</b></td>${isOwner()?`<td class="n">${money(r2(pC[s.id]||0))}</td><td class="n mut">${money(r2(pO[s.id]||0))}</td>`:''}</tr>`}
   h+=`</table></div></div>`;
   if(isOwner()){
     const ms=monthsBack(12).reverse();const mx=Math.max(1,...ms.map(m=>Math.max(C.fin[m]?.inc||0,C.fin[m]?.out||0)));
@@ -630,15 +669,23 @@ function collectStats(ym){const C=S.C,D=S.D;let exp=0,got=0;const bySub={};
     const parts=x.enr.filter(e=>!e.free).map(e=>[e.subject_id,(e._ch||[]).filter(c=>c.ym===ym).reduce((a,c)=>a+c.amt,0)]).filter(p=>p[1]>0);
     const tot=parts.reduce((a,p)=>a+p[1],0)||1;
     for(const [sid,amt] of parts){const b=bySub[sid]||(bySub[sid]={exp:0,got:0});b.exp+=amt;b.got+=mm.paid*amt/tot}}
-  return {exp:r2(exp),got:r2(got),left:r2(Math.max(0,exp-got)),bySub,cash:r2((C.fin[ym]||{}).stu||0)}}
+  // пули дар ҳамин моҳ омада: барои ҳамин моҳ / аз қарзи гузашта / пешпардохт
+  let cur=0,old=0,adv=0;const sC=new Set(),sO=new Set(),sA=new Set();let nDue=0,nFull=0,nPart=0;
+  for(const s of D.students){const x=C.st[s.id];const mm=x.months.find(m=>m.ym===ym);if(mm){nDue++;if(mm.left<=0)nFull++;else if(mm.paid>0)nPart++}
+    for(const a of (x.alloc||[]))if(a.ym===ym){if(a.to===ym){cur+=a.amt;sC.add(s.id)}else if(a.to==='open'||a.to<ym){old+=a.amt;sO.add(s.id)}else{adv+=a.amt;sA.add(s.id)}}}
+  return {exp:r2(exp),got:r2(got),left:r2(Math.max(0,exp-got)),bySub,cash:r2((C.fin[ym]||{}).stu||0),cur:r2(cur),old:r2(old),adv:r2(adv),nCur:sC.size,nOld:sO.size,nAdv:sA.size,nDue,nFull,nPart}}
 function collectPanel(ym){const k=collectStats(ym);const pc=k.exp>0?Math.min(100,Math.round(k.got/k.exp*100)):0;
   const R=52,L=2*Math.PI*R,dash=L*pc/100;
   const subs=Object.entries(k.bySub).sort((a,b)=>b[1].exp-a[1].exp);
   return `<div class="panel coll"><h3><span class="h3i">${ic('cash')}</span> Пули хонандагон барои ${esc(ymName(ym))}</h3><div class="collg">
    <div class="donut"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="${R}" fill="none" stroke="#EEF2F7" stroke-width="16"/>${pc>0?`<circle cx="70" cy="70" r="${R}" fill="none" stroke="url(#cg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${dash} ${L}" transform="rotate(-90 70 70)"/>`:''}<defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="var(--blue)"/><stop offset="1" stop-color="var(--green)"/></linearGradient></defs></svg><div><b>${pc}%</b><small>ҷамъ шуд</small></div></div>
-   <div class="cstats"><div><small>Бояд ҷамъ шавад</small><b>${money(k.exp)}</b></div><div><small>Ҷамъ шуд</small><b class="pos">${money(k.got)}</b></div><div><small>Боқӣ монд</small><b class="neg">${money(k.left)}</b></div><div><small>Дар ин моҳ ба касса омад</small><b>${money(k.cash)}</b></div></div>
+   <div class="cstats"><div><small>Бояд ҷамъ шавад</small><b>${money(k.exp)}</b></div><div><small>Ҷамъ шуд барои ин моҳ</small><b class="pos">${money(k.got)}</b><span class="ksub">${k.nFull} нафар пурра${k.nPart?', '+k.nPart+' нафар қисман':''} аз ${k.nDue}</span></div><div><small>Боқӣ монд</small><b class="neg">${money(k.left)}</b></div></div>
+   <div class="cin"><small>Дар ${esc(ymName(ym))} ба касса омад</small><b>${money(k.cash)}</b>
+    <div class="cinr"><i style="background:var(--green)"></i><span>барои ҳамин моҳ</span><b>${fmt(k.cur)}</b><em>${k.nCur} нафар</em></div>
+    <div class="cinr"><i style="background:var(--orange)"></i><span>аз қарзи моҳҳои гузашта</span><b>${fmt(k.old)}</b><em>${k.nOld} нафар</em></div>
+    ${k.adv?`<div class="cinr"><i style="background:var(--blue)"></i><span>пешпардохт (барои моҳҳои оянда)</span><b>${fmt(k.adv)}</b><em>${k.nAdv} нафар</em></div>`:''}</div>
    <div class="cbars">${subs.length?subs.map(([sid,b])=>{const p=b.exp>0?Math.min(100,Math.round(b.got/b.exp*100)):0;return `<div class="cbar"><div class="cbl"><span>${esc(sbName(+sid))}</span><span class="mut">${fmt(Math.round(b.got))} / ${fmt(Math.round(b.exp))} · ${p}%</span></div><div class="cbt"><i style="width:${p}%"></i></div></div>`}).join(''):'<div class="empty">Барои ин моҳ пул ҳисоб нашудааст</div>'}</div></div>
-   <div class="mut" style="font-size:12px;margin-top:8px">«Ҷамъ шуд» — пардохтҳое, ки ба ҳамин моҳ рафтанд (пардохт аввал қарзҳои кӯҳнаро мепӯшонад). Хонандагони ройгон ҳисоб намешаванд.</div></div>`}
+   <div class="mut" style="font-size:12px;margin-top:8px">«Ҷамъ шуд барои ин моҳ» — пардохтҳое, ки ба ҳамин моҳ рафтанд. Пули хонанда аввал қарзи моҳҳои гузаштаро мепӯшонад, бинобар ин пули қарзи кӯҳна алоҳида нишон дода мешавад ва ба шумораи пардохткунандагони ин моҳ илова намешавад. Хонандагони ройгон ҳисоб намешаванд.</div></div>`}
 function centerDebtView(focus){const C=S.C,D=S.D;
   const tr=D.teachers.map(t=>({t,b:C.tc[t.id].balance})).filter(r=>r.b>0).sort((a,b)=>b.b-a.b);
   const rr=[];for(const r of (D.recurring||[]))for(const m of C.rec[r.id].months)if(m.left>0)rr.push({r,m});
@@ -1162,34 +1209,45 @@ function myTasks(){let l=(S.RAW.tasks||[]);if(isOwner()&&S.branch!=='all')l=l.fi
 // он чизе, ки ман бояд қайд кунам
 const canDone=t=>!t.done_at&&(isAdmin()?t.author_role==='owner':t.author_role==='admin');
 function taskOpen(){return S.RAW?myTasks().filter(canDone).length:0}
-function pgTasks(){const F=S.filters;F.tf=F.tf||'open';F.tk=F.tk||'';F.tm=F.tm||curYM();
-  const all=myTasks();let l=all.filter(t=>(F.tf==='open'?!t.done_at:F.tf==='done'?!!t.done_at:true)&&(!F.tk||t.kind===F.tk));
-  const kinds=isAdmin()?[['problem','Мушкилии марказ'],['msg','Паём ба соҳибкорон']]:[['task','Вазифа барои админ'],['msg','Паём']];
-  F.nk=F.nk&&kinds.some(k=>k[0]===F.nk)?F.nk:kinds[0][0];
-  let h=`<div class="panel tcomp"><h3>${ic('plus')} Навиштан</h3><div class="seg" style="margin-bottom:8px">${kinds.map(([k,t])=>`<button class="${F.nk===k?'on':''}" onclick="S.filters.nk='${k}';render(true)">${t}</button>`).join('')}</div>
-   <textarea class="f" id="tk_text" rows="3" placeholder="${F.nk==='task'?'Масалан: То ҷумъа рӯйхати қарздорҳоро ба падару модарон занг занед':F.nk==='problem'?'Масалан: Дар синфхонаи 2 проектор кор намекунад':'Паём…'}"></textarea>
-   <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center">${isOwner()?`<select class="f" id="tk_br" style="width:auto">${branchesAll().map(b=>`<option value="${b.id}" ${S.branch===b.id?'selected':''}>Ба админи ${esc(b.name)}</option>`).join('')}<option value="" ${S.branch==='all'&&branchesAll().length>1?'':''}>Ба ҳамаи филиалҳо</option></select>`:''}<span class="grow"></span><button class="btn o" onclick="taskAdd()">${ic('check')}Фиристодан</button></div></div>`;
-  const nOpen=all.filter(t=>!t.done_at).length,nMine=all.filter(canDone).length;
-  h+=`<div class="bar"><div class="seg">${[['open',`Кушода (${nOpen})`],['done','Иҷро / ҳал шуд'],['all','Ҳама']].map(([k,t])=>`<button class="${F.tf===k?'on':''}" onclick="S.filters.tf='${k}';render(true)">${t}</button>`).join('')}</div>
-   <select class="f" style="width:auto" onchange="S.filters.tk=this.value;render(true)"><option value="">Ҳама намудҳо</option>${Object.entries(TK).map(([k,v])=>`<option value="${k}" ${F.tk===k?'selected':''}>${v[0]}</option>`).join('')}</select>${nMine?`<span class="chip r" style="font-size:13px;padding:4px 10px">Шумо бояд қайд кунед: <b>${nMine}</b></span>`:''}</div>`;
-  h+=l.length?`<div class="tlist">${l.map(taskCard).join('')}</div>`:'<div class="panel empty">Ҳеҷ чиз нест</div>';
-  // ҳисоботи моҳ
-  const ms=monthsBack(12);const inM=all.filter(t=>t.done_at&&ymOf(t.done_at)===F.tm);
-  const by={};for(const t of inM){const k=t.done_by||'—';(by[k]||(by[k]={task:0,problem:0,msg:0}))[t.kind]++}
-  const made={};for(const t of all.filter(t=>ymOf(t.created_at)===F.tm)){const k=t.author_name||'—';(made[k]||(made[k]={task:0,problem:0,msg:0}))[t.kind]++}
-  const names=[...new Set([...Object.keys(by),...Object.keys(made)])];
-  h+=`<div class="panel"><h3>${ic('check')} Ҳисоботи моҳ<span class="sp"></span>${monthSel('tkm',F.tm,"S.filters.tm=this.value;render(true)",ms)}</h3>${names.length?`<div class="tw"><table><tr><th>Кӣ</th><th class="n">Вазифа иҷро кард</th><th class="n">Мушкилӣ ҳал кард</th><th class="n">Паём дид</th><th class="n">Худаш навишт</th></tr>${names.map(n=>{const b=by[n]||{task:0,problem:0,msg:0},m=made[n]||{task:0,problem:0,msg:0};return `<tr><td><b>${esc(n)}</b></td><td class="n">${b.task||'—'}</td><td class="n">${b.problem||'—'}</td><td class="n">${b.msg||'—'}</td><td class="n mut">${m.task+m.problem+m.msg||'—'}</td></tr>`}).join('')}</table></div>`:'<div class="empty">Дар ин моҳ ҳоло чизе қайд нашудааст</div>'}</div>`;
+function pgTasks(){const F=S.filters;F.tf=F.tf||'all';
+  const all=myTasks().slice().sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  const l=all.filter(t=>F.tf==='open'?(!t.done_at&&t.kind!=='msg'):F.tf==='mine'?canDone(t):true);
+  const kinds=isAdmin()?[['msg','Паём','notes'],['problem','Мушкилӣ','debts']]:[['msg','Паём','notes'],['task','Вазифа','tasks']];
+  if(F.nk&&!kinds.some(k=>k[0]===F.nk))F.nk='';
+  const nOpen=all.filter(t=>!t.done_at&&t.kind!=='msg').length,nMine=all.filter(canDone).length,nDone=all.filter(t=>t.done_at&&t.kind!=='msg').length;
+  let h=`<div class="chat"><div class="chh"><div class="cha">${ic('tasks')}</div><div class="chn"><b>Вазифа ва паёмҳо</b><small>${isAdmin()?'Админ ва соҳибкорон':(S.branch==='all'?'Ҳамаи филиалҳо':esc(brName(S.branch)))} · ${all.length} паём</small></div><button class="chrep" onclick="taskReport()">${ic('check')}<span>Кӣ чиро ҳал кард</span>${nDone?`<i>${nDone}</i>`:''}</button></div>
+   <div class="chf">${[['all','Ҳама'],['open',`Иҷронашуда${nOpen?' ('+nOpen+')':''}`],['mine',`Ман бояд қайд кунам${nMine?' ('+nMine+')':''}`]].map(([k,t])=>`<button class="${F.tf===k?'on':''}" onclick="S.filters.tf='${k}';S._chatStick=1;render(true)">${t}</button>`).join('')}</div>
+   <div class="chb" id="chatBody" onscroll="S._chatStick=this.scrollHeight-this.scrollTop-this.clientHeight<60">`;
+  if(!l.length)h+=`<div class="chempty">${F.tf==='all'?'Ҳоло паём нест. Аввалин паёмро нависед.':'Ҳеҷ чиз нест'}</div>`;
+  let lastD='';for(const t of l){const d=dmy(t.created_at);if(d!==lastD){h+=`<div class="chd"><span>${d===dmy(new Date().toISOString())?'Имрӯз':d}</span></div>`;lastD=d}h+=taskBubble(t)}
+  h+=`</div><div class="chc"><div class="chk">${kinds.map(([k,t,i])=>`<button class="k-${k} ${F.nk===k?'on':''}" onclick="S.filters.nk='${k}';render(true);setTimeout(()=>$('tk_text').focus(),0)">${ic(i)}${t}</button>`).join('')}${isOwner()?`<select class="f" id="tk_br" onchange="S.filters.tkb=this.value">${branchesAll().map(b=>`<option value="${b.id}" ${String(F.tkb??(S.branch==='all'?'':S.branch))===String(b.id)?'selected':''}>Ба: ${esc(b.name)}</option>`).join('')}<option value="" ${String(F.tkb??(S.branch==='all'?'':S.branch))===''?'selected':''}>Ба: ҳамаи филиалҳо</option></select>`:''}<span class="mut chhint">${F.nk?'':'аввал намудро интихоб кунед'}</span></div>
+   <div class="chi"><textarea id="tk_text" rows="1" placeholder="${F.nk==='task'?'Вазифа барои админ…':F.nk==='problem'?'Мушкилии марказро нависед…':F.nk==='msg'?'Паём…':'Матнро нависед…'}" oninput="S.filters.tkd=this.value;this.style.height='auto';this.style.height=Math.min(120,this.scrollHeight)+'px'" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&window.innerWidth>760){event.preventDefault();taskAdd()}">${esc(F.tkd||'')}</textarea><button class="chs" onclick="taskAdd()" title="Фиристодан"><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.2 15 12 3.4 13.8z"/></svg></button></div></div></div>`;
   return h}
-function taskCard(t){const k=TK[t.kind]||TK.msg;const mine=(isAdmin()&&t.author_role==='admin')||(isOwner()&&t.author_partner===S.me);
+function taskBubble(t){const k=TK[t.kind]||TK.msg;const mine=(isAdmin()&&t.author_role==='admin')||(isOwner()&&t.author_partner===S.me);
   const verb=t.kind==='task'?'Иҷро шуд':t.kind==='problem'?'Ҳал шуд':'Дидам';
-  return `<div class="tcard ${t.done_at?'done':''} k-${t.kind}"><div class="tic ${k[2]}">${ic(k[1])}</div><div class="tb"><div class="th"><span class="chip ${k[2]}">${k[0]}</span>${t.branch_id&&isOwner()&&branchesAll().length>1?`<span class="chip">${esc(brName(t.branch_id))}</span>`:''}<span class="mut">${esc(t.author_name||'')} · ${dmyhm(t.created_at)}</span></div>
-   <div class="tt">${esc(t.text).replace(/\n/g,'<br>')}</div>
-   ${t.done_at?`<div class="tdn">${ic('check')} ${verb} — <b>${esc(t.done_by||'')}</b>, ${dmyhm(t.done_at)}</div>`:''}</div>
-   <div class="ta">${canDone(t)?`<button class="tchk" onclick="taskDone(${t.id})" title="${verb}">${ic('check')}<span>${verb}</span></button>`:(t.done_at?'<span class="tok">'+ic('check')+'</span>':'<span class="mut" style="font-size:12px">интизор</span>')}${mine&&!t.done_at?`<button class="ib" title="Нест кардан" onclick="taskDel(${t.id})">${ic('trash')}</button>`:''}</div></div>`}
-async function taskAdd(){const txt=$('tk_text').value.trim();if(!txt)return toast('Матнро нависед',1);
+  const tm=d=>{const x=new Date(d);return pad(x.getHours())+':'+pad(x.getMinutes())};
+  const st=t.kind==='msg'?(t.done_at?`<span class="cst seen" title="Дид: ${esc(t.done_by||'')}">✓✓</span>`:'<span class="cst">✓</span>')
+    :(t.done_at?`<span class="cst ok" title="${verb}">${ic('check')}</span>`:`<span class="cst wait" title="Ҳоло иҷро нашудааст">!</span>`);
+  return `<div class="bw ${mine?'me':''}"><div class="bub ${mine?'me':''} kb-${t.kind}">${t.kind!=='msg'?`<div class="bk ${k[2]}">${ic(k[1])}${k[0]}${t.branch_id&&isOwner()&&branchesAll().length>1?' · '+esc(brName(t.branch_id)):''}</div>`:(t.branch_id&&isOwner()&&branchesAll().length>1?`<div class="bk">${esc(brName(t.branch_id))}</div>`:'')}
+   ${mine?'':`<div class="ba">${esc(t.author_name||'')}</div>`}<div class="bt">${esc(t.text).replace(/\n/g,'<br>')}</div>
+   ${t.done_at&&t.kind!=='msg'?`<div class="bdn">${ic('check')} ${verb}: <b>${esc(t.done_by||'')}</b> · ${dmyhm(t.done_at)}</div>`:''}
+   ${canDone(t)?`<button class="bdo" onclick="taskDone(${t.id})">${ic('check')}${verb}</button>`:''}
+   <div class="bf">${mine&&!t.done_at?`<button class="bdel" title="Нест кардан" onclick="taskDel(${t.id})">${ic('trash')}</button>`:''}<span>${tm(t.created_at)}</span>${st}</div></div></div>`}
+function taskReport(){const F=S.filters;F.rm=F.rm||curYM();
+  const done=myTasks().filter(t=>t.done_at&&t.kind!=='msg');const ms=[...new Set([curYM(),...done.map(t=>ymOf(t.done_at))])].sort().reverse();
+  const L=done.filter(t=>F.rm==='all'||ymOf(t.done_at)===F.rm).sort((a,b)=>new Date(b.done_at)-new Date(a.done_at));
+  const by={};for(const t of L){const x=by[t.done_by||'—']||(by[t.done_by||'—']={task:0,problem:0});x[t.kind]++}
+  const open=myTasks().filter(t=>!t.done_at&&t.kind!=='msg').length;
+  let h=`<div class="bar"><select class="f" style="width:auto" onchange="S.filters.rm=this.value;taskReport()"><option value="all" ${F.rm==='all'?'selected':''}>Ҳама вақт</option>${ms.map(m=>`<option value="${m}" ${F.rm===m?'selected':''}>${ymName(m)}</option>`).join('')}</select><span class="grow"></span>${open?`<span class="chip o" style="font-size:13px;padding:4px 10px">Ҳоло иҷро нашудааст: <b>${open}</b></span>`:''}</div>`;
+  h+=`<div class="rsum">${Object.keys(by).length?Object.entries(by).sort((a,b)=>(b[1].task+b[1].problem)-(a[1].task+a[1].problem)).map(([n,x])=>`<div class="rs"><div class="rav">${esc(n.replace('Админ — ','').slice(0,1))}</div><div><b>${esc(n)}</b><small>${x.task?`вазифа: <b>${x.task}</b>`:''}${x.task&&x.problem?' · ':''}${x.problem?`мушкилӣ: <b>${x.problem}</b>`:''}</small></div><span>${x.task+x.problem}</span></div>`).join(''):'<div class="empty">Дар ин давра ҳоло чизе иҷро нашудааст</div>'}</div>`;
+  if(L.length)h+=`<div class="tw" style="margin-top:12px"><table><tr><th>Чӣ</th><th>Намуд</th><th>Кӣ навишт</th><th>Кӣ ҳал кард</th><th>Кай</th></tr>${L.map(t=>`<tr><td style="max-width:320px">${esc(t.text)}</td><td><span class="chip ${TK[t.kind][2]}">${TK[t.kind][0]}</span></td><td class="mut">${esc(t.author_name||'')}</td><td><b class="pos">✓ ${esc(t.done_by||'')}</b></td><td style="white-space:nowrap">${dmyhm(t.done_at)}</td></tr>`).join('')}</table></div>`;
+  modal('Кӣ кадом вазифа ва мушкилиро ҳал кард',h,'',true)}
+async function taskAdd(){const F=S.filters;if(!F.nk)return toast('Аввал намудро интихоб кунед: Паём, '+(isAdmin()?'Мушкилӣ':'Вазифа'),1);
+  const txt=$('tk_text').value.trim();if(!txt)return toast('Матнро нависед',1);
   const br=isOwner()?($('tk_br').value?+$('tk_br').value:null):null;
-  try{await rpc('bk_task_add',{p_code:S.code,p_kind:S.filters.nk,p_text:txt,p_branch:br});toast('Фиристода шуд');await reload()}catch(e){toast(e.message,1)}}
+  try{await rpc('bk_task_add',{p_code:S.code,p_kind:F.nk,p_text:txt,p_branch:br});F.tkd='';S._chatStick=1;await reload()}catch(e){toast(e.message,1)}}
 async function taskDone(id){try{await rpc('bk_task_done',{p_code:S.code,p_id:id});toast('Қайд шуд');await reload()}catch(e){toast(e.message,1)}}
+function chatAfter(keep){const b=$('chatBody');if(!b)return;if(!keep||S._chatStick!==false)b.scrollTop=b.scrollHeight}
 async function taskDel(id){if(!confirm('Нест кунем?'))return;try{await rpc('bk_task_del',{p_code:S.code,p_id:id});await reload()}catch(e){toast(e.message,1)}}
 
 /* ================= ШАРИКОН ================= */
