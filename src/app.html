@@ -6,10 +6,11 @@
 <meta name="theme-color" content="#009DE0">
 <title>Бихон ҳисобот</title>
 <link rel="icon" href="{{LOGO}}">
-<style>
+<style>/*{{FONTS}}*/
+
 :root{--blue:#009DE0;--blue2:#0080BA;--blue3:#E6F5FC;--orange:#FFAD1F;--orange2:#F29A00;--bg:#F3F6FA;--side:#009DE0;--card:#fff;--ink:#16253A;--muted:#6B7A90;--line:#E3E8EF;--red:#E5484D;--green:#1F9D55;--r:14px}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 "Inter Variable","Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;font-feature-settings:"cv11","ss01";-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--blue2)}
 .hidden{display:none!important}
@@ -258,6 +259,9 @@ tfoot td{font-weight:700;background:#fbfcfe}
 #shade{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:30}
 @media print{#side,.top .ib,.top .btn,.noprint,#shade{display:none!important}.content{padding:0}body{background:var(--card)}.panel{break-inside:avoid}}
 .bgsw{display:flex;gap:8px;flex-wrap:wrap}.bgc{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);cursor:pointer}.bgc.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue3)}
+td.n,th.n,.kpi b,.n b{font-variant-numeric:tabular-nums}
+button,input,select,textarea{font-family:inherit}
+/*{{DARK}}*/
 </style>
 </head>
 <body>
@@ -366,17 +370,22 @@ const THEMES={
  navy:{name:'Кабуди торик',primary:'#1E5AA8',accent:'#F2A93B',bg:'#F2F5FA',side:'#163F78'},
  green:{name:'Сабз',primary:'#12805C',accent:'#F5B53D',bg:'#F2F7F4',side:'#0E6649'},
  violet:{name:'Бунафш',primary:'#5B4BC4',accent:'#F7A928',bg:'#F5F4FB',side:'#463A9C'},
- graphite:{name:'Графит',primary:'#2563EB',accent:'#F59E0B',bg:'#F4F5F7',side:'#1F2937'}
+ graphite:{name:'Графит',primary:'#2563EB',accent:'#F59E0B',bg:'#F4F5F7',side:'#1F2937'},
+ dark:{name:'Сиёҳ ва зард',primary:'#FFAD1F',accent:'#FFAD1F',bg:'#0B0C0F',side:'#000000',card:'#15181D',dark:true}
 };
 function hex2rgb(h){h=h.replace('#','');return [0,2,4].map(i=>parseInt(h.substr(i,2),16))}
 function rgb2hex(a){return '#'+a.map(x=>Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,'0')).join('')}
 const mix=(h,w,t)=>{const a=hex2rgb(h),b=hex2rgb(w);return rgb2hex(a.map((x,i)=>x+(b[i]-x)*t))};
 function themeNow(){try{const t=JSON.parse(ls('bk_theme'));if(t&&t.id==='custom'&&t.c)return Object.assign({},THEMES.default,t.c,{id:'custom'});if(t&&THEMES[t.id])return Object.assign({id:t.id},THEMES[t.id])}catch(e){}return Object.assign({id:'default'},THEMES.default)}
-function applyTheme(){const t=themeNow(),r=document.documentElement.style;
+function applyTheme(tt){const t=tt||themeNow(),r=document.documentElement.style;
   r.setProperty('--blue',t.primary);r.setProperty('--blue2',mix(t.primary,'#000000',.18));r.setProperty('--blue3',mix(t.primary,'#FFFFFF',.9));
   r.setProperty('--orange',t.accent);r.setProperty('--orange2',mix(t.accent,'#000000',.1));r.setProperty('--bg',t.bg);r.setProperty('--side',t.side);r.setProperty('--card',t.card||'#FFFFFF');r.setProperty('--soft',mix(t.card||'#FFFFFF',t.bg,.5));
+  const dk=!!t.dark;document.documentElement.classList.toggle('dark',dk);
+  const DV={'--ink':'#F3F4F6','--muted':'#A3ABB8','--line':'#2A3039','--blue2':'#FFC24D','--blue3':'#2A2416','--orange2':'#FFC24D','--green':'#34C77B','--red':'#FF5A5F','--soft':'#1B1F26'};
+  for(const k in DV){if(dk)r.setProperty(k,DV[k]);else if(k!=='--blue2'&&k!=='--blue3'&&k!=='--orange2'&&k!=='--soft')r.removeProperty(k)}
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.side;
   try{if(window.AndroidApp&&AndroidApp.setBars)AndroidApp.setBars(t.side,t.bg)}catch(e){}}
+window.addEventListener('beforeprint',()=>{if(themeNow().dark)applyTheme(Object.assign({id:'default'},THEMES.default))});window.addEventListener('afterprint',()=>applyTheme());
 function setTheme(id,c){ls('bk_theme',JSON.stringify(id==='custom'?{id,c}:{id}));applyTheme();render(true);toast(id==='default'?'Дизайни аслӣ баргардонида шуд':'Ранг иваз шуд')}
 
 /* ================= ЁРИРАСОНҲО ================= */
@@ -1101,7 +1110,8 @@ async function teacherDel(id){if(!confirm('Омӯзгорро нест куне�
 
 /* ================= ҶАДВАЛ ================= */
 const SPAL=[['#E6F5FC','#009DE0','#0B6FA0'],['#FFF3DC','#F29A00','#8a5a00'],['#E3F5EA','#1F9D55','#16723E'],['#F1EAFE','#7C4DDB','#5530A8'],['#FDE8EF','#D6457A','#9E2553'],['#E5F3F4','#1A9AA0','#0E6E73'],['#FFF0E6','#E36B1E','#A2480C'],['#EEF1F6','#5B6B85','#36435A']];
-const subCol=id=>SPAL[(S.D.subjects.findIndex(x=>x.id===id)+SPAL.length)%SPAL.length];
+const SPAL_D=[['#10293A','#2DB4F0','#8FD8FA'],['#33260C','#FFAD1F','#FFCB6B'],['#12301F','#34C77B','#7FE3AA'],['#241B3D','#9B7BF0','#C9B5FF'],['#3A1626','#F06292','#FFA6C4'],['#102E30','#26C6CF','#86E6EA'],['#3A2010','#FF8A3D','#FFB98A'],['#1E242E','#8A99B3','#C9D2E0']];
+const subCol=id=>{const P=document.documentElement.classList.contains('dark')?SPAL_D:SPAL;return P[(S.D.subjects.findIndex(x=>x.id===id)+P.length)%P.length]};
 const tmin=t=>{if(!t)return null;const [h,m]=t.split(':').map(Number);return h*60+(m||0)};
 const tstr=m=>pad(Math.floor(m/60))+':'+pad(m%60);
 function gEnd(g){const a=tmin(g.time_from),b=tmin(g.time_to);return b&&b>a?b:(a!=null?a+60:null)}
