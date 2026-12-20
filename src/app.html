@@ -18,6 +18,7 @@ a{color:var(--blue2)}
 #login{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,var(--side) 0%,var(--blue2) 100%)}
 .lcard{background:var(--card);border-radius:22px;padding:28px 26px 24px;width:100%;max-width:400px;box-shadow:0 20px 50px rgba(0,40,80,.25);text-align:center}
 .lcard img{width:100%;max-width:300px;display:block;margin:0 auto 8px}
+.lcard .lg-dark{display:none}html.dark .lcard .lg-light{display:none}html.dark .lcard .lg-dark{display:block;margin:6px auto 14px}
 .lcard h2{margin:6px 0 4px;font-size:18px}
 .lcard p{margin:0 0 18px;color:var(--muted);font-size:13px}
 .codein{width:100%;font-size:26px;letter-spacing:8px;text-align:center;padding:12px;border:2px solid var(--line);border-radius:12px;outline:none}
@@ -267,7 +268,8 @@ button,input,select,textarea{font-family:inherit}
 <body>
 <div id="login" class="hidden">
   <div class="lcard">
-    <img src="{{BANNER}}" alt="БИХОН">
+    <img class="lg-light" src="{{BANNER}}" alt="БИХОН">
+    <img class="lg-dark" src="{{LOGODARK}}" alt="БИХОН">
     <h2>Ҳисобот ва идоракунии марказ</h2>
     <p>Коди даромадро ворид кунед</p>
     <input id="code" class="codein" type="password" inputmode="numeric" autocomplete="off" maxlength="20" onkeydown="if(event.key==='Enter')doLogin()">
