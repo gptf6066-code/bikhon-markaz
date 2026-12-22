@@ -948,7 +948,7 @@ function readEnr(row,i){const g=n=>row.querySelector(`[name=${n}]`);
 let enrN=0;
 function studentForm(id){
   const s=id?S.C.stu[id]:{};enrN=1;
-  let h=`<form id="sf" onsubmit="studentSave(event,${id||'null'})"><div class="grid2">
+  let h=`<form id="sf" onsubmit="studentSave(event,${id||'null'})" novalidate><div class="grid2">
    <div class="fld"><label>Ному насаб *</label><input class="f" name="name" value="${esc(s.name||'')}" required ${id?'':'oninput="sfMatch(this.value)"'}><div id="sf_match"></div></div>
    <div class="fld"><label>Телефон</label><input class="f" name="phone" inputmode="tel" value="${esc(s.phone||'')}"></div>
    <div class="fld"><label>Ному насаби падар/модар</label><input class="f" name="parent_name" value="${esc(s.parent_name||'')}"></div>
@@ -959,7 +959,7 @@ function studentForm(id){
    <div class="fld"><label>Қарзи ибтидоӣ (то оғози барнома)</label><input class="f" name="opening_debt" inputmode="decimal" value="${s.opening_debt||''}" placeholder="0"></div>
    <div class="fld" style="grid-column:1/-1"><label class="ckl"><input type="checkbox" name="contract" ${s.contract?'checked':''}><span><b>Бо марказ шартнома дорад</b> — шартномаи хаттӣ имзо шудааст</span></label></div>
    <div class="fld" style="grid-column:1/-1"><label>Эзоҳ</label><input class="f" name="note" value="${esc(s.note||'')}"></div></div>`;
-  if(!id)h+=`<h3 style="margin:16px 0 8px;font-size:15px">Курсҳо (фан, омӯзгор, рӯзҳо ва соат)</h3><div id="enrs">${enrFields({},0)}</div><button type="button" class="btn g s" onclick="$('enrs').insertAdjacentHTML('beforeend',enrFields({},enrN++))">+ Фани дигар</button>`;
+  if(!id)h+=`<h3 style="margin:16px 0 8px;font-size:15px">Курсҳо (фан, омӯзгор, рӯзҳо ва соат)</h3><div class="mut" style="font-size:12.5px;margin:-4px 0 8px">Агар хонанда ҳоло дар марказ намехонад ва танҳо <b>қарзи кӯҳна</b> дорад: «Қарзи ибтидоӣ»-ро дар боло нависед ва қисми курсро <b>холӣ гузоред</b>.</div><div id="enrs">${enrFields({},0)}</div><button type="button" class="btn g s" onclick="$('enrs').insertAdjacentHTML('beforeend',enrFields({},enrN++))">+ Фани дигар</button>`;
   h+=`</form>`;
   modal(id?'Тағир додани хонанда':'Ба қайд гирифтани хонанда',h,`<button class="btn g" onclick="closeModal()">Бекор</button><button class="btn o" onclick="$('sf').requestSubmit()">${ic('check')}Сабт</button>`);
 }
@@ -970,9 +970,11 @@ function sfMatch(q){const el=$('sf_match');if(!el)return;q=q.trim().toLowerCase(
 async function studentSave(ev,id){
   ev.preventDefault();const fd=Object.fromEntries(new FormData(ev.target));
   const row={name:fd.name.trim(),phone:fd.phone||null,parent_name:fd.parent_name||null,parent_phone:fd.parent_phone||null,school:fd.school||null,birth_date:fd.birth_date||null,address:fd.address||null,opening_debt:num(fd.opening_debt),note:fd.note||null,contract:fd.contract==='on'};
+  if(!row.name)return toast('Номи хонандаро нависед',1);
   if(id)row.id=id;
-  let enrs=[];if(!id){enrs=[...document.querySelectorAll('#enrs .erow')].map(readEnr);
-    for(const e of enrs){if(!e.subject_id||!e.teacher_id)return toast('Фан ва омӯзгорро интихоб кунед',1);if(!e.days)return toast('Рӯзҳои дарсро қайд кунед',1)}}
+  let enrs=[];if(!id){enrs=[...document.querySelectorAll('#enrs .erow')].map(readEnr).filter(e=>e.subject_id||e.teacher_id||e.days||num(e.fee)>0);
+    for(const e of enrs){if(!e.subject_id||!e.teacher_id)return toast('Фан ва омӯзгорро интихоб кунед (ё қисми курсро холӣ гузоред)',1);if(!e.days)return toast('Рӯзҳои дарсро қайд кунед',1);if(!(num(e.fee)>0)&&!e.free)return toast('Пули як моҳро нависед',1)}
+    if(!enrs.length&&!(num(row.opening_debt)>0)&&!confirm('Хонанда бе курс ва бе қарз сабт шавад?'))return}
   try{const r=await rpc('bk_save',{p_code:S.code,p_table:'students',p_row:row});
     for(const e of enrs){e.student_id=r.id;await rpc('bk_save',{p_code:S.code,p_table:'enrollments',p_row:e})}
     toast('Сабт шуд');closeModal();await reload();studentView(r.id)}catch(e){toast(e.message,1)}
