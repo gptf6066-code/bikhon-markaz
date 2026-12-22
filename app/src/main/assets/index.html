@@ -1420,7 +1420,10 @@ function groupView(key){const g=S.C.gByKey[key];if(!g)return;const sub=S.C.sub[g
   h+=`<div class="tw"><table><tr><th>#</th><th>Хонанда</th><th>Курс</th><th class="n">Пули моҳ</th><th class="n">Қарз</th></tr>${es.map((e,i)=>{const x=S.C.st[e.student_id];return `<tr class="cl" onclick="closeModal();studentView(${e.student_id})"><td class="mut">${i+1}</td><td><b>${esc(stName(e.student_id))}</b>${e.free?' <span class="chip g">ройгон</span>':''}</td><td>${e.level?esc(lvName(e.subject_id,e.level)):'—'}</td><td class="n">${fmt(feeNow(e))}</td><td class="n ${x&&x.debt>0?'neg':''}">${x?fmt(Math.max(0,x.debt)):'—'}</td></tr>`}).join('')}</table></div>`;
   let foot='';
   if(isAdmin()){
-    h+=`<div class="panel" style="margin-top:12px;background:#FBFDFF"><h3>${ic('edit')} Тағири гурӯҳ</h3><div class="grid2">
+    h+=`<div class="panel" style="margin-top:12px;background:#FBFDFF"><h3>${ic('edit')} Тағири гурӯҳ</h3><div class="mut" style="font-size:12.5px;margin-bottom:8px">Тағирот ба ҳамаи <b>${g.enr.length}</b> хонандаи ин гурӯҳ якбора гузаронида мешавад.</div>
+     <div class="fld" id="gv_days"><label>Рӯзҳои дарс</label>${dayBoxes('gv_d',g.days)}</div>
+     <div class="grid2"><div class="fld"><label>Соат аз</label><input class="f" type="time" id="gv_tf" value="${esc(g.time_from||'')}"></div><div class="fld"><label>Соат то</label><input class="f" type="time" id="gv_tt" value="${esc(g.time_to||'')}"></div></div>
+     <div class="grid2">
      <div class="fld"><label>Синфхона</label><select class="f" id="gv_room"><option value="">— интихоб нашудааст —</option>${roomsOf(bid).map(r=>`<option ${r===g.room?'selected':''}>${esc(r)}</option>`).join('')}</select></div>
      ${lv.length?`<div class="fld"><label>Курс (сатҳ)</label><select class="f" id="gv_lv" onchange="gvPrev('${key}')"><option value="">—</option>${lv.map(l=>`<option value="${esc(l.id)}" ${l.id===g.level?'selected':''}>${esc(l.name)} — ${fmt(levelPrice(sub,l.id,bid))} с./моҳ</option>`).join('')}</select></div>
      <div class="fld"><label>Нархи нав аз моҳи</label><select class="f" id="gv_from" onchange="gvPrev('${key}')">${monthOpts(curYM())}</select></div><div class="fld" id="gv_prev" style="grid-column:1/-1"></div>`:`<div class="fld"><label>Курс (сатҳ)</label><div class="mut" style="font-size:13px;padding-top:8px">Барои ин фан курсҳо (Курси 1, 2 …) навишта нашудаанд. Онҳоро дар «Фанҳо» илова кунед.</div></div>`}</div></div>`;
@@ -1429,10 +1432,15 @@ function groupView(key){const g=S.C.gByKey[key];if(!g)return;const sub=S.C.sub[g
 function gvPrev(key){const g=S.C.gByKey[key];const lid=$('gv_lv').value;const el=$('gv_prev');if(!lid||lid===g.level&&!g.enr.some(id=>S.C.enr[id].level!==lid)){el.innerHTML='';return}
   const p=levelPrice(S.C.sub[g.subject_id],lid,g.branch_id);
   el.innerHTML=p>0?`<div class="note" style="margin:0">Ба <b>${g.enr.length}</b> хонанда аз <b>${esc(ymName($('gv_from').value))}</b> пули моҳонаи нав: <b>${fmt(p)} с.</b> Моҳҳои пешина бо нархи кӯҳна мемонанд.</div>`:`<div class="note bad" style="margin:0">Барои ин курс дар филиали шумо нарх навишта нашудааст («Фанҳо» → қалам).</div>`}
-async function groupSave(key){const g=S.C.gByKey[key];const room=$('gv_room').value||null;const lid=$('gv_lv')?$('gv_lv').value||null:undefined;const from=$('gv_from')?$('gv_from').value:curYM();
+async function groupSave(key){const g=S.C.gByKey[key];const room=$('gv_room').value||null;
+  const days=[...document.querySelectorAll('#gv_days [name=gv_d]:checked')].map(x=>x.value).sort().join(',');const tf=$('gv_tf').value||null,tt=$('gv_tt').value||null;
+  if(!days)return toast('Ақаллан як рӯзи дарсро қайд кунед',1);if(tf&&tt&&tt<=tf)return toast('«Соат то» бояд аз «Соат аз» дертар бошад',1);const lid=$('gv_lv')?$('gv_lv').value||null:undefined;const from=$('gv_from')?$('gv_from').value:curYM();
   const price=lid?levelPrice(S.C.sub[g.subject_id],lid,g.branch_id):0;let n=0;
   try{for(const id of g.enr){const e=S.C.enr[id];const row={id};let ch=false;
       if((e.room||null)!==room){row.room=room;ch=true}
+      if((e.days||'')!==days){row.days=days;ch=true}
+      if((e.time_from||null)!==tf){row.time_from=tf;ch=true}
+      if((e.time_to||null)!==tt){row.time_to=tt;ch=true}
       if(lid!==undefined&&(e.level||null)!==lid){row.level=lid;ch=true;
         if(price>0&&feeAt(e,from)!==price){if((e.start_date||'').slice(0,7)>=from)row.fee=price;else{const h=feeHist(e).filter(x=>x.from!==from);h.push({from,fee:price});h.sort((a,b)=>a.from.localeCompare(b.from));row.fee_hist=h}}}
       if(ch){await rpc('bk_save',{p_code:S.code,p_table:'enrollments',p_row:row});n++}}
