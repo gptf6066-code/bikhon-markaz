@@ -159,6 +159,7 @@ a{color:var(--blue2)}
 .chrep.voted{background:#E5484D}.chv{display:flex;align-items:center;gap:10px;background:#FFF1F1;border-bottom:1px solid #F6C9CB;color:#8E1F23;padding:8px 14px;font-size:13px}.chv>.i{flex:none;width:16px;height:16px}.chv span{flex:1}.chv button{border:1px solid #F6C9CB;background:var(--card);color:#8E1F23;border-radius:16px;padding:5px 12px;font-weight:700;cursor:pointer;white-space:nowrap}.chv button.y{background:#E5484D;color:#fff;border-color:#E5484D}
 .chip.dsc{background:#F1EAFE;color:#5530A8}.dce{display:grid;gap:6px}.dcc{margin-top:6px;display:flex;gap:4px;flex-wrap:wrap}.cdsc{background:#F6F1FF!important}.cdsc b{color:#5530A8}
 tr.hl td{background:#FFF8EA}
+tr.pvh td{background:#F5F8FC}
 .ksub{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.3}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .drow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfdff}
@@ -665,7 +666,7 @@ function pgHomeMain(){
   if(isOwner()){const m=C.fin[ym]||{inc:0,out:0,profit:0,expOth:0,recAcc:0,salAcc:0};
     h+=`<div class="kpi gr cl" id="kpiInc" style="cursor:pointer" onclick="S.filters.ivs='';S.filters.ivn=200;incomeView('${ym}')"><small>Даромади умумӣ (${esc(MONTHS[+ym.slice(5)-1])}) ›</small><b>${money(m.inc)}</b></div>
     <div class="kpi rd cl" id="kpiOut" style="cursor:pointer" onclick="expenseView('${ym}')" title="Маоши ҳисобшудаи омӯзгорон: ${fmt(m.salAcc)} · Хароҷоти доимӣ: ${fmt(m.recAcc)} · Дигар хароҷот: ${fmt(m.expOth)}"><small>Хароҷоти умумӣ (бо қарзҳо) ›</small><b>${money(m.out)}</b><span class="ksub">маош ${fmt(m.salAcc)} · доимӣ ${fmt(m.recAcc)} · дигар ${fmt(m.expOth)}</span></div>
-    <div class="kpi ${m.profit>=0?'gr':'rd'}"><small>Фойдаи соф</small><b class="${m.profit>=0?'pos':'neg'}">${money(m.profit)}</b><span class="ksub">пардохт шуда бошад ё не — ҳисоб шуд</span></div>
+    <div class="kpi ${m.profit>=0?'gr':'rd'} cl" id="kpiNet" style="cursor:pointer" onclick="profitView('${ym}')"><small>Фойдаи соф ›</small><b class="${m.profit>=0?'pos':'neg'}">${money(m.profit)}</b><span class="ksub">пардохт шуда бошад ё не — ҳисоб шуд</span></div>
     <div class="kpi cl" id="kpiCash" style="cursor:pointer" onclick="S.filters.cvm='all';S.filters.cvk='';S.filters.cvn=200;cashView()"><small>Пул дар касса (ҳозир) ›</small><b>${money(C.cashNow)}</b></div>`}
   const freeN=new Set(D.enrollments.filter(e=>e.free&&enrActiveIn(e,ym)).map(e=>e.student_id)).size;
   h+=`<div class="kpi"><small>Хонандагон дар ${esc(ymName(ym))}</small><b>${inMonth.size}</b></div>${freeN?`<div class="kpi gr" style="cursor:pointer" onclick="S.filters.ss='free';go('students')"><small>Аз онҳо ройгон</small><b>${freeN}</b></div>`:''}
@@ -745,6 +746,26 @@ function incomeView(ym){const C=S.C,F=S.filters,all=S.branch==='all'&&branchesAl
   h+=`<div class="panel"><h3>${ic('cash')} Даромади дигар (${ot.length})<span class="sp"></span>${money(r2(m.oth))}</h3>${ot.length?`<div class="tw"><table><tr><th>#</th><th>Сана ва соат</th><th>Аз куҷо</th><th class="n">Маблағ</th>${all?'<th>Филиал</th>':''}<th>Эзоҳ</th></tr>${ot.map((c,i)=>`<tr><td class="mut">${i+1}</td><td style="white-space:nowrap">${dmyhm(c.dt)}</td><td><b>${esc(c.category||'—')}</b></td><td class="n pos"><b>${fmt(c.amount)}</b></td>${all?`<td>${esc(brName(c.branch_id))}</td>`:''}<td class="mut">${esc(c.note||'')}</td></tr>`).join('')}</table></div>`:'<div class="empty">Дар ин моҳ даромади дигар нест</div>'}</div>`;
   h+=`<div class="mut" style="font-size:12px">Даромад аз рӯи санаи пардохт ҳисоб мешавад. Сармояи гузоштаи шарикон ва қарзи гирифтаи марказ даромад нестанд ва ин ҷо намебароянд.</div>`;
   modal('Даромади умумӣ — '+esc(ymName(ym)),h,'',true)}
+function profitView(ym){const C=S.C,D=S.D,all=S.branch==='all'&&branchesAll().length>1;const m=C.fin[ym]||{inc:0,stu:0,oth:0,out:0,salAcc:0,recAcc:0,expOth:0,profit:0};
+  const st=C.cash.filter(c=>c.kind==='student'&&c._ym===ym).reverse(),oi=C.cash.filter(c=>c.kind==='income'&&c._ym===ym).reverse(),ox=C.cash.filter(c=>c.kind==='expense'&&!c.recurring_id&&c._ym===ym).reverse();
+  const sub={};for(const c of st){const e=C.enr[c.enrollment_id];const k=e?String(e.subject_id):'0';(sub[k]||(sub[k]=[])).push(c)}
+  const sum=l=>r2(l.reduce((a,c)=>a+num(c.amount),0)),br=c=>all?` <span class="mut" style="font-size:12px">${esc(brName(c.branch_id))}</span>`:'';
+  const row=(name,extra,v,sg,on)=>`<tr ${on?`class="cl" onclick="${on}"`:''}><td>${name}</td><td class="mut" style="font-size:12.5px">${extra||''}</td><td class="n ${sg>0?'pos':'neg'}"><b>${sg>0?'+':'−'}${fmt(v)}</b></td></tr>`;
+  const head=(t,v,sg)=>`<tr class="pvh"><td colspan="2"><b>${t}</b></td><td class="n ${sg>0?'pos':'neg'}"><b>${sg>0?'+':'−'}${fmt(r2(v))}</b></td></tr>`;
+  let h=`<div class="cards"><div class="kpi gr"><small>Даромад</small><b class="pos">${money(m.inc)}</b></div><div class="kpi rd"><small>− Хароҷот (бо қарзҳо)</small><b class="neg">${money(m.out)}</b></div><div class="kpi ${m.profit>=0?'gr':'rd'}"><small>= Фойдаи соф</small><b class="${m.profit>=0?'pos':'neg'}">${money(m.profit)}</b></div></div>`;
+  let t=head('Пардохти хонандагон ('+st.length+')',m.stu,1);
+  for(const [k,l] of Object.entries(sub).sort((a,b)=>sum(b[1])-sum(a[1])))t+=row('<b>'+esc(k==='0'?'Бе курс (қарзи кӯҳна)':sbName(+k))+'</b>',l.length+' пардохт',sum(l),1,`S.filters.ivs='${k}';S.filters.ivn=200;incomeView('${ym}')`);
+  if(oi.length){t+=head('Даромади дигар ('+oi.length+')',m.oth,1);for(const c of oi)t+=row('<b>'+esc(c.category||'—')+'</b>'+br(c),dmyhm(c.dt)+(c.note?' · '+esc(c.note):''),num(c.amount),1)}
+  const tr=D.teachers.map(x=>({x,e:r2(C.tc[x.id].earn[ym]||0)})).filter(r=>r.e).sort((a,b)=>b.e-a.e);
+  if(tr.length){t+=head('Маоши омӯзгорон ('+tr.length+')',m.salAcc,-1);for(const r of tr)t+=row('<b>'+esc(r.x.name)+'</b>','маоши ин моҳ',r.e,-1,`tcMonth(${r.x.id},'${ym}')`)}
+  const rr=(D.recurring||[]).map(r=>({r,z:C.rec[r.id].months.find(q=>q.ym===ym)})).filter(x=>x.z&&x.z.exp).sort((a,b)=>b.z.exp-a.z.exp);
+  if(rr.length){t+=head('Хароҷоти доимӣ ('+rr.length+')',m.recAcc,-1);for(const {r,z} of rr)t+=row('<b>'+esc(r.name)+'</b>'+br(r),z.left>0?'ҳоло қарз: '+fmt(z.left):'пардохт шуд',z.exp,-1,`recView(${r.id})`)}
+  if(ox.length){t+=head('Дигар хароҷот ('+ox.length+')',m.expOth,-1);for(const c of ox)t+=row('<b>'+esc(c.category||'—')+'</b>'+br(c),dmyhm(c.dt)+(c.note?' · '+esc(c.note):''),num(c.amount),-1)}
+  h+=`<div class="panel"><h3>${ic('kassa')} Ҳисоб, дона ба дона</h3><div class="tw"><table id="pvt"><tr><th>Чӣ</th><th></th><th class="n">Маблағ</th></tr>${t}<tfoot><tr><td colspan="2">Фойдаи соф</td><td class="n">${fmt(m.profit)}</td></tr></tfoot></table></div></div>`;
+  if(!all&&branchesAll().length>1)h+=`<div class="note">Ин фойдаи танҳо филиали <b>${esc(brName(S.branch))}</b> аст. Ҳиссаи шарикон аз фойдаи ҳамаи филиалҳо якҷоя ҳисоб мешавад.</div>`;
+  else h+=`<div class="panel"><h3>${ic('partners')} Ҳиссаи шарикон аз ин моҳ</h3><div class="tw"><table><tr><th>Шарик</th><th class="n">Ҳисса</th><th class="n">Аз фойдаи ин моҳ</th></tr>${S.RAW.partners.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td class="n">${fmt(p.share)}%</td><td class="n ${m.profit>=0?'pos':'neg'}"><b>${fmt(r2(m.profit*num(p.share)/100))}</b></td></tr>`).join('')}</table></div></div>`;
+  h+=`<div class="mut" style="font-size:12px">Маош ва хароҷоти доимӣ пардохт шуда бошанд ё не, аз фойда кам мешаванд. Гирифтаи шарикон, сармояи онҳо ва амалҳои қарзӣ ба фойда таъсир намерасонанд.</div>`;
+  modal('Фойдаи соф — '+esc(ymName(ym))+(S.branch!=='all'?' — '+esc(brName(S.branch)):''),h,'',true)}
 function cashView(){const C=S.C,F=S.filters,all=S.branch==='all'&&branchesAll().length>1;F.cvm=F.cvm||'all';F.cvk=F.cvk||'';F.cvn=F.cvn||200;
   const op=num(S.D.settings.opening_cash);let bal=op,tin=0,tout=0;const K={};
   const label=c=>c.kind==='creditor'?({pay:'Марказ қарзашро пардохт',take:'Марказ қарз гирифт',collect:'Қарзи ба марказ баргашт',lend:'Марказ қарз дод'}[c.sub]||KIND.creditor):KIND[c.kind];
