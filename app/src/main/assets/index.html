@@ -856,8 +856,23 @@ async function doLogin(){
   finally{$('lbtn').disabled=false}
 }
 function logout(){ls('bk_code',null);S.code=null;S.D=null;S.RAW=null;S.branch=undefined;$('code').value='';$('app').classList.add('hidden');$('login').classList.remove('hidden');clearInterval(S.timer)}
-async function reload(manual){
-  try{const d=await rpc('bk_load',{p_code:S.code});
+/* --- ҳифзи маълумоти нимкора: навсозии худкор формаи пуркардаистодаро кӯр намекунад --- */
+const isFld=el=>!!el&&/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName);
+const isFilter=el=>/S\.filters|S\.ym|setBranch/.test((el.getAttribute('onchange')||'')+(el.getAttribute('oninput')||''));
+let lastTouch=0;
+for(const t of ['input','change'])document.addEventListener(t,e=>{const el=e.target;if(!isFld(el))return;lastTouch=Date.now();if(!isFilter(el)&&!/^tc_/.test(el.id)&&el.closest('#page,#mwrap'))el._dt=1},true);
+for(const t of ['pointerdown','keydown'])document.addEventListener(t,()=>{lastTouch=Date.now()},true);
+document.addEventListener('reset',e=>{for(const el of e.target.elements)el._dt=0},true);
+const dirtyIn=root=>[...root.querySelectorAll('input,select,textarea')].filter(el=>el._dt);
+function editing(){if(!$('mwrap').classList.contains('hidden'))return true;if(dirtyIn($('page')).length)return true;
+  const ae=document.activeElement,ago=Date.now()-lastTouch;if(!isFld(ae)||!$('page').contains(ae))return false;return ago<(isFilter(ae)?5000:120000)}
+function autoReload(){if(document.hidden||!S.code||!S.D)return;if(editing()){if(dirtyIn($('page')).length)$('sync').textContent='Навсозӣ баъди сабт';return}reload('auto')}
+// ҳангоми аз нав кашидани ҳамон саҳифа қисмҳои нимкора ҳамон тавр мемонанд
+function keepParts(){const r=[];for(const el of dirtyIn($('page'))){const b=el.closest('form[id]')||el.closest('.opq')||(el.id?el:null);if(b&&!r.includes(b))r.push(b)}return r}
+function putParts(l){for(const b of l){const n=b.id?$(b.id):$('page').querySelector('.opq');if(n&&n!==b&&n.tagName===b.tagName&&(n.getAttribute('onsubmit')||'')===(b.getAttribute('onsubmit')||''))n.replaceWith(b)}}
+function askClose(){if(dirtyIn($('mwrap')).length&&!confirm('Маълумоти навишташуда ҳанӯз сабт нашудааст. Пӯшида шавад?'))return;closeModal()}
+async function reload(manual){const auto=manual==='auto';if(auto)manual=false;
+  try{const d=await rpc('bk_load',{p_code:S.code});if(auto&&editing())return;
     S.RAW=d;S.role=d.role;if(S.branch===undefined){const sb=ls('bk_branch');S.branch=sb&&sb!=='all'?+sb:'all'}setView();$('sync').textContent='Навсозӣ: '+new Date().toTimeString().slice(0,5);
     if(!$('app').classList.contains('hidden'))render(true);
     if(manual)toast('Маълумот нав шуд');
@@ -867,9 +882,9 @@ function showApp(){
   $('login').classList.add('hidden');$('app').classList.remove('hidden');
   $('whoRole').textContent=isAdmin()?'Админ':'Соҳибкор (шарик)';$('whoName').textContent=S.name;
   S.page='home';render();
-  clearInterval(S.timer);S.timer=setInterval(()=>{if(!document.hidden&&$('mwrap').classList.contains('hidden'))reload()},30000);
+  clearInterval(S.timer);S.timer=setInterval(autoReload,30000);
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.code&&S.D)reload()});
+document.addEventListener('visibilitychange',autoReload);
 
 /* ================= МЕНЮ ================= */
 function pages(){
@@ -887,8 +902,10 @@ function render(keep){
   const fn={home:pgHome,kassa:pgKassa,students:pgStudents,teachers:pgTeachers,schedule:pgSchedule,debts:pgDebts,subjects:pgSubjects,opening:pgOpening,recurring:pgRecurring,tasks:pgTasks,partners:pgPartners,notes:pgNotes,settings:pgSettings}[S.page]||pgHome;
   // нигоҳ доштани фокус дар ҷустуҷӯ
   const ae=document.activeElement,aid=ae&&ae.id,pos=ae&&ae.selectionStart;
-  $('page').innerHTML=fn();
-  if(aid&&$(aid)&&($(aid).tagName==='INPUT'||$(aid).tagName==='TEXTAREA')){$(aid).focus();try{$(aid).setSelectionRange(pos,pos)}catch(e){}}
+  const parts=keep&&S._rp===S.page?keepParts():[];S._rp=S.page;
+  $('page').innerHTML=fn();putParts(parts);
+  if(ae&&parts.some(b=>b.contains(ae))&&document.contains(ae))ae.focus();
+  else if(aid&&$(aid)&&($(aid).tagName==='INPUT'||$(aid).tagName==='TEXTAREA')){$(aid).focus();try{$(aid).setSelectionRange(pos,pos)}catch(e){}}
   if(keep)window.scrollTo(0,y);
   if(S.page==='tasks')chatAfter(keep);
 }
@@ -1153,7 +1170,7 @@ function picker(id,name,val,items,onpick){PICK[id]={items,onpick};const cur=item
 function pickFilter(id){const p=PICK[id],inp=$(id);const q=inp.value.trim().toLowerCase();let l=$(id+'_l');if(!l){l=document.createElement('div');l.className='plist';l.id=id+'_l';inp.parentNode.appendChild(l)}
   const it=p.items.filter(x=>x.name.toLowerCase().includes(q)).slice(0,40);
   l.innerHTML=it.length?it.map(x=>`<div onmousedown="pickSet('${id}',${x.id})">${esc(x.name)}</div>`).join(''):'<div class="mut">Ёфт нашуд</div>'}
-function pickSet(id,v){const p=PICK[id];const x=p.items.find(i=>i.id===v);$(id+'_v').value=v;$(id).value=x?x.name:'';const l=$(id+'_l');if(l)l.remove();if(p.onpick)eval(p.onpick)}
+function pickSet(id,v){const p=PICK[id];const x=p.items.find(i=>i.id===v);$(id+'_v').value=v;$(id).value=x?x.name:'';$(id)._dt=1;const l=$(id+'_l');if(l)l.remove();if(p.onpick)eval(p.onpick)}
 
 /* ================= ХАРОҶОТИ ДОИМӢ ================= */
 const REC_NAMES=['Иҷораи бино','Андоз','Барқ (свет)','Об','Газ','Интернет','Телефон','Посбон','Тозакунӣ','Хизматрасонии бонк'];
@@ -1593,11 +1610,11 @@ function pgOpening(){
   else{h+=`<div class="mut" style="font-size:13px">Ин маълумотро танҳо худи соҳибкорон ворид мекунанд.</div>`}
   return h+`</div>`;
 }
-async function saveOpening(bid){try{await rpc('bk_set',{p_code:S.code,p_key:'opening_date:'+bid,p_val:$('op_date_'+bid).value||null});await rpc('bk_set',{p_code:S.code,p_key:'opening_cash:'+bid,p_val:num($('op_cash_'+bid).value)});toast('Сабт шуд');await reload()}catch(e){toast(e.message,1)}}
+async function saveOpening(bid){try{await rpc('bk_set',{p_code:S.code,p_key:'opening_date:'+bid,p_val:$('op_date_'+bid).value||null});await rpc('bk_set',{p_code:S.code,p_key:'opening_cash:'+bid,p_val:num($('op_cash_'+bid).value)});toast('Сабт шуд');$('op_date_'+bid)._dt=$('op_cash_'+bid)._dt=0;await reload()}catch(e){toast(e.message,1)}}
 function opdPick(){const id=+$('opd_st_v').value;const s=S.C.stu[id];if(s)$('opd_amt').value=num(s.opening_debt)||''}
 async function saveOpDebt(){const id=+$('opd_st_v').value;if(!id)return toast('Хонандаро интихоб кунед',1);
-  try{await rpc('bk_save',{p_code:S.code,p_table:'students',p_row:{id,opening_debt:num($('opd_amt').value)}});toast('Сабт шуд');await reload()}catch(e){toast(e.message,1)}}
-async function savePartnersOpening(){try{await rpc('bk_save',{p_code:S.code,p_table:'partners',p_row:{id:S.me,opening_invest:num($('pi_me').value),opening_withdrawn:num($('pw_me').value)}});toast('Сабт шуд');await reload()}catch(e){toast(e.message,1)}}
+  try{await rpc('bk_save',{p_code:S.code,p_table:'students',p_row:{id,opening_debt:num($('opd_amt').value)}});toast('Сабт шуд');for(const el of dirtyIn(document.querySelector('.opq')))el._dt=0;await reload()}catch(e){toast(e.message,1)}}
+async function savePartnersOpening(){try{await rpc('bk_save',{p_code:S.code,p_table:'partners',p_row:{id:S.me,opening_invest:num($('pi_me').value),opening_withdrawn:num($('pw_me').value)}});toast('Сабт шуд');$('pi_me')._dt=$('pw_me')._dt=0;await reload()}catch(e){toast(e.message,1)}}
 function credForm(id){const c=id?S.C.cred[id]:{kind:'payable'};
   modal(id?'Тағир':'Қарзи нав',`<form id="crf" onsubmit="credSave(event,${id||'null'})"><div class="grid2">${!id?`<div class="fld"><label>Филиал</label><select class="f" name="branch_id">${branchesAll().map(b=>`<option value="${b.id}" ${S.branch===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select></div>`:''}<div class="fld"><label>Ном (кӣ / чӣ)</label><input class="f" name="name" value="${esc(c.name||'')}" required></div><div class="fld"><label>Намуд</label><select class="f" name="kind"><option value="payable" ${c.kind==='payable'?'selected':''}>Марказ қарздор аст</option><option value="receivable" ${c.kind==='receivable'?'selected':''}>Ба марказ қарздор аст</option></select></div><div class="fld"><label>Маблағи ибтидоӣ</label><input class="f" name="amount" inputmode="decimal" value="${c.amount||''}"></div><div class="fld"><label>Эзоҳ</label><input class="f" name="note" value="${esc(c.note||'')}"></div></div></form>`,
   `${id?`<button class="btn r" onclick="credDel(${id})">Нест кардан</button><span style="flex:1"></span>`:''}<button class="btn g" onclick="closeModal()">Бекор</button><button class="btn o" onclick="$('crf').requestSubmit()">${ic('check')}Сабт</button>`)}
@@ -1795,11 +1812,11 @@ function serverDlg(){const s=server();
   `<button class="btn g" onclick="ls('bk_server',null);closeModal();toast('Ба аслӣ баргашт')">Аслӣ</button><span style="flex:1"></span><button class="btn" onclick="ls('bk_server',JSON.stringify({url:$('sv_url').value.trim().replace(/\\/$/,''),key:$('sv_key').value.trim()}));closeModal();toast('Сабт шуд')">Сабт</button>`)}
 
 /* ================= МОДАЛ ================= */
-function modal(title,body,foot,wide){$('mwrap').innerHTML=`<div class="modal ${wide?'w':''}"><div class="mh"><h2>${title}</h2><button class="ib" onclick="closeModal()">${ic('x')}</button></div><div class="mb">${body}</div>${foot?`<div class="mf">${foot}</div>`:''}</div>`;$('mwrap').classList.remove('hidden');$('mwrap').scrollTop=0;document.body.style.overflow='hidden'}
+function modal(title,body,foot,wide){$('mwrap').innerHTML=`<div class="modal ${wide?'w':''}"><div class="mh"><h2>${title}</h2><button class="ib" onclick="askClose()">${ic('x')}</button></div><div class="mb">${body}</div>${foot?`<div class="mf">${foot}</div>`:''}</div>`;$('mwrap').classList.remove('hidden');$('mwrap').scrollTop=0;document.body.style.overflow='hidden'}
 function closeModal(){$('mwrap').classList.add('hidden');$('mwrap').innerHTML='';document.body.style.overflow=''}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mwrap').classList.contains('hidden'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mwrap').classList.contains('hidden'))askClose()});
 // тугмаи «Назад» дар Android
-window.appBack=function(){if(!$('mwrap').classList.contains('hidden')){closeModal();return true}if($('side').classList.contains('open')){toggleMenu(false);return true}if(S.code&&S.page!=='home'){go('home');return true}return false};
+window.appBack=function(){if(!$('mwrap').classList.contains('hidden')){askClose();return true}if($('side').classList.contains('open')){toggleMenu(false);return true}if(S.code&&S.page!=='home'){go('home');return true}return false};
 
 /* ================= ОҒОЗ ================= */
 (async function init(){
