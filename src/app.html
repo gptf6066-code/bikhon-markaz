@@ -516,9 +516,9 @@ function compute(Din){
     // ҳар пардохт ба кадом моҳ рафт (аввал қарзи кӯҳна) — барои ҷудо кардани «пули ҳамин моҳ» аз «қарзи моҳҳои гузашта»
     {const rem=items.map(it=>({ym:it.ym,left:it.amt}));let k=0,cr=x.open<0?-x.open:0;
       while(cr>0&&k<rem.length){const u=Math.min(cr,rem[k].left);rem[k].left-=u;cr-=u;if(rem[k].left<=0)k++}
-      x.alloc=[];for(const c of x.pays){let a=num(c.amount);c._alloc=[];
-        while(a>0.0001&&k<rem.length){const u=Math.min(a,rem[k].left);if(u>0){x.alloc.push({ym:c._ym,to:rem[k].ym,amt:u});c._alloc.push({to:rem[k].ym,amt:u})}rem[k].left-=u;a-=u;if(rem[k].left<=0.0001)k++}
-        if(a>0.0001){x.alloc.push({ym:c._ym,to:'adv',amt:a});c._alloc.push({to:'adv',amt:a})}}}
+      x.alloc=[];for(const c of x.pays){let a=num(c.amount);const al=(C.allocOf||(C.allocOf={}))[c.id]=[];
+        while(a>0.0001&&k<rem.length){const u=Math.min(a,rem[k].left);if(u>0){x.alloc.push({ym:c._ym,to:rem[k].ym,amt:u});al.push({to:rem[k].ym,amt:u})}rem[k].left-=u;a-=u;if(rem[k].left<=0.0001)k++}
+        if(a>0.0001){x.alloc.push({ym:c._ym,to:'adv',amt:a});al.push({to:'adv',amt:a})}}}
     x.inactive=C.stu[id]&&C.stu[id].active===false;x.active=!x.inactive&&x.enr.some(enrActiveNow);
   }
   // омӯзгорон
@@ -663,7 +663,7 @@ function pgHomeMain(){
   let h=`<div class="bar"><b>Моҳ:</b>${monthSel('hm',ym,"S.ym=this.value;render()",monthsBack(24))}<span class="grow"></span>${isAdmin()?`<button class="btn" onclick="go('kassa')">${ic('plus')}Сабти касса</button><button class="btn o" onclick="studentForm()">${ic('plus')}Хонандаи нав</button>`:''}</div>`;
   h+=`<div class="cards">`;
   if(isOwner()){const m=C.fin[ym]||{inc:0,out:0,profit:0,expOth:0,recAcc:0,salAcc:0};
-    h+=`<div class="kpi gr"><small>Даромади умумӣ (${esc(MONTHS[+ym.slice(5)-1])})</small><b>${money(m.inc)}</b></div>
+    h+=`<div class="kpi gr cl" id="kpiInc" style="cursor:pointer" onclick="S.filters.ivs='';S.filters.ivn=200;incomeView('${ym}')"><small>Даромади умумӣ (${esc(MONTHS[+ym.slice(5)-1])}) ›</small><b>${money(m.inc)}</b></div>
     <div class="kpi rd cl" id="kpiOut" style="cursor:pointer" onclick="expenseView('${ym}')" title="Маоши ҳисобшудаи омӯзгорон: ${fmt(m.salAcc)} · Хароҷоти доимӣ: ${fmt(m.recAcc)} · Дигар хароҷот: ${fmt(m.expOth)}"><small>Хароҷоти умумӣ (бо қарзҳо) ›</small><b>${money(m.out)}</b><span class="ksub">маош ${fmt(m.salAcc)} · доимӣ ${fmt(m.recAcc)} · дигар ${fmt(m.expOth)}</span></div>
     <div class="kpi ${m.profit>=0?'gr':'rd'}"><small>Фойдаи соф</small><b class="${m.profit>=0?'pos':'neg'}">${money(m.profit)}</b><span class="ksub">пардохт шуда бошад ё не — ҳисоб шуд</span></div>
     <div class="kpi cl" id="kpiCash" style="cursor:pointer" onclick="S.filters.cvm='all';S.filters.cvk='';S.filters.cvn=200;cashView()"><small>Пул дар касса (ҳозир) ›</small><b>${money(C.cashNow)}</b></div>`}
@@ -731,6 +731,20 @@ function expenseView(ym){const C=S.C,D=S.D,all=S.branch==='all'&&branchesAll().l
   h+=`<div class="panel"><h3>${ic('kassa')} Дигар хароҷот (${ot.length})<span class="sp"></span>${money(m.expOth)}</h3>${ot.length?`<div class="tw"><table><tr><th>#</th><th>Сана ва соат</th><th>Барои чӣ</th><th class="n">Маблағ</th>${all?'<th>Филиал</th>':''}<th>Эзоҳ</th></tr>${ot.map((c,i)=>`<tr><td class="mut">${i+1}</td><td style="white-space:nowrap">${dmyhm(c.dt)}</td><td><b>${esc(c.category||'—')}</b></td><td class="n"><b>${fmt(c.amount)}</b></td>${all?`<td>${esc(brName(c.branch_id))}</td>`:''}<td class="mut">${esc(c.note||'')}</td></tr>`).join('')}</table></div>`:none('Дар ин моҳ хароҷоти дигар нест')}</div>`;
   h+=`<div class="mut" style="font-size:12px">Маош ва хароҷоти доимӣ барои ҳамин моҳ ҳисоб мешаванд, пардохт шуда бошанд ё не. Пули гирифтаи шарикон ва пардохти қарзҳо хароҷот нестанд ва ин ҷо намебароянд.</div>`;
   modal('Хароҷоти умумӣ — '+esc(ymName(ym)),h,'',true)}
+function incomeView(ym){const C=S.C,F=S.filters,all=S.branch==='all'&&branchesAll().length>1;F.ivs=F.ivs||'';F.ivn=F.ivn||200;
+  const m=C.fin[ym]||{inc:0,stu:0,oth:0};const sid=c=>{const e=C.enr[c.enrollment_id];return e?String(e.subject_id):'0'};
+  const st=C.cash.filter(c=>c.kind==='student'&&c._ym===ym).reverse(),ot=C.cash.filter(c=>c.kind==='income'&&c._ym===ym).reverse();
+  let cur=0,old=0,adv=0;const sub={};
+  for(const c of st){const k=sid(c);const b=sub[k]||(sub[k]={n:0,sum:0});b.n++;b.sum+=num(c.amount);for(const a of ((C.allocOf||{})[c.id]||[])){if(a.to===ym)cur+=a.amt;else if(a.to==='open'||a.to<ym)old+=a.amt;else adv+=a.amt}}
+  const where=c=>((C.allocOf||{})[c.id]||[]).map(a=>a.to===ym?`<span class="chip g">ҳамин моҳ: ${fmt(r2(a.amt))}</span>`:a.to==='open'?`<span class="chip o">қарзи ибтидоӣ: ${fmt(r2(a.amt))}</span>`:a.to==='adv'?`<span class="chip">пешпардохт: ${fmt(r2(a.amt))}</span>`:a.to<ym?`<span class="chip o">қарзи ${esc(ymName(a.to))}: ${fmt(r2(a.amt))}</span>`:`<span class="chip">пешпардохт, ${esc(ymName(a.to))}: ${fmt(r2(a.amt))}</span>`).join(' ')||'—';
+  const nm=k=>k==='0'?'Бе курс (қарзи кӯҳна)':sbName(+k);const L=F.ivs?st.filter(c=>sid(c)===F.ivs):st;
+  let h=`<div class="cards"><div class="kpi gr"><small>Ҳамагӣ даромад</small><b class="pos">${money(m.inc)}</b></div><div class="kpi"><small>Аз хонандагон</small><b>${money(r2(m.stu))}</b></div><div class="kpi o"><small>Даромади дигар</small><b>${money(r2(m.oth))}</b></div></div>`;
+  if(st.length)h+=`<div class="kchips"><span class="chip g">барои ҳамин моҳ: <b>${fmt(r2(cur))}</b></span><span class="chip o">аз қарзи гузашта: <b>${fmt(r2(old))}</b></span><span class="chip">пешпардохт: <b>${fmt(r2(adv))}</b></span></div>`;
+  h+=`<div class="panel"><h3>${ic('students')} Пардохти хонандагон (${st.length})<span class="sp"></span>${money(r2(m.stu))}</h3>${st.length?`<div class="bar"><select class="f" id="ivs" style="width:auto" onchange="S.filters.ivs=this.value;S.filters.ivn=200;incomeView('${ym}')"><option value="">Ҳама фанҳо</option>${Object.entries(sub).sort((a,b)=>b[1].sum-a[1].sum).map(([k,b])=>`<option value="${k}" ${F.ivs===k?'selected':''}>${esc(nm(k))} — ${fmt(r2(b.sum))} (${b.n})</option>`).join('')}</select>${F.ivs?`<span class="chip g">Ҷамъ: <b>${fmt(r2(L.reduce((a,c)=>a+num(c.amount),0)))}</b></span>`:''}</div>
+   <div class="tw"><table><tr><th>#</th><th>Сана ва соат</th><th>Хонанда</th><th class="n">Маблағ</th><th>Барои чӣ рафт</th>${all?'<th>Филиал</th>':''}<th>Эзоҳ</th></tr>${L.slice(0,F.ivn).map((c,i)=>`<tr class="cl" onclick="studentView(${c.student_id})"><td class="mut">${i+1}</td><td style="white-space:nowrap">${dmyhm(c.dt)}</td><td>${cashWho(c)}</td><td class="n pos"><b>${fmt(c.amount)}</b></td><td>${where(c)}</td>${all?`<td>${esc(brName(c.branch_id))}</td>`:''}<td class="mut">${esc(c.note||'')}</td></tr>`).join('')}</table></div>${L.length>F.ivn?`<div style="text-align:center;margin-top:10px"><button class="btn g" onclick="S.filters.ivn+=500;incomeView('${ym}')">Боз нишон деҳ (${L.length-F.ivn} монд)</button></div>`:''}`:'<div class="empty">Дар ин моҳ пардохт нест</div>'}</div>`;
+  h+=`<div class="panel"><h3>${ic('cash')} Даромади дигар (${ot.length})<span class="sp"></span>${money(r2(m.oth))}</h3>${ot.length?`<div class="tw"><table><tr><th>#</th><th>Сана ва соат</th><th>Аз куҷо</th><th class="n">Маблағ</th>${all?'<th>Филиал</th>':''}<th>Эзоҳ</th></tr>${ot.map((c,i)=>`<tr><td class="mut">${i+1}</td><td style="white-space:nowrap">${dmyhm(c.dt)}</td><td><b>${esc(c.category||'—')}</b></td><td class="n pos"><b>${fmt(c.amount)}</b></td>${all?`<td>${esc(brName(c.branch_id))}</td>`:''}<td class="mut">${esc(c.note||'')}</td></tr>`).join('')}</table></div>`:'<div class="empty">Дар ин моҳ даромади дигар нест</div>'}</div>`;
+  h+=`<div class="mut" style="font-size:12px">Даромад аз рӯи санаи пардохт ҳисоб мешавад. Сармояи гузоштаи шарикон ва қарзи гирифтаи марказ даромад нестанд ва ин ҷо намебароянд.</div>`;
+  modal('Даромади умумӣ — '+esc(ymName(ym)),h,'',true)}
 function cashView(){const C=S.C,F=S.filters,all=S.branch==='all'&&branchesAll().length>1;F.cvm=F.cvm||'all';F.cvk=F.cvk||'';F.cvn=F.cvn||200;
   const op=num(S.D.settings.opening_cash);let bal=op,tin=0,tout=0;const K={};
   const label=c=>c.kind==='creditor'?({pay:'Марказ қарзашро пардохт',take:'Марказ қарз гирифт',collect:'Қарзи ба марказ баргашт',lend:'Марказ қарз дод'}[c.sub]||KIND.creditor):KIND[c.kind];
