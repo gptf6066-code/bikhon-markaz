@@ -8,7 +8,7 @@
 <link rel="icon" href="{{LOGO}}">
 <style>/*{{FONTS}}*/
 
-:root{--blue:#009DE0;--blue2:#007aaf;--blue3:#e6f5fc;--orange:#FFAD1F;--orange2:#eb9f1d;--bg:#F2F9FD;--side:#009DE0;--card:#FFFFFF;--soft:#f7fbfe;--ink:#172e43;--muted:#6f7d8a;--line:#d6effa;--green:#0076a8;--gr3:#e0eff5;--grl:#b3d6e5;--grd:#004d6d;--red:#b95e0c;--rd3:#f7ece2;--rdl:#e9cbb1;--rdd:#8b4709;--or3:#fff2db;--orl:#ffd68f;--onor:#28271f;--ord:#7a530f;--r:14px}
+:root{--mb:#009DE0;--mb2:#61c2ec;--mo2:#ffcf7d;--blue:#009DE0;--blue2:#007aaf;--blue3:#e6f5fc;--orange:#FFAD1F;--orange2:#eb9f1d;--bg:#F2F9FD;--side:#009DE0;--card:#FFFFFF;--soft:#f7fbfe;--ink:#172e43;--muted:#6f7d8a;--line:#d6effa;--green:#0076a8;--gr3:#e0eff5;--grl:#b3d6e5;--grd:#004d6d;--red:#b95e0c;--rd3:#f7ece2;--rdl:#e9cbb1;--rdd:#8b4709;--or3:#fff2db;--orl:#ffd68f;--onor:#28271f;--ord:#7a530f;--r:14px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 "Onest Variable","Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -267,8 +267,6 @@ button,input,select,textarea{font-family:inherit}
 .cards.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .kx{padding:18px 18px 16px;min-height:122px}.kx:before{display:none}.kx small{font-size:14px;font-weight:500;padding-right:46px}.kx b{font-size:27px;font-variant-numeric:proportional-nums;letter-spacing:-.02em;margin-top:8px;line-height:1.15}.kx .ksub{margin-top:5px;font-size:12.5px}
 .kx.cl{cursor:pointer;transition:box-shadow .15s,transform .15s}.kx.cl:hover{box-shadow:0 8px 24px rgba(0,50,90,.10);transform:translateY(-1px)}
-.kic{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--blue3);color:var(--blue2)}.kic .i{width:20px;height:20px}
-.kx.gr .kic{background:var(--gr3);color:var(--green)}.kx.rd .kic{background:var(--rd3);color:var(--red)}.kx.o .kic{background:var(--or3);color:var(--ord)}
 .kgo{position:absolute;right:18px;bottom:12px;color:var(--muted);font-size:20px;line-height:1}
 .g2p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .panel{padding:18px 20px}.panel h3{font-size:17px;font-weight:650;letter-spacing:-.01em;margin-bottom:12px}
@@ -292,8 +290,23 @@ td{padding:10px 12px;font-size:14.5px}th{padding:10px 12px;font-size:12.5px}
 .adf{display:grid;grid-template-columns:1.2fr 150px 1.6fr 1.2fr auto;gap:8px;margin-bottom:12px}
 .adl{display:grid;gap:8px}.adr{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px}.adm{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}.adm small{display:block;font-size:12.5px}.adm a{color:var(--blue2)}.adm .chip{margin-left:6px}.ada{display:flex;gap:6px;align-items:center}
 @media(max-width:1180px){.cards.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.adf{grid-template-columns:1fr 1fr}}
-@media(max-width:820px){.g2p,.bcond{grid-template-columns:minmax(0,1fr)}.g2p{gap:0}.kx{padding:14px;min-height:108px}.kx b{font-size:20px}.seg{max-width:100%;overflow-x:auto}.seg button{white-space:nowrap}.kx small{font-size:13px;padding-right:36px}.kic{width:32px;height:32px;right:10px;top:10px}.panel{padding:14px}.bprize{padding:0;border:0}.top h1 small{display:none}.adf{grid-template-columns:minmax(0,1fr)}.adr{flex-wrap:wrap}td,th{padding:9px 9px}td{font-size:14px}}
+@media(max-width:820px){.g2p,.bcond{grid-template-columns:minmax(0,1fr)}.g2p{gap:0}.kx{padding:14px;min-height:108px}.kx b{font-size:20px}.seg{max-width:100%;overflow-x:auto}.seg button{white-space:nowrap}.kx small{font-size:13px;padding-right:36px}.panel{padding:14px}.bprize{padding:0;border:0}.top h1 small{display:none}.adf{grid-template-columns:minmax(0,1fr)}.adr{flex-wrap:wrap}td,th{padding:9px 9px}td{font-size:14px}}
 .sbox .f{padding-left:40px}
+/* рахҳо ва хатҳои пешрафт: кабуд, зард ва омехтаи онҳо */
+.kpi:before,.kx:before{display:block;width:6px;background:var(--mb)}
+.kpi.o:before{background:var(--orange)}
+.kpi.gr:before{background:linear-gradient(180deg,var(--mb) 12%,var(--mb2) 46%,var(--mo2) 58%,var(--orange) 90%)}
+.kpi.rd:before{background:linear-gradient(180deg,var(--orange) 12%,var(--mo2) 46%,var(--mb2) 58%,var(--mb) 90%)}
+#kpiInc:before{background:var(--mb)}
+.kpi{padding-left:20px}.kx{padding-left:24px;border-radius:16px;box-shadow:0 2px 10px rgba(0,60,100,.05)}.kx small{padding-right:0}
+.panel{box-shadow:0 2px 10px rgba(0,60,100,.04)}
+.cbt{height:10px}.cbt i,.bb .cbt i,.bb .cbt i.ok{background:linear-gradient(90deg,var(--mb),var(--mb2) 45%,var(--mo2) 60%,var(--orange))}.bb .cbt i.bad{background:var(--red)}
+.ring,.ring.near,.ring.win,.ring.won{background:radial-gradient(closest-side,var(--card) 77%,transparent 78%),conic-gradient(var(--mb) 0,var(--mb2) calc(var(--p)*.45%),var(--mo2) calc(var(--p)*.6%),var(--orange) calc(var(--p)*1%),var(--line) 0)}
+.ring.bad{background:radial-gradient(closest-side,var(--card) 77%,transparent 78%),conic-gradient(var(--red) calc(var(--p)*1%),var(--line) 0)}
+.cstats div{border-left:4px solid var(--mb);border-radius:4px 10px 10px 4px}.cstats div:nth-child(2){border-image:linear-gradient(180deg,var(--mb),var(--orange)) 1}.cstats div:nth-child(3){border-left-color:var(--orange)}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--mb),var(--mb2) 45%,var(--mo2) 58%,var(--orange))}
+td.n,th.n,.n b,.kpi b{font-variant-numeric:proportional-nums}
+@media(max-width:820px){.kx{padding:14px 12px 14px 18px}.kx small{padding-right:0}}
 /*{{DARK}}*/
 </style>
 </head>
@@ -416,7 +429,8 @@ const mix=(h,w,t)=>{const a=hex2rgb(h),b=hex2rgb(w);return rgb2hex(a.map((x,i)=>
 const goodOf=t=>t.good||(t.dark?'#4DBDF0':mix(t.primary,'#000000',.25)),warnOf=t=>t.warn||(t.dark?'#FF8F3D':mix(t.accent,'#8A2A00',.6)),inkOf=t=>t.ink||(t.dark?'#F3F4F6':mix(t.primary,'#1A1F2E',.88));
 function themeNow(){try{const t=JSON.parse(ls('bk_theme'));if(t&&t.id==='custom'&&t.c)return Object.assign({},THEMES.default,t.c,{id:'custom'});if(t&&THEMES[t.id])return Object.assign({id:t.id},THEMES[t.id])}catch(e){}return Object.assign({id:'default'},THEMES.default)}
 function themeVars(t){const W='#FFFFFF',B='#000000',c=t.card||W,dk=!!t.dark,g=goodOf(t),w=warnOf(t),ink=inkOf(t),to=(x,k)=>mix(x,c,k);
-  const v={'--blue':t.primary,'--blue2':dk?mix(t.primary,W,.2):mix(t.primary,B,.22),'--blue3':to(t.primary,dk?.86:.9),'--orange':t.accent,'--orange2':dk?mix(t.accent,W,.2):mix(t.accent,B,.08),'--bg':t.bg,'--side':t.side,'--card':c,'--soft':dk?'#1B1F26':mix(c,t.bg,.6),
+  const mb=dk?'#009DE0':t.primary;
+  const v={'--mb':mb,'--mb2':mix(mb,W,.38),'--mo2':mix(t.accent,W,.42),'--blue':t.primary,'--blue2':dk?mix(t.primary,W,.2):mix(t.primary,B,.22),'--blue3':to(t.primary,dk?.86:.9),'--orange':t.accent,'--orange2':dk?mix(t.accent,W,.2):mix(t.accent,B,.08),'--bg':t.bg,'--side':t.side,'--card':c,'--soft':dk?'#1B1F26':mix(c,t.bg,.6),
    '--ink':ink,'--muted':dk?'#A3ABB8':mix(ink,c,.38),'--line':dk?'#2A3039':mix(t.primary,c,.84),
    '--green':g,'--gr3':to(g,.88),'--grl':to(g,.7),'--grd':dk?mix(g,W,.35):mix(g,B,.35),'--red':w,'--rd3':to(w,.88),'--rdl':to(w,.68),'--rdd':dk?mix(w,W,.3):mix(w,B,.25),'--or3':to(t.accent,.84),'--orl':to(t.accent,.5),'--onor':mix(t.accent,'#0B1620',.88),'--ord':dk?mix(t.accent,W,.25):mix(t.accent,B,.52)};return v}
 function applyTheme(tt){const t=tt||themeNow(),r=document.documentElement.style,v=themeVars(t);for(const k in v)r.setProperty(k,v[k]);
@@ -734,13 +748,13 @@ function pgHomeMain(){
   const inMonth=new Set();for(const e of D.enrollments)if(enrActiveIn(e,ym))inMonth.add(e.student_id);
   const actT=D.teachers.filter(t=>t.active!==false).length;
   let h=`<div class="bar"><b>Моҳ:</b>${monthSel('hm',ym,"S.ym=this.value;render()",monthsBack(24))}<span class="grow"></span>${isAdmin()?`<button class="btn" onclick="go('kassa')">${ic('plus')}Сабти касса</button><button class="btn o" onclick="studentForm()">${ic('plus')}Хонандаи нав</button>`:''}</div>`;
-  const kc=(id,cls,icn,l,v,sub,on)=>`<div class="kpi kx ${cls} ${on?'cl':''}" ${id?`id="${id}"`:''} ${on?`onclick="${on}"`:''}><span class="kic">${ic(icn)}</span><small>${l}</small><b class="${cls==='rd'&&id==='kpiNet'?'neg':''}">${v}</b>${sub?`<span class="ksub">${sub}</span>`:''}${on?'<span class="kgo">›</span>':''}</div>`;
+  const kc=(id,cls,icn,l,v,sub,on)=>`<div class="kpi kx ${cls} ${on?'cl':''}" ${id?`id="${id}"`:''} ${on?`onclick="${on}"`:''}><small>${l}</small><b class="${cls==='rd'&&id==='kpiNet'?'neg':''}">${v}</b>${sub?`<span class="ksub">${sub}</span>`:''}${on?'<span class="kgo">›</span>':''}</div>`;
   if(isOwner()){const m=C.fin[ym]||{inc:0,out:0,profit:0,expOth:0,recAcc:0,salAcc:0};
     h+=`<h2 class="sec">Пул</h2><div class="cards c4">${kc('kpiInc','gr','cash','Даромад',money(m.inc),esc(ymName(ym)),`S.filters.ivs='';S.filters.ivn=200;incomeView('${ym}')`)}${kc('kpiOut','o','kassa','Хароҷот',money(m.out),'маош, иҷора ва ғайра',`expenseView('${ym}')`)}${kc('kpiNet',m.profit>=0?'gr':'rd','partners','Фойдаи соф',money(m.profit),'даромад − хароҷот',`profitView('${ym}')`)}${kc('kpiCash','','bank','Пул дар касса',money(C.cashNow),'ҳозир',"S.filters.cvm='all';S.filters.cvk='';S.filters.cvn=200;cashView()")}</div>`}
   const freeN=new Set(D.enrollments.filter(e=>e.free&&enrActiveIn(e,ym)).map(e=>e.student_id)).size;
-  h+=`<h2 class="sec">${isOwner()?'Одамон ва қарзҳо':'Дар як назар'}</h2><div class="cards c4">${kc('','','students','Хонандагон',inMonth.size,freeN?`аз онҳо ${freeN} нафар ройгон`:esc(ymName(ym)),"S.filters.ss='active';go('students')")}${kc('','','teachers','Омӯзгорон',actT,'фаъол',"go('teachers')")}`;
+  h+=`<h2 class="sec">${isOwner()?'Одамон ва қарзҳо':'Дар як назар'}</h2><div class="cards c4">${kc('','','students','Хонандагон',inMonth.size,freeN?`аз онҳо ${freeN} нафар ройгон`:esc(ymName(ym)),"S.filters.ss='active';go('students')")}${kc('','o','teachers','Омӯзгорон',actT,'фаъол',"go('teachers')")}`;
   if(isOwner()){const debt=D.students.reduce((s,x)=>s+Math.max(0,C.st[x.id].debt),0);
-    h+=kc('','rd','debts','Хонандагон қарздоранд',money(debt),D.students.filter(x=>C.st[x.id].debt>0).length+' нафар',"go('debts')")+kc('','o','bank','Марказ қарздор аст',money(C.debtAll),'маош, иҷора, қарзҳо',"centerDebtView()")}
+    h+=kc('','rd','debts','Хонандагон қарздоранд',money(debt),D.students.filter(x=>C.st[x.id].debt>0).length+' нафар',"go('debts')")+kc('','','bank','Марказ қарздор аст',money(C.debtAll),'маош, иҷора, қарзҳо',"centerDebtView()")}
   h+=`</div>`;
   h+=collectPanel(ym);
   if(isOwner()&&S.branch==='all'&&branchesAll().length>1){
@@ -779,7 +793,7 @@ function collectPanel(ym){const k=collectStats(ym);const pc=k.exp>0?Math.min(100
   const R=52,L=2*Math.PI*R,dash=L*pc/100;
   const subs=Object.entries(k.bySub).sort((a,b)=>b[1].exp-a[1].exp);
   return `<div class="panel coll"><h3><span class="h3i">${ic('cash')}</span> Пули хонандагон барои ${esc(ymName(ym))}</h3><div class="collg">
-   <div class="donut"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="${R}" fill="none" style="stroke:var(--line)" stroke-width="16"/>${pc>0?`<circle cx="70" cy="70" r="${R}" fill="none" stroke="url(#cg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${dash} ${L}" transform="rotate(-90 70 70)"/>`:''}<defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="var(--blue)"/><stop offset="1" stop-color="var(--green)"/></linearGradient></defs></svg><div><b>${pc}%</b><small>ҷамъ шуд</small></div></div>
+   <div class="donut"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="${R}" fill="none" style="stroke:var(--line)" stroke-width="16"/>${pc>0?`<circle cx="70" cy="70" r="${R}" fill="none" stroke="url(#cg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${dash} ${L}" transform="rotate(-90 70 70)"/>`:''}<defs><linearGradient id="cg" x1="1" x2="0"><stop offset="0" style="stop-color:var(--mb)"/><stop offset=".45" style="stop-color:var(--mb2)"/><stop offset=".6" style="stop-color:var(--mo2)"/><stop offset="1" style="stop-color:var(--orange)"/></linearGradient></defs></svg><div><b>${pc}%</b><small>ҷамъ шуд</small></div></div>
    <div class="cstats"><div><small>Бояд ҷамъ шавад</small><b>${money(k.exp)}</b></div><div><small>Ҷамъ шуд барои ин моҳ</small><b class="pos">${money(k.got)}</b><span class="ksub">${k.nFull} нафар пурра${k.nPart?', '+k.nPart+' нафар қисман':''} аз ${k.nDue}</span></div><div><small>Боқӣ монд</small><b class="neg">${money(k.left)}</b></div>${k.disc?`<div class="cdsc" style="cursor:pointer" onclick="S.filters.ss='disc';go('students')"><small>Скидка дар ин моҳ</small><b>${money(k.disc)}</b><span class="ksub">${k.nDisc} нафар · аз «Бояд ҷамъ шавад» кам карда шуд</span></div>`:''}</div>
    <div class="cin"><small>Дар ${esc(ymName(ym))} ба касса омад</small><b>${money(k.cash)}</b>
     <div class="cinr"><i style="background:var(--green)"></i><span>барои ҳамин моҳ</span><b>${fmt(k.cur)}</b><em>${k.nCur} нафар</em></div>
