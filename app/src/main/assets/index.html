@@ -945,27 +945,34 @@ async function doLogin(){
   }catch(e){$('lerr').textContent=e.message}
   finally{$('lbtn').disabled=false}
 }
-function logout(){S.X=null;ls('bk_code',null);S.code=null;S.D=null;S.RAW=null;S.branch=undefined;$('code').value='';$('app').classList.add('hidden');$('login').classList.remove('hidden');clearInterval(S.timer)}
+function logout(){S.X=null;S.ver=null;ls('bk_code',null);S.code=null;S.D=null;S.RAW=null;S.branch=undefined;$('code').value='';$('app').classList.add('hidden');$('login').classList.remove('hidden');clearInterval(S.timer)}
 /* --- ҳифзи маълумоти нимкора: навсозии худкор формаи пуркардаистодаро кӯр намекунад --- */
 const isFld=el=>!!el&&/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName);
 const isFilter=el=>/S\.filters|S\.ym|setBranch/.test((el.getAttribute('onchange')||'')+(el.getAttribute('oninput')||''));
-let lastTouch=0;
+// сарфаи сервер: 5 дақиқа касе ба барнома даст назанад — навсозии худкор меистад ва бо ламси аввал дарҳол идома меёбад
+const IDLE=5*6e4;let lastTouch=Date.now();
 for(const t of ['input','change'])document.addEventListener(t,e=>{const el=e.target;if(!isFld(el))return;lastTouch=Date.now();if(!isFilter(el)&&!/^tc_/.test(el.id)&&el.closest('#page,#mwrap'))el._dt=1},true);
-for(const t of ['pointerdown','keydown'])document.addEventListener(t,()=>{lastTouch=Date.now()},true);
+for(const t of ['pointerdown','keydown','wheel'])document.addEventListener(t,()=>{const slept=Date.now()-lastTouch>IDLE;lastTouch=Date.now();if(slept)setTimeout(autoReload,50)},true);
 document.addEventListener('reset',e=>{for(const el of e.target.elements)el._dt=0},true);
 const dirtyIn=root=>[...root.querySelectorAll('input,select,textarea')].filter(el=>el._dt);
 function editing(){if(!$('mwrap').classList.contains('hidden'))return true;if(dirtyIn($('page')).length)return true;
   const ae=document.activeElement,ago=Date.now()-lastTouch;if(!isFld(ae)||!$('page').contains(ae))return false;return ago<(isFilter(ae)?5000:120000)}
-function autoReload(){if(document.hidden||!S.code||!S.D)return;if(editing()){if(dirtyIn($('page')).length)$('sync').textContent='Навсозӣ баъди сабт';return}reload('auto')}
+function autoReload(ev){if(document.hidden||!S.code||!S.D)return;if(ev&&ev.type==='visibilitychange')lastTouch=Date.now();if(Date.now()-lastTouch>IDLE)return;if(editing()){if(dirtyIn($('page')).length)$('sync').textContent='Навсозӣ баъди сабт';return}autoCheck().catch(()=>{})}
+// аввал танҳо «рақами тағирот» пурсида мешавад (чанд байт); маълумоти пурра танҳо вақте меояд, ки касе чизе иваз карда бошад
+let chkBusy=false;
+async function autoCheck(){if(chkBusy)return;chkBusy=true;try{let v=null;try{v=await rpc('bk_ver',{p_code:S.code})}catch(e){if(/Код нодуруст/.test(e.message)||/Интернет/.test(e.message))return reload('auto')}
+  if(v&&v===S.ver&&todayStr()===S.verD&&Date.now()-S.verT<18e5){$('sync').textContent='Навсозӣ: '+new Date().toTimeString().slice(0,5);return}
+  const c=S.code;if(await reload('auto')&&S.code===c){S.ver=v;S.verD=todayStr();S.verT=Date.now()}}finally{chkBusy=false}}
 // ҳангоми аз нав кашидани ҳамон саҳифа қисмҳои нимкора ҳамон тавр мемонанд
 function keepParts(){const r=[];for(const el of dirtyIn($('page'))){const b=el.closest('form[id]')||el.closest('.opq')||(el.id?el:null);if(b&&!r.includes(b))r.push(b)}return r}
 function putParts(l){for(const b of l){const n=b.id?$(b.id):$('page').querySelector('.opq');if(n&&n!==b&&n.tagName===b.tagName&&(n.getAttribute('onsubmit')||'')===(b.getAttribute('onsubmit')||''))n.replaceWith(b)}}
 function askClose(){if(dirtyIn($('mwrap')).length&&!confirm('Маълумоти навишташуда ҳанӯз сабт нашудааст. Пӯшида шавад?'))return;closeModal()}
 async function reload(manual){const auto=manual==='auto';if(auto)manual=false;
-  try{const [d,ex]=await Promise.all([rpc('bk_load',{p_code:S.code}),rpc('bk_extra',{p_code:S.code}).catch(()=>null)]);if(auto&&editing())return;if(ex)S.X=ex;
+  try{const [d,ex]=await Promise.all([rpc('bk_load',{p_code:S.code}),rpc('bk_extra',{p_code:S.code}).catch(()=>null)]);if(auto&&editing())return;if(ex)S.X=ex;if(!auto)S.ver=null;
     S.RAW=d;S.role=d.role;if(S.branch===undefined){const sb=ls('bk_branch');S.branch=sb&&sb!=='all'?+sb:'all'}setView();$('sync').textContent='Навсозӣ: '+new Date().toTimeString().slice(0,5);
     if(!$('app').classList.contains('hidden'))render(true);
     if(manual)toast('Маълумот нав шуд');
+    return true;
   }catch(e){if(/Код нодуруст/.test(e.message)){logout();toast('Код иваз шудааст. Аз нав дароед',1)}else if(manual||!S.D)toast(e.message,1);if(!S.D)throw e}
 }
 function showApp(){
