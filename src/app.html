@@ -8,7 +8,7 @@
 <link rel="icon" href="{{LOGO}}">
 <style>/*{{FONTS}}*/
 
-:root{--mb:#009DE0;--mb2:#61c2ec;--mo2:#ffcf7d;--blue:#009DE0;--blue2:#007aaf;--blue3:#e6f5fc;--orange:#FFAD1F;--orange2:#eb9f1d;--bg:#F2F9FD;--side:#009DE0;--card:#FFFFFF;--soft:#f7fbfe;--ink:#172e43;--muted:#6f7d8a;--line:#d6effa;--green:#0076a8;--gr3:#e0eff5;--grl:#b3d6e5;--grd:#004d6d;--red:#b95e0c;--rd3:#f7ece2;--rdl:#e9cbb1;--rdd:#8b4709;--or3:#fff2db;--orl:#ffd68f;--onor:#28271f;--ord:#7a530f;--r:14px}
+:root{--mb:#009DE0;--m0:#009de0;--m1:#3cb0dd;--m2:#70bfd5;--m3:#9bc8c6;--m4:#bfccb1;--m5:#dbcc96;--m6:#efc774;--m7:#fbbc4d;--m8:#ffad1f;--blue:#009DE0;--blue2:#007aaf;--blue3:#e6f5fc;--orange:#FFAD1F;--orange2:#eb9f1d;--bg:#F2F9FD;--side:#009DE0;--card:#FFFFFF;--soft:#f7fbfe;--ink:#172e43;--muted:#6f7d8a;--line:#d6effa;--green:#0076a8;--gr3:#e0eff5;--grl:#b3d6e5;--grd:#004d6d;--red:#b95e0c;--rd3:#f7ece2;--rdl:#e9cbb1;--rdd:#8b4709;--or3:#fff2db;--orl:#ffd68f;--onor:#28271f;--ord:#7a530f;--r:14px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 "Onest Variable","Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -295,16 +295,16 @@ td{padding:10px 12px;font-size:14.5px}th{padding:10px 12px;font-size:12.5px}
 /* рахҳо ва хатҳои пешрафт: кабуд, зард ва омехтаи онҳо */
 .kpi:before,.kx:before{display:block;width:6px;background:var(--mb)}
 .kpi.o:before{background:var(--orange)}
-.kpi.gr:before{background:linear-gradient(180deg,var(--mb) 12%,var(--mb2) 46%,var(--mo2) 58%,var(--orange) 90%)}
-.kpi.rd:before{background:linear-gradient(180deg,var(--orange) 12%,var(--mo2) 46%,var(--mb2) 58%,var(--mb) 90%)}
+.kpi.gr:before{background:linear-gradient(180deg,var(--m0) 0%,var(--m1) 12.5%,var(--m2) 25%,var(--m3) 37.5%,var(--m4) 50%,var(--m5) 62.5%,var(--m6) 75%,var(--m7) 87.5%,var(--m8) 100%)}
+.kpi.rd:before{background:linear-gradient(180deg,var(--m8) 0%,var(--m7) 12.5%,var(--m6) 25%,var(--m5) 37.5%,var(--m4) 50%,var(--m3) 62.5%,var(--m2) 75%,var(--m1) 87.5%,var(--m0) 100%)}
 #kpiInc:before{background:var(--mb)}
 .kpi{padding-left:20px}.kx{padding-left:24px;border-radius:16px;box-shadow:0 2px 10px rgba(0,60,100,.05)}.kx small{padding-right:0}
 .panel{box-shadow:0 2px 10px rgba(0,60,100,.04)}
-.cbt{height:10px}.cbt i,.bb .cbt i,.bb .cbt i.ok{background:linear-gradient(90deg,var(--mb),var(--mb2) 45%,var(--mo2) 60%,var(--orange))}.bb .cbt i.bad{background:var(--red)}
-.ring,.ring.near,.ring.win,.ring.won{background:radial-gradient(closest-side,var(--card) 77%,transparent 78%),conic-gradient(var(--mb) 0,var(--mb2) calc(var(--p)*.45%),var(--mo2) calc(var(--p)*.6%),var(--orange) calc(var(--p)*1%),var(--line) 0)}
+.cbt{height:10px}.cbt i,.bb .cbt i,.bb .cbt i.ok{background:linear-gradient(90deg,var(--m0) 0%,var(--m1) 12.5%,var(--m2) 25%,var(--m3) 37.5%,var(--m4) 50%,var(--m5) 62.5%,var(--m6) 75%,var(--m7) 87.5%,var(--m8) 100%)}.bb .cbt i.bad{background:var(--red)}
+.ring,.ring.near,.ring.win,.ring.won{background:radial-gradient(closest-side,var(--card) 77%,transparent 78%),conic-gradient(var(--m0) calc(var(--p)*0%),var(--m1) calc(var(--p)*0.125%),var(--m2) calc(var(--p)*0.25%),var(--m3) calc(var(--p)*0.375%),var(--m4) calc(var(--p)*0.5%),var(--m5) calc(var(--p)*0.625%),var(--m6) calc(var(--p)*0.75%),var(--m7) calc(var(--p)*0.875%),var(--m8) calc(var(--p)*1%),var(--line) 0)}
 .ring.bad{background:radial-gradient(closest-side,var(--card) 77%,transparent 78%),conic-gradient(var(--red) calc(var(--p)*1%),var(--line) 0)}
-.cstats div{border-left:4px solid var(--mb);border-radius:4px 10px 10px 4px}.cstats div:nth-child(2){border-image:linear-gradient(180deg,var(--mb),var(--orange)) 1}.cstats div:nth-child(3){border-left-color:var(--orange)}
-.top:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--mb),var(--mb2) 45%,var(--mo2) 58%,var(--orange))}
+.cstats div{border-left:4px solid var(--mb);border-radius:4px 10px 10px 4px}.cstats div:nth-child(2){border-image:linear-gradient(180deg,var(--m0) 0%,var(--m1) 12.5%,var(--m2) 25%,var(--m3) 37.5%,var(--m4) 50%,var(--m5) 62.5%,var(--m6) 75%,var(--m7) 87.5%,var(--m8) 100%) 1}.cstats div:nth-child(3){border-left-color:var(--orange)}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--m0) 0%,var(--m1) 12.5%,var(--m2) 25%,var(--m3) 37.5%,var(--m4) 50%,var(--m5) 62.5%,var(--m6) 75%,var(--m7) 87.5%,var(--m8) 100%)}
 td.n,th.n,.n b,.kpi b{font-variant-numeric:proportional-nums}
 @media(max-width:820px){.kx{padding:14px 12px 14px 18px}.kx small{padding-right:0}}
 /*{{DARK}}*/
@@ -428,9 +428,11 @@ function rgb2hex(a){return '#'+a.map(x=>Math.max(0,Math.min(255,Math.round(x))).
 const mix=(h,w,t)=>{const a=hex2rgb(h),b=hex2rgb(w);return rgb2hex(a.map((x,i)=>x+(b[i]-x)*t))};
 const goodOf=t=>t.good||(t.dark?'#4DBDF0':mix(t.primary,'#000000',.25)),warnOf=t=>t.warn||(t.dark?'#FF8F3D':mix(t.accent,'#8A2A00',.6)),inkOf=t=>t.ink||(t.dark?'#F3F4F6':mix(t.primary,'#1A1F2E',.88));
 function themeNow(){try{const t=JSON.parse(ls('bk_theme'));if(t&&t.id==='custom'&&t.c)return Object.assign({},THEMES.default,t.c,{id:'custom'});if(t&&THEMES[t.id])return Object.assign({id:t.id},THEMES[t.id])}catch(e){}return Object.assign({id:'default'},THEMES.default)}
+// гузариши нарми кабуд → зард: 9 зина бо роҳи ранги равшани миёна (бе хати ҷудо ва бе хокистарӣ)
+function mixStops(a,b){const A=hex2rgb(a),B=hex2rgb(b),C=[255,244,226],o={};for(let i=0;i<=8;i++){const k=i/8;o['--m'+i]=rgb2hex(A.map((x,j)=>(1-k)*(1-k)*x+2*k*(1-k)*C[j]+k*k*B[j]))}return o}
 function themeVars(t){const W='#FFFFFF',B='#000000',c=t.card||W,dk=!!t.dark,g=goodOf(t),w=warnOf(t),ink=inkOf(t),to=(x,k)=>mix(x,c,k);
   const mb=dk?'#009DE0':t.primary;
-  const v={'--mb':mb,'--mb2':mix(mb,W,.38),'--mo2':mix(t.accent,W,.42),'--blue':t.primary,'--blue2':dk?mix(t.primary,W,.2):mix(t.primary,B,.22),'--blue3':to(t.primary,dk?.86:.9),'--orange':t.accent,'--orange2':dk?mix(t.accent,W,.2):mix(t.accent,B,.08),'--bg':t.bg,'--side':t.side,'--card':c,'--soft':dk?'#1B1F26':mix(c,t.bg,.6),
+  const v={'--mb':mb,...mixStops(mb,t.accent),'--blue':t.primary,'--blue2':dk?mix(t.primary,W,.2):mix(t.primary,B,.22),'--blue3':to(t.primary,dk?.86:.9),'--orange':t.accent,'--orange2':dk?mix(t.accent,W,.2):mix(t.accent,B,.08),'--bg':t.bg,'--side':t.side,'--card':c,'--soft':dk?'#1B1F26':mix(c,t.bg,.6),
    '--ink':ink,'--muted':dk?'#A3ABB8':mix(ink,c,.38),'--line':dk?'#2A3039':mix(t.primary,c,.84),
    '--green':g,'--gr3':to(g,.88),'--grl':to(g,.7),'--grd':dk?mix(g,W,.35):mix(g,B,.35),'--red':w,'--rd3':to(w,.88),'--rdl':to(w,.68),'--rdd':dk?mix(w,W,.3):mix(w,B,.25),'--or3':to(t.accent,.84),'--orl':to(t.accent,.5),'--onor':mix(t.accent,'#0B1620',.88),'--ord':dk?mix(t.accent,W,.25):mix(t.accent,B,.52)};return v}
 function applyTheme(tt){const t=tt||themeNow(),r=document.documentElement.style,v=themeVars(t);for(const k in v)r.setProperty(k,v[k]);
@@ -793,7 +795,7 @@ function collectPanel(ym){const k=collectStats(ym);const pc=k.exp>0?Math.min(100
   const R=52,L=2*Math.PI*R,dash=L*pc/100;
   const subs=Object.entries(k.bySub).sort((a,b)=>b[1].exp-a[1].exp);
   return `<div class="panel coll"><h3><span class="h3i">${ic('cash')}</span> Пули хонандагон барои ${esc(ymName(ym))}</h3><div class="collg">
-   <div class="donut"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="${R}" fill="none" style="stroke:var(--line)" stroke-width="16"/>${pc>0?`<circle cx="70" cy="70" r="${R}" fill="none" stroke="url(#cg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${dash} ${L}" transform="rotate(-90 70 70)"/>`:''}<defs><linearGradient id="cg" x1="1" x2="0"><stop offset="0" style="stop-color:var(--mb)"/><stop offset=".45" style="stop-color:var(--mb2)"/><stop offset=".6" style="stop-color:var(--mo2)"/><stop offset="1" style="stop-color:var(--orange)"/></linearGradient></defs></svg><div><b>${pc}%</b><small>ҷамъ шуд</small></div></div>
+   <div class="donut"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="${R}" fill="none" style="stroke:var(--line)" stroke-width="16"/>${pc>0?`<circle cx="70" cy="70" r="${R}" fill="none" stroke="url(#cg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${dash} ${L}" transform="rotate(-90 70 70)"/>`:''}<defs><linearGradient id="cg" x1="1" x2="0"><stop offset="0" style="stop-color:var(--m0)"/><stop offset="0.125" style="stop-color:var(--m1)"/><stop offset="0.25" style="stop-color:var(--m2)"/><stop offset="0.375" style="stop-color:var(--m3)"/><stop offset="0.5" style="stop-color:var(--m4)"/><stop offset="0.625" style="stop-color:var(--m5)"/><stop offset="0.75" style="stop-color:var(--m6)"/><stop offset="0.875" style="stop-color:var(--m7)"/><stop offset="1" style="stop-color:var(--m8)"/></linearGradient></defs></svg><div><b>${pc}%</b><small>ҷамъ шуд</small></div></div>
    <div class="cstats"><div><small>Бояд ҷамъ шавад</small><b>${money(k.exp)}</b></div><div><small>Ҷамъ шуд барои ин моҳ</small><b class="pos">${money(k.got)}</b><span class="ksub">${k.nFull} нафар пурра${k.nPart?', '+k.nPart+' нафар қисман':''} аз ${k.nDue}</span></div><div><small>Боқӣ монд</small><b class="neg">${money(k.left)}</b></div>${k.disc?`<div class="cdsc" style="cursor:pointer" onclick="S.filters.ss='disc';go('students')"><small>Скидка дар ин моҳ</small><b>${money(k.disc)}</b><span class="ksub">${k.nDisc} нафар · аз «Бояд ҷамъ шавад» кам карда шуд</span></div>`:''}</div>
    <div class="cin"><small>Дар ${esc(ymName(ym))} ба касса омад</small><b>${money(k.cash)}</b>
     <div class="cinr"><i style="background:var(--green)"></i><span>барои ҳамин моҳ</span><b>${fmt(k.cur)}</b><em>${k.nCur} нафар</em></div>
