@@ -598,6 +598,7 @@ function compute(Din){
     for(const ym of x.monthsList){const fx=(num(t.fixed)>0&&ym>=startYM&&ym<=up)?num(t.fixed):0;
       x.earn[ym]=r2(fx+(x.bonus[ym]||0)+((x.inc[ym]||0)+(x.freeInc[ym]||0))*num(t.percent)/100);x.earned+=x.earn[ym]}
     x.balance=r2(x.open+x.earned-x.paid); // + марказ қарздор; − омӯзгор қарздор
+    {let p=x.paid+Math.max(0,-x.open);x.due=[];for(const [ym,a] of [['open',Math.max(0,x.open)],...x.monthsList.map(m=>[m,x.earn[m]])]){const u=Math.min(p,a);p-=u;const l=r2(a-u);if(l>0)x.due.push({ym,left:l})}}
   }
   // қарзҳои марказ
   C.cr={};for(const c of D.creditors)C.cr[c.id]={base:num(c.amount),plus:0,minus:0};
@@ -627,6 +628,10 @@ function compute(Din){
   C.debtR=r2(Object.values(C.rec).reduce((a,x)=>a+x.left,0));
   C.debtC=r2(D.creditors.filter(c=>c.kind==='payable').reduce((a,c)=>a+Math.max(0,C.cr[c.id].left),0));
   C.debtAll=r2(C.debtT+C.debtR+C.debtC);
+  // ҳамон қарз, ҷудо аз рӯи моҳ: маош ва хароҷоти доимӣ (ҷамъаш = debtT + debtR)
+  C.debtM={};{const g=ym=>C.debtM[ym]||(C.debtM[ym]={t:0,r:0});for(const t of D.teachers)if(C.tc[t.id].balance>0)for(const d of C.tc[t.id].due)g(d.ym).t+=d.left;
+    for(const id in C.rec)for(const m of C.rec[id].months)if(m.left>0)g(m.ym).r+=m.left}
+  C.debtNow=C.debtM[up]?r2(C.debtM[up].t+C.debtM[up].r):0;C.debtOld=r2(C.debtT+C.debtR-C.debtNow);
   // моҳҳо (молия)
   C.fin={};const op=num(D.settings.opening_cash);
   const f=ym=>C.fin[ym]||(C.fin[ym]={inc:0,stu:0,oth:0,exp:0,expOth:0,sal:0,pin:0,pout:0,crin:0,crout:0,flow:0});
@@ -728,6 +733,7 @@ function render(keep){
   const fn={home:pgHome,kassa:pgKassa,students:pgStudents,teachers:pgTeachers,schedule:pgSchedule,debts:pgDebts,subjects:pgSubjects,opening:pgOpening,recurring:pgRecurring,bonus:pgBonus,tasks:pgTasks,partners:pgPartners,notes:pgNotes,settings:pgSettings}[S.page]||pgHome;
   // нигоҳ доштани фокус дар ҷустуҷӯ
   const ae=document.activeElement,aid=ae&&ae.id,pos=ae&&ae.selectionStart;
+  if(S._rp!==S.page)S.filters.cq='';
   const parts=keep&&S._rp===S.page?keepParts():[];S._rp=S.page;
   $('page').innerHTML=fn();putParts(parts);
   if(ae&&parts.some(b=>b.contains(ae))&&document.contains(ae))ae.focus();
@@ -756,7 +762,7 @@ function pgHomeMain(){
   const freeN=new Set(D.enrollments.filter(e=>e.free&&enrActiveIn(e,ym)).map(e=>e.student_id)).size;
   h+=`<h2 class="sec">${isOwner()?'Одамон ва қарзҳо':'Дар як назар'}</h2><div class="cards c4">${kc('','','students','Хонандагон',inMonth.size,freeN?`аз онҳо ${freeN} нафар ройгон`:esc(ymName(ym)),"S.filters.ss='active';go('students')")}${kc('','o','teachers','Омӯзгорон',actT,'фаъол',"go('teachers')")}`;
   if(isOwner()){const debt=D.students.reduce((s,x)=>s+Math.max(0,C.st[x.id].debt),0);
-    h+=kc('','rd','debts','Хонандагон қарздоранд',money(debt),D.students.filter(x=>C.st[x.id].debt>0).length+' нафар',"go('debts')")+kc('','','bank','Марказ қарздор аст',money(C.debtAll),'маош, иҷора, қарзҳо',"centerDebtView()")}
+    h+=kc('','rd','debts','Хонандагон қарздоранд',money(debt),D.students.filter(x=>C.st[x.id].debt>0).length+' нафар',"go('debts')")+kc('','','bank','Марказ қарздор аст',money(C.debtAll),C.debtOld>0?`<span class="neg">гузашта ${fmt(C.debtOld)}</span> · ин моҳ ${fmt(C.debtNow)}`:'аз моҳҳои гузашта қарз нест',"centerDebtView()")}
   h+=`</div>`;
   h+=collectPanel(ym);
   if(isOwner()&&S.branch==='all'&&branchesAll().length>1){
@@ -870,8 +876,11 @@ function centerDebtView(focus){const C=S.C,D=S.D;
   const rr=[];for(const r of (D.recurring||[]))for(const m of C.rec[r.id].months)if(m.left>0)rr.push({r,m});
   rr.sort((a,b)=>a.m.ym.localeCompare(b.m.ym));
   const cr=D.creditors.filter(c=>c.kind==='payable'&&C.cr[c.id].left>0);
-  let h=`<div class="cards"><div class="kpi rd"><small>Ҳамагӣ қарзи марказ</small><b>${money(C.debtAll)}</b></div><div class="kpi o"><small>Маоши омӯзгорон</small><b>${money(C.debtT)}</b></div><div class="kpi o"><small>Хароҷоти доимӣ</small><b>${money(C.debtR)}</b></div><div class="kpi o"><small>Дигар қарзҳо</small><b>${money(C.debtC)}</b></div></div>`;
-  h+=`<div class="panel" id="cd_t"><h3>${ic('teachers')} Маоши пардохтнашудаи омӯзгорон<span class="sp"></span>${money(C.debtT)}</h3>${tr.length?`<div class="tw"><table><tr><th>Омӯзгор</th><th class="n">Ҳисоб шуд (ҳамагӣ)</th><th class="n">Гирифт</th><th class="n">Бояд дода шавад</th></tr>${tr.map(r=>{const x=C.tc[r.t.id];return `<tr class="cl" onclick="teacherView(${r.t.id})"><td><b>${esc(r.t.name)}</b></td><td class="n">${fmt(x.open+x.earned)}</td><td class="n">${fmt(x.paid)}</td><td class="n neg"><b>${fmt(r.b)}</b></td></tr>`}).join('')}</table></div>`:'<div class="empty">Ҳамаи маошҳо пардохт шудаанд</div>'}</div>`;
+  const cm=curYM(),now=C.debtNow,old=C.debtOld,mn=ymName(cm),dm=Object.entries(C.debtM).sort((a,b)=>(a[0]==='open'?'0':a[0]).localeCompare(b[0]==='open'?'0':b[0]));
+  const sp=t=>{const d=C.tc[t.id].due,n=d.filter(z=>z.ym===cm).reduce((a,z)=>a+z.left,0);return {n:r2(n),o:r2(d.reduce((a,z)=>a+z.left,0)-n)}};
+  let h=`<div class="cards"><div class="kpi rd"><small>Ҳамагӣ қарзи марказ</small><b>${money(C.debtAll)}</b></div><div class="kpi o"><small>Аз моҳҳои гузашта</small><b class="${old>0?'neg':''}">${money(old)}</b></div><div class="kpi"><small>Барои ${esc(mn)}</small><b>${money(now)}</b></div><div class="kpi gr"><small>Дигар қарзҳо</small><b>${money(C.debtC)}</b></div></div>`;
+  if(dm.length)h+=`<div class="panel" id="cd_m"><h3>${ic('schedule')} Қарз аз рӯи моҳҳо</h3><div class="tw"><table><tr><th>Моҳ</th><th class="n">Маоши омӯзгорон</th><th class="n">Хароҷоти доимӣ</th><th class="n">Ҳамагӣ</th></tr>${dm.map(([ym,v])=>`<tr><td><b>${ym==='open'?'Пеш аз оғози барнома':esc(ymName(ym))}</b>${ym===cm?' <span class="chip">моҳи ҷорӣ</span>':' <span class="chip r">моҳи гузашта</span>'}</td><td class="n">${fmt(r2(v.t))}</td><td class="n">${fmt(r2(v.r))}</td><td class="n neg"><b>${fmt(r2(v.t+v.r))}</b></td></tr>`).join('')}${dm.length>1?`<tr class="tot"><td><b>Ҳамагӣ</b></td><td class="n"><b>${fmt(C.debtT)}</b></td><td class="n"><b>${fmt(C.debtR)}</b></td><td class="n"><b>${fmt(r2(C.debtT+C.debtR))}</b></td></tr>`:''}</table></div></div>`;
+  h+=`<div class="panel" id="cd_t"><h3>${ic('teachers')} Маоши пардохтнашудаи омӯзгорон<span class="sp"></span>${money(C.debtT)}</h3>${tr.length?`<div class="tw"><table><tr><th>Омӯзгор</th><th class="n">Аз моҳҳои гузашта</th><th class="n">${esc(mn)}</th><th class="n">Бояд дода шавад</th></tr>${tr.map(r=>{const z=sp(r.t);return `<tr class="cl" onclick="teacherView(${r.t.id})"><td><b>${esc(r.t.name)}</b></td><td class="n ${z.o>0?'neg':''}">${z.o>0?fmt(z.o):'—'}</td><td class="n">${z.n>0?fmt(z.n):'—'}</td><td class="n neg"><b>${fmt(r.b)}</b></td></tr>`}).join('')}</table></div><details class="hlp"><summary>Моҳҳо чӣ тавр ҷудо мешаванд?</summary>Пуле, ки омӯзгор гирифт, аввал моҳи кӯҳнаро мепӯшонад, баъд моҳи навро. Агар омӯзгор дар моҳи гузашта зиёд гирифта бошад, он аз моҳи нав кам мешавад.</details>`:'<div class="empty">Ҳамаи маошҳо пардохт шудаанд</div>'}</div>`;
   h+=`<div class="panel" id="cd_r"><h3>${ic('kassa')} Хароҷоти доимии насупорида<span class="sp"></span>${money(C.debtR)}</h3>${rr.length?`<div class="tw"><table><tr><th>Хароҷот</th>${S.branch==='all'?'<th>Филиал</th>':''}<th>Моҳ</th><th class="n">Бояд</th><th class="n">Пардохт шуд</th><th class="n">Қарз</th></tr>${rr.map(({r,m})=>`<tr><td><b>${esc(r.name)}</b></td>${S.branch==='all'?`<td>${esc(brName(r.branch_id))}</td>`:''}<td>${esc(ymName(m.ym))}</td><td class="n">${fmt(m.owed)}</td><td class="n">${fmt(m.paid)}</td><td class="n neg"><b>${fmt(m.left)}</b></td></tr>`).join('')}</table></div>`:'<div class="empty">Ҳамааш пардохт шудааст</div>'}</div>`;
   h+=`<div class="panel" id="cd_c"><h3>${ic('bank')} Дигар қарзҳои марказ<span class="sp"></span>${money(C.debtC)}</h3>${cr.length?`<div class="tw"><table><tr><th>Ба кӣ</th>${S.branch==='all'?'<th>Филиал</th>':''}<th class="n">Боқимонда</th><th>Эзоҳ</th></tr>${cr.map(c=>`<tr><td><b>${esc(c.name)}</b></td>${S.branch==='all'?`<td>${esc(brName(c.branch_id))}</td>`:''}<td class="n neg"><b>${fmt(C.cr[c.id].left)}</b></td><td class="mut">${esc(c.note||'')}</td></tr>`).join('')}</table></div>`:'<div class="empty">Қарз нест</div>'}</div>`;
   modal('Қарзи умумии марказ'+(S.branch!=='all'?' — '+esc(brName(S.branch)):''),h,'',true);
@@ -881,6 +890,12 @@ function homeTasks(){if(!S.RAW||!S.RAW.tasks)return '';const all=myTasks();const
   return `<button class="tfab" onclick="go('tasks')" title="Вазифа ва паёмҳо${mine?' — шумо бояд '+mine+' чизро қайд кунед':''}${open?' · иҷронашуда: '+open:''}"><svg viewBox="0 0 24 24"><path d="M12 3C6.9 3 3 6.6 3 11c0 2.4 1.1 4.5 3 6l-1 4 4.3-2.2c.9.2 1.8.3 2.7.3 5.1 0 9-3.6 9-8s-3.9-8-9-8z"/></svg>${mine?`<i>${mine>99?'99+':mine}</i>`:''}<span>Паёмҳо</span></button>`}
 
 /* ================= КАССА ================= */
+// ҷустуҷӯ: ҳарфҳои ҳ/х, қ/к, ғ/г, ӣ/и, ӯ/у, ҷ/ч, ё/е як хел ҳисоб мешаванд; ҳар калима алоҳида ҷуста мешавад
+const qn=s=>String(s||'').toLowerCase().replace(/[ҳқғӣӯҷёй]/g,c=>({'ҳ':'х','қ':'к','ғ':'г','ӣ':'и','ӯ':'у','ҷ':'ч','ё':'е','й':'и'})[c]);
+function cashQ(q){q=qn(q).trim();if(!q)return null;if(/^[\d\s.,]+$/.test(q)&&!/^\d{1,2}\.\d{1,2}/.test(q))return [q.replace(/\s/g,'').replace(',','.')];return q.split(/\s+/)}
+function cashHit(c,ws){const am=String(num(c.amount)),s=c.kind==='student'?S.C.stu[c.student_id]:null;
+  const tx=qn([cashWho(c).replace(/<[^>]*>/g,' '),KIND[c.kind],c.category,c.note,s&&s.phone,s&&s.parent_phone,c.branch_id&&brName(c.branch_id),ymName(c._ym)].join(' ')),dt=dmyhm(c.dt);
+  return ws.every(w=>/^\d+(\.\d+)?$/.test(w)&&am.startsWith(w)||(/^\d{1,2}\.\d/.test(w)&&dt.startsWith(w))||tx.includes(w))}
 function pgKassa(){
   const C=S.C,F=S.filters;F.kd=F.kd||'day';F.kday=F.kday||todayStr();F.kym=F.kym||curYM();F.kk=F.kk||'';
   let h='';
@@ -888,15 +903,15 @@ function pgKassa(){
     const tabs=Object.entries(KIND);
     h+=`<div class="panel noprint"><h3>Сабти нав дар касса</h3><div class="tabs">${tabs.map(([k,t])=>`<button class="${S.kassaTab===k?'on':''}" onclick="S.kassaTab='${k}';render(true)">${t}</button>`).join('')}</div>${cashForm(S.kassaTab)}</div>`;
   }
-  let list=C.cash.filter(c=>F.kd==='day'?dateOf(c.dt)===F.kday:c._ym===F.kym);
+  const sq=cashQ(F.cq);let list=sq?C.cash.filter(c=>cashHit(c,sq)):C.cash.filter(c=>F.kd==='day'?dateOf(c.dt)===F.kday:c._ym===F.kym);
   if(F.kk)list=list.filter(c=>c.kind===F.kk);
-  h+=`<div class="panel"><h3>Сабтҳои касса</h3><div class="bar">
-    <select class="f" style="width:auto" onchange="S.filters.kd=this.value;render(true)"><option value="day" ${F.kd==='day'?'selected':''}>Рӯз</option><option value="month" ${F.kd==='month'?'selected':''}>Моҳ</option></select>
-    ${F.kd==='day'?`<input type="date" class="f" style="width:auto" value="${F.kday}" onchange="S.filters.kday=this.value;render(true)">`:monthSel('kym',F.kym,"S.filters.kym=this.value;render(true)",isAdmin()?monthsBack(2):monthsBack(36))}
+  h+=`<div class="panel"><h3>Сабтҳои касса</h3><div class="bar csr"><span class="sbox grow">${ic('search')}<input class="f" id="cq" autocomplete="off" placeholder="Ҷустуҷӯ: ном, маблағ, барои чӣ, эзоҳ…" value="${esc(F.cq||'')}" oninput="S.filters.cq=this.value;render(true)"></span>${sq?`<button type="button" class="btn g" onclick="S.filters.cq='';render(true)">✕ Тоза кардан</button>`:''}</div>${sq?`<div class="note">Ҷустуҷӯ дар <b>ҳамаи санаҳо</b> — ${list.length?'ёфт шуд: <b>'+list.length+'</b> сабт':'чизе ёфт нашуд'}${isAdmin()?' (моҳи ҷорӣ ва гузашта)':''}.</div>`:''}<div class="bar">
+    ${sq?'':`<select class="f" style="width:auto" onchange="S.filters.kd=this.value;render(true)"><option value="day" ${F.kd==='day'?'selected':''}>Рӯз</option><option value="month" ${F.kd==='month'?'selected':''}>Моҳ</option></select>`}
+    ${sq?'':F.kd==='day'?`<input type="date" class="f" style="width:auto" value="${F.kday}" onchange="S.filters.kday=this.value;render(true)">`:monthSel('kym',F.kym,"S.filters.kym=this.value;render(true)",isAdmin()?monthsBack(2):monthsBack(36))}
     <select class="f" style="width:auto" onchange="S.filters.kk=this.value;render(true)"><option value="">Ҳама намудҳо</option>${Object.entries(KIND).map(([k,t])=>`<option value="${k}" ${F.kk===k?'selected':''}>${t}</option>`).join('')}</select></div>`;
-  if(isAdmin()&&F.kd==='day'&&F.kday<dateOf(new Date(new Date().getFullYear(),new Date().getMonth()-1,1)))h+=`<div class="note">Ба админ танҳо сабтҳои моҳи ҷорӣ ва гузашта нишон дода мешаванд.</div>`;
+  if(!sq&&isAdmin()&&F.kd==='day'&&F.kday<dateOf(new Date(new Date().getFullYear(),new Date().getMonth()-1,1)))h+=`<div class="note">Ба админ танҳо сабтҳои моҳи ҷорӣ ва гузашта нишон дода мешаванд.</div>`;
   {const t={};let inn=0,out=0;for(const c of list){t[c.kind]=(t[c.kind]||0)+num(c.amount);if(cashSign(c)>0)inn+=num(c.amount);else out+=num(c.amount)}
-    const per=F.kd==='day'?dmy(F.kday):ymName(F.kym);
+    const per=sq?'ҷустуҷӯ':F.kd==='day'?dmy(F.kday):ymName(F.kym);
     h+=`<div class="ksum"><div class="kpi gr"><small>Даромад — ${esc(per)}</small><b>${money(inn)}</b></div><div class="kpi rd"><small>Хароҷот — ${esc(per)}</small><b>${money(out)}</b></div><div class="kpi ${inn-out>=0?'':'rd'}"><small>Фарқ (даромад − хароҷот)</small><b class="${inn-out>=0?'pos':'neg'}">${money(r2(inn-out))}</b></div><div class="kpi o"><small>Шумораи сабтҳо</small><b>${list.length}</b></div></div>${Object.keys(t).length?`<div class="kchips">${Object.entries(t).map(([k,v])=>`<span class="chip ${IN_KINDS.includes(k)?'g':'o'}">${KIND[k]}: <b>${fmt(v)}</b></span>`).join('')}</div>`:''}`}
   h+=cashTable(list.slice().reverse(),true);
   h+=`</div>`;
